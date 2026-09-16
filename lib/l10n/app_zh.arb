@@ -1,0 +1,12 @@
+{
+  "@@locale": "zh",
+  "appTitle": "PillCheck",
+  "captureTitle": "拍摄",
+  "captureHint": "请让药片填满画面，并将手机在上方保持水平。",
+  "takePhoto": "拍照",
+  "disclaimer": "仅供参考。服用前请务必向药师或医生确认。",
+  "resultsTitle": "结果",
+  "resultsMock": "模拟模式 — 尚未连接 API",
+  "historyTitle": "记录",
+  "historyEmpty": "暂无扫描记录。"
+}

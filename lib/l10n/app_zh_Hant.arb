@@ -1,0 +1,12 @@
+{
+  "@@locale": "zh_Hant",
+  "appTitle": "PillCheck",
+  "captureTitle": "拍攝",
+  "captureHint": "請讓藥片填滿畫面，並將手機在上方保持水平。",
+  "takePhoto": "拍照",
+  "disclaimer": "僅供參考。服用前請務必向藥師或醫師確認。",
+  "resultsTitle": "結果",
+  "resultsMock": "模擬模式 — 尚未連接 API",
+  "historyTitle": "紀錄",
+  "historyEmpty": "尚無掃描紀錄。"
+}

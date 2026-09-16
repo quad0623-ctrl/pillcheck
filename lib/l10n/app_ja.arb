@@ -1,0 +1,12 @@
+{
+  "@@locale": "ja",
+  "appTitle": "PillCheck",
+  "captureTitle": "撮影",
+  "captureHint": "錠剤が画面いっぱいになるように撮影してください。上から水平に持ってください。",
+  "takePhoto": "写真を撮る",
+  "disclaimer": "参考情報です。服用前に必ず薬剤師または医師に確認してください。",
+  "resultsTitle": "結果",
+  "resultsMock": "モックモード — API未接続",
+  "historyTitle": "履歴",
+  "historyEmpty": "スキャン履歴はありません。"
+}

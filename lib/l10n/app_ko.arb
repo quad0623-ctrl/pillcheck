@@ -1,0 +1,12 @@
+{
+  "@@locale": "ko",
+  "appTitle": "PillCheck",
+  "captureTitle": "촬영",
+  "captureHint": "알약이 화면을 채우도록 찍어 주세요. 휴대폰을 위에서 수평으로 들어 주세요.",
+  "takePhoto": "사진 촬영",
+  "disclaimer": "이 결과는 참고용입니다. 복용 전 반드시 약사나 의사에게 확인하세요.",
+  "resultsTitle": "결과",
+  "resultsMock": "목(mock) 모드 — API가 아직 연결되지 않았습니다.",
+  "historyTitle": "기록",
+  "historyEmpty": "아직 스캔 기록이 없습니다."
+}

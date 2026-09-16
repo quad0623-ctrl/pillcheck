@@ -1,0 +1,12 @@
+{
+  "@@locale": "en",
+  "appTitle": "PillCheck",
+  "captureTitle": "Capture",
+  "captureHint": "Fill the frame with pills. Hold the phone flat above them.",
+  "takePhoto": "Take photo",
+  "disclaimer": "For reference only. Confirm with a pharmacist or doctor before taking anything.",
+  "resultsTitle": "Results",
+  "resultsMock": "Mock mode — API not connected yet.",
+  "historyTitle": "History",
+  "historyEmpty": "No scans yet."
+}
