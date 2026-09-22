@@ -3,7 +3,13 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:pillcheck/l10n/app_localizations.dart';
 import 'package:pillcheck/screens/capture_screen.dart';
 import 'package:pillcheck/screens/history_screen.dart';
+import 'package:pillcheck/screens/onboarding_screen.dart';
 import 'package:pillcheck/screens/results_screen.dart';
+import 'package:pillcheck/screens/settings_screen.dart';
+import 'package:pillcheck/services/onboarding_prefs.dart';
+import 'package:pillcheck/state/scan_controller.dart';
+import 'package:pillcheck/theme/app_theme.dart';
+import 'package:pillcheck/widgets/disclaimer_bar.dart';
 
 class PillCheckApp extends StatelessWidget {
   const PillCheckApp({super.key});
@@ -20,16 +26,55 @@ class PillCheckApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1F4D4A),
-          brightness: Brightness.light,
-          surface: const Color(0xFFFFFCF6),
-        ),
-        useMaterial3: true,
-      ),
-      home: const _HomeShell(),
+      theme: AppTheme.light(),
+      home: const _AppEntry(),
     );
+  }
+}
+
+class _AppEntry extends StatefulWidget {
+  const _AppEntry();
+
+  @override
+  State<_AppEntry> createState() => _AppEntryState();
+}
+
+class _AppEntryState extends State<_AppEntry> {
+  bool _loading = true;
+  bool _onboardingDone = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final done = await OnboardingPrefs.isCompleted();
+    if (!mounted) return;
+    setState(() {
+      _onboardingDone = done;
+      _loading = false;
+    });
+  }
+
+  Future<void> _completeOnboarding() async {
+    await OnboardingPrefs.markCompleted();
+    if (!mounted) return;
+    setState(() => _onboardingDone = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_loading) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (!_onboardingDone) {
+      return OnboardingScreen(onComplete: _completeOnboarding);
+    }
+    return const _HomeShell();
   }
 }
 
@@ -42,37 +87,77 @@ class _HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<_HomeShell> {
   int _index = 0;
+  late final ScanController _scan;
 
-  static const _screens = [
-    CaptureScreen(),
-    ResultsScreen(),
-    HistoryScreen(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _scan = ScanController()..loadHistory();
+  }
+
+  @override
+  void dispose() {
+    _scan.dispose();
+    super.dispose();
+  }
+
+  void _openSettings() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      body: _screens[_index],
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.photo_camera_outlined),
-            label: l10n.captureTitle,
+    return ListenableBuilder(
+      listenable: _scan,
+      builder: (context, _) {
+        return Scaffold(
+          body: Column(
+            children: [
+              Expanded(
+                child: IndexedStack(
+                  index: _index,
+                  children: [
+                    CaptureScreen(
+                      scan: _scan,
+                      onAnalyzeSuccess: () => setState(() => _index = 1),
+                    ),
+                    ResultsScreen(scan: _scan),
+                    HistoryScreen(scan: _scan),
+                  ],
+                ),
+              ),
+              const DisclaimerBar(),
+            ],
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.fact_check_outlined),
-            label: l10n.resultsTitle,
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: _index,
+            onDestinationSelected: (i) => setState(() => _index = i),
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: l10n.captureTitle,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.fact_check_outlined),
+                label: l10n.resultsTitle,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.history),
+                label: l10n.historyTitle,
+              ),
+            ],
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.history),
-            label: l10n.historyTitle,
+          floatingActionButton: FloatingActionButton.small(
+            onPressed: _openSettings,
+            tooltip: l10n.settingsTitle,
+            child: const Icon(Icons.settings_outlined),
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

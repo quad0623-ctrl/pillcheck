@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PillCheck UI Brochure — Design Mockups</title>
+  <!-- Free fonts: SIL Open Font License (commercial OK) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ece8df;
+      --paper: #fffcf6;
+      --ink: #1c1916;
+      --muted: #5c564e;
+      --line: #d9d2c4;
+      --accent-a: #1f4d4a;
+      --accent-a-soft: #e6efee;
+      --warn-bg: #f8ebe7;
+      --warn-ink: #8a2a1b;
+      --accent-b: #2d4a6f;
+      --accent-b-soft: #e8eef5;
+      --accent-c: #3d3d3d;
+      --accent-c-soft: #efefef;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "IBM Plex Sans KR", sans-serif;
+      background: #bbb;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    /* Brochure page = A4 landscape feel for screen + print */
+    .page {
+      width: 297mm;
+      min-height: 210mm;
+      margin: 16px auto;
+      background: var(--paper);
+      padding: 14mm 16mm;
+      box-shadow: 0 2px 24px rgba(0,0,0,.12);
+      page-break-after: always;
+      position: relative;
+    }
+    @media print {
+      body { background: white; }
+      .page { margin: 0; box-shadow: none; page-break-after: always; }
+    }
+    .page-tag {
+      position: absolute;
+      top: 10mm;
+      right: 16mm;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+    h2 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    h3 { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+    p.lead { font-size: 14px; color: var(--muted); max-width: 520px; margin-top: 8px; }
+    .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start; }
+    .grow { flex: 1; min-width: 200px; }
+
+    /* Phone chrome — pure CSS, no stock photos */
+    .phone {
+      width: 148px;
+      flex-shrink: 0;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg);
+      font-size: 8px;
+    }
+    .phone.wide { width: 168px; }
+    .phone-notch {
+      height: 14px;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-notch span {
+      width: 36px; height: 4px; background: #444; border-radius: 2px;
+    }
+    .phone-body { padding: 8px; min-height: 260px; display: flex; flex-direction: column; }
+    .phone-title { font-weight: 700; font-size: 9px; margin-bottom: 6px; }
+    .badge {
+      display: inline-block;
+      font-size: 7px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      margin-bottom: 6px;
+    }
+    .badge.demo { background: var(--accent-a-soft); color: var(--accent-a); }
+    .frame-box {
+      flex: 1;
+      min-height: 100px;
+      border: 2px dashed var(--accent-a);
+      border-radius: 6px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 6px 0;
+    }
+    .frame-box .pill-svg { opacity: .35; }
+    .frame-hint {
+      position: absolute;
+      bottom: 4px; left: 4px; right: 4px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--line);
+      padding: 3px 5px;
+      font-size: 6.5px;
+      border-radius: 3px;
+    }
+    .tips { font-size: 7px; color: var(--muted); line-height: 1.55; margin-bottom: 6px; }
+    .tips li { margin-left: 10px; }
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 7px;
+      border-radius: 5px;
+      font-size: 8px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent-a);
+    }
+    .btn.outline { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .disclaimer {
+      font-size: 6px;
+      color: var(--warn-ink);
+      background: var(--warn-bg);
+      padding: 5px 6px;
+      border-top: 1px solid var(--line);
+      margin: 6px -8px -8px;
+    }
+    .nav {
+      display: flex;
+      border-top: 1px solid var(--line);
+      margin: 6px -8px -8px;
+      background: var(--paper);
+    }
+    .nav span {
+      flex: 1;
+      text-align: center;
+      padding: 5px 2px;
+      font-size: 6.5px;
+      color: var(--muted);
+    }
+    .nav span.on { color: var(--accent-a); font-weight: 700; }
+
+    /* Theme variants */
+    .phone.theme-b .btn { background: var(--accent-b); }
+    .phone.theme-b .frame-box { border-color: var(--accent-b); }
+    .phone.theme-b .nav span.on { color: var(--accent-b); }
+    .phone.theme-b .badge.demo { background: var(--accent-b-soft); color: var(--accent-b); }
+
+    .phone.theme-dark {
+      background: #1a1a1a;
+      color: #f0ede6;
+    }
+    .phone.theme-dark .phone-body { background: #1a1a1a; }
+    .phone.theme-dark .frame-box { background: #252525; border-color: #6a9a96; }
+    .phone.theme-dark .btn { background: #6a9a96; }
+    .phone.theme-dark .disclaimer { background: #3a2825; color: #e8c4bc; }
+    .phone.theme-dark .nav { background: #222; border-color: #333; }
+    .phone.theme-dark .nav span { color: #888; }
+    .phone.theme-dark .nav span.on { color: #8ecbc6; }
+
+    /* Candidate cards */
+    .pill-card {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px;
+      margin-bottom: 5px;
+      background: #fff;
+    }
+    .pill-card.sel { border-color: var(--accent-a); background: var(--accent-a-soft); }
+    .pill-card-head { display: flex; justify-content: space-between; font-size: 7px; font-weight: 600; }
+    .imprint {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 8px;
+      margin: 4px 0;
+    }
+    .bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin: 4px 0; }
+    .bar i { display: block; height: 100%; background: var(--accent-a); border-radius: 2px; }
+    .crop {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #e8e4dc 0%, #d4cfc4 100%);
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      float: left;
+      margin-right: 6px;
+    }
+
+    /* Swatches */
+    .swatches { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .swatch {
+      width: 64px;
+      text-align: center;
+      font-size: 7px;
+      color: var(--muted);
+    }
+    .swatch i {
+      display: block;
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      margin-bottom: 4px;
+    }
+
+    /* Do / Don't */
+    .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .do-box, .dont-box {
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+    .do-box { background: var(--accent-a-soft); border: 1px solid var(--line); }
+    .dont-box { background: #f5f0f0; border: 1px solid #e0d0d0; }
+
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 180mm;
+    }
+    .cover-mark {
+      width: 48px; height: 48px;
+      background: var(--accent-a);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .cover-meta { margin-top: auto; font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; }
+    .label { font-size: 9px; color: var(--muted); margin-bottom: 4px; }
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 9px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+    .flow-box {
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg);
+    }
+    .flow-arrow { color: var(--muted); }
+    table.spec { width: 100%; border-collapse: collapse; font-size: 10px; margin-top: 8px; }
+    table.spec th, table.spec td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+    table.spec th { background: var(--bg); font-weight: 600; }
+    .footnote { font-size: 8px; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<!-- PAGE 1: Cover -->
+<section class="page">
+  <div class="cover">
+    <div class="cover-mark">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+        <ellipse cx="12" cy="12" rx="8" ry="5"/>
+        <line x1="8" y1="12" x2="16" y2="12"/>
+      </svg>
+    </div>
+    <h1>PillCheck UI Brochure</h1>
+    <p class="lead">알약 식별 앱 · 화면 시안 모음 · v1 · 2026.09<br/>
+      폰트: IBM Plex Sans KR / Mono (Google Fonts, SIL OFL · 상업 이용 가능)<br/>
+      이미지: CSS·SVG 목업만 사용 · 외부 스톡 사진 없음</p>
+    <div class="flow" style="margin-top:24px">
+      <span class="flow-box">촬영</span><span class="flow-arrow">→</span>
+      <span class="flow-box">검토</span><span class="flow-arrow">→</span>
+      <span class="flow-box">후보 3개</span><span class="flow-arrow">→</span>
+      <span class="flow-box">탭 확정</span><span class="flow-arrow">→</span>
+      <span class="flow-box">약 정보</span>
+    </div>
+    <div class="cover-meta">
+      <span>kr.sianlab.pillcheck</span>
+      <span>교수님·팀 검토용</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2: Three theme directions -->
+<section class="page">
+  <span class="page-tag">Direction</span>
+  <h2>3가지 톤 · 같은 UX, 다른 분위기</h2>
+  <p class="lead">인수인계서 §6 · vibecoded 금지. 아래 A를 기본 추천.</p>
+  <div class="row" style="margin-top:16px">
+    <div>
+      <h3>A · Clinical (추천)</h3>
+      <div class="phone">
+        <div class="phone-notch"><span></span></div>
+        <div class="phone-body">
+          <div class="phone-title">촬영</div>
+          <span class="badge demo">Demo</span>
+          <ul class="tips">
+            <li>알약이 화면을 채우도록</li>
+            <li>휴대폰을 수평으로</li>
+          </ul>
+          <div class="frame-box">
+            <svg class="pill-svg" width="40" height="24" viewBox="0 0 40 24"><ellipse cx="20" cy="12" rx="18" ry="10" fill="#1f4d4a"/></svg>
+            <div class="frame-hint">밝기 · 초점 OK</div>
+          </div>
+          <div class="btn">사진 촬영</div>
+          <div class="disclaimer">참고용입니다. 복용 전 약사·의사에게 확인하세요.</div>
+          <div class="nav"><span class="on">촬영</span><span>결과</span><span>기록</span></div>
+        </div>
+      </div>
+      <p class="footnote">배경 #F4F1EA · 액센트 #1F4D4A</p>
+    </div>
+    <div>
+      <h3>B · Trust blue</h3>
+      <div class="phone theme-b">
+        <div class="phone-notch"><span></span></div>
+        <div class="phone-body">
+          <div class="phone-title">촬영</div>
+          <span class="badge demo">Demo</span>
+          <div class="frame-box">
+            <svg width="40" height="24" viewBox="0 0 40 24"><ellipse cx="20" cy="12" rx="18" ry="10" fill="#2d4a6f"/></svg>
+          </div>
+          <div class="btn">사진 촬영</div>
+          <div class="disclaimer">참고용입니다.</div>
+          <div class="nav"><span class="on">촬영</span><span>결과</span><span>기록</span></div>
+        </div>
+      </div>
+      <p class="footnote">의료 신뢰·차분 (대안)</p>
+    </div>
+    <div>
+      <h3>C · Dark (야간·OLED)</h3>
+      <div class="phone theme-dark">
+        <div class="phone-notch"><span></span></div>
+        <div class="phone-body">
+          <div class="phone-title">촬영</div>
+          <div class="frame-box">
+            <svg width="40" height="24" viewBox="0 0 40 24"><ellipse cx="20" cy="12" rx="18" ry="10" fill="#8ecbc6"/></svg>
+          </div>
+          <div class="btn">사진 촬영</div>
+          <div class="disclaimer">참고용입니다.</div>
+          <div class="nav"><span class="on">촬영</span><span>결과</span><span>기록</span></div>
+        </div>
+      </div>
+      <p class="footnote">설정에서 선택 (v1.1)</p>
+    </div>
+  </div>
+  <div class="swatches">
+    <div class="swatch"><i style="background:#f4f1ea"></i>Background</div>
+    <div class="swatch"><i style="background:#fffcf6"></i>Surface</div>
+    <div class="swatch"><i style="background:#1f4d4a"></i>Accent</div>
+    <div class="swatch"><i style="background:#8a2a1b"></i>Warning only</div>
+    <div class="swatch"><i style="background:#d9d2c4"></i>Line</div>
+  </div>
+</section>
+
+<!-- PAGE 3: Capture states -->
+<section class="page">
+  <span class="page-tag">Capture</span>
+  <h2>촬영 화면 · 4가지 상태</h2>
+  <p class="lead">실시간 거절: 어둡·흐림·기울면 셔터 비활성 (인수인계 §6)</p>
+  <div class="row" style="margin-top:12px">
+    <div>
+      <div class="label">① 가이드 (촬영 전)</div>
+      <div class="phone wide">
+        <div class="phone-notch"><span></span></div>
+        <div class="phone-body">
+          <div class="phone-title">촬영</div>
+          <ul class="tips">
+            <li>알약이 화면을 채우도록</li>
+            <li>휴대폰을 위에서 수평으로</li>
+            <li>빛 반사 피하기</li>
+            <li>단색 바닥이 좋음</li>
+          </ul>
+          <div class="frame-box" style="min-height:90px;border-style:dashed">
+            <span style="font-size:7px;color:var(--muted)">프레임 가이드</span>
+          </div>
+          <div class="btn">사진 촬영</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">② 거절 — 너무 어두움</div>
+      <div class="phone wide">
+        <div class="phone-body">
+          <div class="frame-box" style="background:#333;min-height:100px;border-color:#666">
+            <span style="color:#aaa;font-size:7px">너무 어두습니다</span>
+          </div>
+          <div class="btn outline" style="opacity:.4">사진 촬영 (비활성)</div>
+          <p style="font-size:7px;color:var(--warn-ink);margin-top:6px">밝은 곳으로 이동해 주세요</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">③ 미리보기</div>
+      <div class="phone wide">
+        <div class="phone-body">
+          <div class="frame-box" style="border-style:solid;border-width:1px">
+            <svg width="48" height="28" viewBox="0 0 48 28"><ellipse cx="24" cy="14" rx="20" ry="11" fill="#ccc"/><text x="24" y="16" text-anchor="middle" font-size="6" fill="#666">500</text></svg>
+          </div>
+          <div class="row" style="gap:4px;margin-top:6px">
+            <div class="btn outline" style="flex:1">다시 찍기</div>
+            <div class="btn" style="flex:1">분석하기</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">④ 분석 중</div>
+      <div class="phone wide">
+        <div class="phone-body">
+          <div class="frame-box" style="border-style:solid">
+            <svg width="48" height="28" viewBox="0 0 48 28"><ellipse cx="24" cy="14" rx="20" ry="11" fill="#ddd"/></svg>
+            <div style="position:absolute;inset:0;border:2px solid var(--accent-a);border-radius:4px;margin:20px"></div>
+          </div>
+          <p style="font-size:7px;text-align:center;margin-top:8px">검출 · 각인 · 분류…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4: Results 1 pill vs 3 pills -->
+<section class="page">
+  <span class="page-tag">Results</span>
+  <h2>결과 화면 · 1알 / 3알 · 후보는 항상 3개</h2>
+  <p class="lead">자동 확정 없음 · 99%여도 사용자 탭 = 식별</p>
+  <div class="row" style="margin-top:12px">
+    <div>
+      <div class="label">알약 1개</div>
+      <div class="phone wide">
+        <div class="phone-notch"><span></span></div>
+        <div class="phone-body">
+          <div class="phone-title">결과</div>
+          <p style="font-size:7px;margin-bottom:6px">1개의 알약을 찾았습니다. 각각 확인해 주세요.</p>
+          <div class="pill-card">
+            <div class="crop"></div>
+            <div class="imprint">훼스탈PLUS</div>
+            <div class="pill-card sel">
+              <div class="pill-card-head"><span>1. 훼스탈플러스정</span><span>70%</span></div>
+              <div class="bar"><i style="width:70%"></i></div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-card-head"><span>2. …</span><span>18%</span></div>
+              <div class="bar"><i style="width:18%"></i></div>
+            </div>
+            <div class="pill-card">
+              <div class="pill-card-head"><span>3. …</span><span>6%</span></div>
+              <div class="bar"><i style="width:6%"></i></div>
+            </div>
+          </div>
+          <div class="disclaimer">참고용 · 복용 전 확인</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">알약 3개 (컴팩트)</div>
+      <div class="phone wide">
+        <div class="phone-body">
+          <div class="phone-title">결과</div>
+          <p style="font-size:7px;margin-bottom:6px">3개의 알약을 찾았습니다.</p>
+          <div class="pill-card sel" style="padding:4px 6px">
+            <div class="pill-card-head"><span>1 · K-007024 ✓</span><span>훼스탈</span></div>
+          </div>
+          <div class="pill-card" style="padding:4px 6px;border-color:var(--accent-a)">
+            <div class="pill-card-head"><span>2 · 탭하여 확정</span><span>3후보</span></div>
+          </div>
+          <div class="pill-card" style="padding:4px 6px">
+            <div class="pill-card-head"><span>3 · 탭하여 확정</span><span>3후보</span></div>
+          </div>
+          <p style="font-size:6.5px;color:var(--muted);margin-top:8px">확정된 알약은 한 줄로 접힘</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">outside_catalog</div>
+      <div class="phone wide">
+        <div class="phone-body">
+          <div class="phone-title">결과</div>
+          <div class="pill-card">
+            <div class="imprint">palBU</div>
+            <p style="font-size:7px;color:var(--muted);margin:6px 0">일치하는 약을 찾지 못했습니다.<br/>카탈로그에 없는 약일 수 있습니다.</p>
+            <div class="btn outline">다시 촬영</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grow">
+      <h3>카피 (의료기기 톤)</h3>
+      <table class="spec">
+        <tr><th>O</th><td>3개의 알약을 찾았습니다. 각각 확인해 주세요.</td></tr>
+        <tr><th>X</th><td>AI가 알약을 찾았어요!</td></tr>
+        <tr><th>O</th><td>이 결과는 참고용입니다.</td></tr>
+        <tr><th>X</th><td>정확도 99%!</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5: History + Drug detail + Interactions -->
+<section class="page">
+  <span class="page-tag">More screens</span>
+  <h2>기록 · 약 상세 · 상호작용 (v1 / v1.1)</h2>
+  <div class="row" style="margin-top:12px">
+    <div>
+      <div class="label">기록 (로컬)</div>
+      <div class="phone">
+        <div class="phone-body">
+          <div class="phone-title">기록</div>
+          <div class="pill-card" style="padding:4px 6px">
+            <div class="pill-card-head"><span>9/16 · 훼스탈</span><span>14:32</span></div>
+          </div>
+          <div class="pill-card" style="padding:4px 6px">
+            <div class="pill-card-head"><span>9/15 · 타이레놀</span><span>09:10</span></div>
+          </div>
+          <p style="font-size:6.5px;color:var(--muted);margin-top:8px">계정 없음 · 기기만</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">약 상세 (v1.1 + DUR)</div>
+      <div class="phone wide">
+        <div class="phone-body">
+          <div class="phone-title">훼스탈플러스정</div>
+          <p style="font-size:7px">K-007024 · 장용성 · 하양</p>
+          <div style="background:var(--warn-bg);padding:6px;border-radius:4px;margin:6px 0;font-size:6.5px;color:var(--warn-ink)">
+            병용금기: (다른 확정 약과 함께 시 표시)
+          </div>
+          <p style="font-size:6.5px;color:var(--muted)">DUR 데이터 · 진단 아님</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">상호작용 (2알 이상)</div>
+      <div class="phone wide">
+        <div class="phone-body">
+          <div class="phone-title">상호작용</div>
+          <div style="background:var(--warn-bg);border:1px solid var(--warn-ink);padding:8px;border-radius:4px;font-size:7px;color:var(--warn-ink)">
+            A약과 B약은 함께 복용하지 마세요.<br/>
+            <span style="font-size:6px;opacity:.8">식약처 DUR · 참고용</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grow">
+      <h3>언어 (5종)</h3>
+      <table class="spec">
+        <tr><th>UI</th><td>ko · en · ja · zh-Hans · zh-Hant</td></tr>
+        <tr><th>약 이름</th><td>한국어 본문 (labels.json)</td></tr>
+      </table>
+      <h3 style="margin-top:12px">Play Store</h3>
+      <p style="font-size:10px;color:var(--muted)">kr.sianlab.pillcheck · Material 3 · Capacitor/APK 동일 코드베이스</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 6: Do / Don't -->
+<section class="page">
+  <span class="page-tag">Guidelines</span>
+  <h2>디자인 가이드 · Do / Don't</h2>
+  <p class="lead">PillCheck_App_Handover.md §6 Visual direction</p>
+  <div class="cols2">
+    <div class="do-box">
+      <strong>Do</strong><br/>
+      · IBM Plex Sans KR (무료 OFL)<br/>
+      · 타입 5단계, 굵기로 위계<br/>
+      · 신뢰도 바·경고 패널에 시각적 우선순위<br/>
+      · 컴팩트 리스트 (약사·5알 스캔)<br/>
+      · 빈/오류 상태 + 재촬영 버튼<br/>
+      · 빨강 = 병용금기만 (버튼 X)
+    </div>
+    <div class="dont-box">
+      <strong>Don't</strong><br/>
+      · 보라→파랑 그radient 히어로<br/>
+      · 이모지 섹션 아이콘<br/>
+      · 모든 surface 동일 radius 카드<br/>
+      · Inter / Space Grotesk 기본<br/>
+      · 100vh 스플래시<br/>
+      · AI가 알약을 찾았어요!
+    </div>
+  </div>
+  <table class="spec" style="margin-top:16px">
+    <tr><th>화면</th><th>v1</th><th>v1.1</th></tr>
+    <tr><td>촬영·후보·확정</td><td>●</td><td></td></tr>
+    <tr><td>Mock → FastAPI</td><td>●</td><td>● 실연결</td></tr>
+    <tr><td>DUR 병용금기</td><td></td><td>●</td></tr>
+    <tr><td>다크 모드</td><td></td><td>●</td></tr>
+    <tr><td>Play 내부 테스트</td><td>●</td><td>● 정식</td></tr>
+  </table>
+  <p class="footnote" style="margin-top:20px">
+    PDF 저장: 브라우저 → 인쇄 → PDF로 저장 · 각 페이지 A4 가로<br/>
+    PNG 저장: 각 페이지 스크린샷 또는 인쇄 미리보기 캡처<br/>
+    승인 후 Flutter 코드 반영 · 문의: 팀 PillCheck<br/>
+    v2 (레퍼런스·전연령·토큰): ui-brochure-v2-universal.html
+  </p>
+</section>
+
+</body>
+</html>

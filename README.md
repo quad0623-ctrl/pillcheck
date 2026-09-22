@@ -1,57 +1,124 @@
 # PillCheck
 
+
+
 - **Package:** `kr.sianlab.pillcheck`
+
 - **App:** Flutter (`lib/`)
-- **Server:** Python scripts (`server/scripts/`) — weights **not** in Git
-- **Local models:** `C:\Users\USER\PillCheck_AI_Project\runs\` (or Elice bucket)
 
-## Run (Windows desktop — camera 없음)
+- **Server:** FastAPI + 30-class Keras (`server/app/main.py`)
+
+- **Weights:** not in Git — `C:\Users\USER\PillCheck_AI_Project\runs\` or Elice bucket
+
+
+
+## Play Store prep
+
+
+
+See **`docs/play-store-submission.md`** · privacy HTML: **`docs/privacy-policy.html`** (host on HTTPS for Console URL)
+
+
+
+## Run (Android)
+
+
 
 ```powershell
-cd C:\Users\USER\pillcheck
-flutter pub get
-flutter run -d windows
-```
 
-## Run (Android phone / emulator)
-
-```powershell
 cd C:\Users\USER\pillcheck
+
 flutter pub get
-flutter devices
+
 flutter run -d android
+
 ```
 
-## Release AAB (Play Console)
+
+
+## Release AAB
+
+
+
+1. Create `android/key.properties` from `android/key.properties.example`  
+   Upload key: `C:/Users/USER/Downloads/sign.jks` (see `keytool -list` for alias)
+
+2. Build:
+
+
 
 ```powershell
-flutter build appbundle --release
+
+flutter build appbundle --release `
+
+  --dart-define=PILLCHECK_MOCK=false `
+
+  --dart-define=PILLCHECK_API_URL=https://YOUR-SERVER `
+
+  --dart-define=PILLCHECK_PRIVACY_URL=https://YOUR-SITE/privacy-policy.html
+
 ```
 
-Output: `build\app\outputs\bundle\release\app-release.aab`
 
-> Play Store 업로드 전 **upload keystore** 설정 필요 (현재 debug 서명).
 
-## API (later)
+## API server (local)
+
+
 
 ```powershell
-flutter run --dart-define=PILLCHECK_API_URL=https://your-server --dart-define=PILLCHECK_MOCK=false
+
+pip install -r server\requirements.txt
+
+$env:PILLCHECK_CNN_PATH="C:\Users\USER\PillCheck_AI_Project\runs\cnn16_improve\pill_classifier_16improve.keras"
+
+cd C:\Users\USER\pillcheck
+
+uvicorn server.app.main:app --reload --port 8000
+
 ```
 
-## Android toolchain (flutter doctor 경고)
 
-Android Studio → SDK Manager → **Android SDK Command-line Tools** 설치 후:
+
+App (emulator → host PC):
+
+
 
 ```powershell
-flutter doctor --android-licenses
+
+flutter run --dart-define=PILLCHECK_MOCK=false --dart-define=PILLCHECK_API_URL=http://10.0.2.2:8000
+
 ```
+
+
+
+## Production API (Tailscale ensemble)
+
+See **`docs/server-overview.md`**. Default base URL when mock is off:
+
+`https://desktop-uv0oi23.tail58aa66.ts.net` → `POST /v1/identify_crop` (field `image`).
+
+```powershell
+flutter run --dart-define=PILLCHECK_MOCK=false
+```
+
+Optional overrides: `PILLCHECK_IDENTIFY_PATH`, `PILLCHECK_HEALTH_PATH`, `PILLCHECK_IMAGE_FIELD`.
+
+## Demo / Mock (internal test only)
+
+Default `PILLCHECK_MOCK=true` shows sample candidates with **Demo** badge.
+
+
 
 ## Folder layout
 
+
+
 ```
-C:\Users\USER\pillcheck\     ← this app
-D:\PillCheck_AI_Project\
-  code\scripts\              ← product_infer.py 등
-  runs\                      ← .keras / .pt
-  docs\                      ← Drug_names.csv
+
+C:\Users\USER\pillcheck\          ← this repo
+
+C:\Users\USER\PillCheck_AI_Project\runs\  ← .keras weights
+
 ```
+
+

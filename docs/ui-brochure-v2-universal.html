@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PillCheck UI Brochure v2 — Universal · References · Spec</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ece8df;
+      --paper: #fffcf6;
+      --ink: #1c1916;
+      --muted: #5c564e;
+      --line: #d9d2c4;
+      --accent-a: #1f4d4a;
+      --accent-a-soft: #e6efee;
+      --warn-bg: #f8ebe7;
+      --warn-ink: #8a2a1b;
+      --ok-bg: #e8f2ef;
+      --ok-ink: #1a5c4a;
+      --ref-bg: #f6f4ef;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "IBM Plex Sans KR", sans-serif;
+      background: #bbb;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .page {
+      width: 297mm;
+      min-height: 210mm;
+      margin: 16px auto;
+      background: var(--paper);
+      padding: 14mm 16mm;
+      box-shadow: 0 2px 24px rgba(0,0,0,.12);
+      page-break-after: always;
+      position: relative;
+    }
+    @media print {
+      body { background: white; }
+      .page { margin: 0; box-shadow: none; }
+      a { color: var(--ink); text-decoration: none; }
+    }
+    .page-tag {
+      position: absolute;
+      top: 10mm;
+      right: 16mm;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+    h2 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    h3 { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; margin: 10px 0 6px; }
+    p.lead { font-size: 13px; color: var(--muted); max-width: 90%; margin-top: 6px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+    .grow { flex: 1; min-width: 180px; }
+    .pill-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-a-soft);
+      color: var(--accent-a);
+      margin-bottom: 8px;
+    }
+    table.spec { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-top: 6px; }
+    table.spec th, table.spec td { border: 1px solid var(--line); padding: 5px 7px; text-align: left; vertical-align: top; }
+    table.spec th { background: var(--bg); font-weight: 600; width: 22%; }
+    table.spec.compact { font-size: 8.5px; }
+    table.spec.compact th { width: auto; }
+    .footnote { font-size: 7.5px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+    .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .box {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-size: 9.5px;
+      line-height: 1.55;
+      background: #fff;
+    }
+    .box.ref { background: var(--ref-bg); }
+    .box strong { display: block; font-size: 10px; margin-bottom: 4px; color: var(--ink); }
+    .box ul { margin-left: 14px; }
+    .box li { margin-bottom: 3px; }
+    .borrow { color: var(--ok-ink); font-weight: 600; font-size: 8px; }
+    .avoid { color: var(--warn-ink); font-size: 8px; }
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 180mm;
+    }
+    .cover-mark {
+      width: 48px; height: 48px;
+      background: var(--accent-a);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .cover-meta {
+      margin-top: auto;
+      font-size: 9px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+    .flow-box {
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--bg);
+    }
+    .flow-arrow { color: var(--muted); }
+
+    /* Phone mock */
+    .phone {
+      width: 152px;
+      flex-shrink: 0;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg);
+      font-size: 8px;
+      position: relative;
+    }
+    .phone.wide { width: 172px; }
+    .phone.large-type { width: 188px; border-width: 2.5px; }
+    .phone-notch {
+      height: 14px;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-notch span { width: 36px; height: 4px; background: #444; border-radius: 2px; }
+    .phone-body { padding: 8px; min-height: 268px; display: flex; flex-direction: column; }
+    .phone-title { font-weight: 700; font-size: 9px; margin-bottom: 4px; }
+    .phone.large-type .phone-title { font-size: 11px; }
+    .phone.large-type .tips { font-size: 8px; }
+    .phone.large-type .btn { font-size: 9px; padding: 9px; min-height: 36px; }
+    .tips { font-size: 7px; color: var(--muted); line-height: 1.5; margin-bottom: 6px; }
+    .tips li { margin-left: 10px; }
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 8px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent-a);
+      min-height: 32px;
+    }
+    .btn.outline { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .frame-box {
+      flex: 1;
+      min-height: 88px;
+      border: 2px dashed var(--accent-a);
+      border-radius: 8px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+    }
+    .disclaimer {
+      font-size: 6.5px;
+      color: var(--warn-ink);
+      background: var(--warn-bg);
+      padding: 6px;
+      border-top: 1px solid var(--line);
+      margin: 6px -8px -8px;
+      line-height: 1.45;
+    }
+    .phone.large-type .disclaimer { font-size: 7.5px; }
+    .nav {
+      display: flex;
+      border-top: 1px solid var(--line);
+      margin: 6px -8px -8px;
+      background: var(--paper);
+    }
+    .nav span {
+      flex: 1;
+      text-align: center;
+      padding: 7px 2px;
+      font-size: 6.5px;
+      color: var(--muted);
+    }
+    .nav span.on { color: var(--accent-a); font-weight: 700; }
+    .pill-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 5px;
+      background: #fff;
+    }
+    .pill-card.sel { border: 2px solid var(--accent-a); background: var(--accent-a-soft); }
+    .pill-card-head { display: flex; justify-content: space-between; font-size: 7.5px; font-weight: 600; }
+    .phone.large-type .pill-card-head { font-size: 9px; }
+    .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 5px 0; }
+    .bar i { display: block; height: 100%; background: var(--accent-a); border-radius: 3px; }
+    .touch-hint {
+      position: absolute;
+      right: -4px;
+      top: 42%;
+      width: 28px;
+      height: 28px;
+      border: 1.5px dashed var(--accent-a);
+      border-radius: 50%;
+      opacity: .7;
+      pointer-events: none;
+    }
+    .touch-label {
+      font-size: 7px;
+      color: var(--accent-a);
+      font-weight: 600;
+      text-align: center;
+      margin-top: 4px;
+    }
+    .swatches { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .swatch { width: 58px; text-align: center; font-size: 6.5px; color: var(--muted); }
+    .swatch i {
+      display: block;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      margin-bottom: 3px;
+    }
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      font-size: 8px;
+      margin-top: 8px;
+    }
+    .token {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px;
+      background: #fff;
+    }
+    .token code {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 7px;
+      color: var(--accent-a);
+      display: block;
+      margin-top: 4px;
+    }
+    .type-sample { margin: 4px 0; }
+    .type-sample.t-display { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+    .type-sample.t-title { font-size: 16px; font-weight: 600; }
+    .type-sample.t-body { font-size: 15px; line-height: 1.5; }
+    .type-sample.t-caption { font-size: 12px; color: var(--muted); }
+    .roadmap { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .roadmap span {
+      font-size: 8px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .roadmap span.now { background: var(--accent-a-soft); border-color: var(--accent-a); font-weight: 600; }
+    a { color: var(--accent-a); }
+  </style>
+</head>
+<body>
+
+<!-- P1 Cover -->
+<section class="page">
+  <div class="cover">
+    <div class="cover-mark">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+        <ellipse cx="12" cy="12" rx="8" ry="5"/><line x1="8" y1="12" x2="16" y2="12"/>
+      </svg>
+    </div>
+    <span class="pill-tag">v2 · 2026.09 · Team &amp; Store ready</span>
+    <h1>PillCheck UI Brochure<br/>Universal · References · Spec</h1>
+    <p class="lead">
+      전 연령(10대~80대+)이 같은 앱을 쓸 수 있도록 <strong>레퍼런스 벤치마크</strong>, <strong>구체 디자인 토큰</strong>,
+      <strong>Material 3 + 접근성(WCAG 2.2)</strong> 기준을 한 문서에 통합했습니다.<br/>
+      화면 목업 상세는 <code>ui-brochure.html</code>(v1)과 함께 사용 · PDF: 브라우저 인쇄 → A4 가로.
+    </p>
+    <div class="flow">
+      <span class="flow-box">촬영 1탭</span><span class="flow-arrow">→</span>
+      <span class="flow-box">품질 안내</span><span class="flow-arrow">→</span>
+      <span class="flow-box">후보 3 · 탭 확정</span><span class="flow-arrow">→</span>
+      <span class="flow-box">기록 · (v1.1 DUR)</span>
+    </div>
+    <table class="spec" style="margin-top:12px;max-width:640px">
+      <tr><th>기본 톤</th><td>Clinical A — 따뜻한 종이 + 딥 틸 (v1과 동일)</td></tr>
+      <tr><th>플랫폼</th><td>Flutter · Material 3 · Android 우선 · iOS 대응 준비 (5개 UI 언어)</td></tr>
+      <tr><th>PillCheck만의 UX</th><td>자동 확정 없음 · 참고용 면책 고정 · 빨강 = 병용금기만 · 계정 없이 로컬 기록</td></tr>
+    </table>
+    <div class="cover-meta">
+      <span>kr.sianlab.pillcheck</span>
+      <span>Noto Sans KR (앱) · IBM Plex (브로슈어)</span>
+      <span>외부 스톡·상표 캡처 없음</span>
+    </div>
+  </div>
+</section>
+
+<!-- P2 References -->
+<section class="page">
+  <span class="page-tag">References</span>
+  <h2>벤치마크 레퍼런스 — 무엇을 가져오고, 무엇은 피할지</h2>
+  <p class="lead">성공 사례는 “복약·식별” 영역과 “고령·저시력 친화” 연구를 함께 봅니다. 아래는 <strong>UI/UX 패턴</strong> 기준 정리(상표·스크린은 문서에 미포함).</p>
+
+  <div class="cols2" style="margin-top:10px">
+    <div class="box ref">
+      <strong>Medisafe · MyTherapy · EveryDose</strong>
+      <span class="borrow">가져올 것</span>
+      <ul>
+        <li>약 <strong>실물 이미지</strong>로 기억 보조 (Medisafe pillbox UX)</li>
+        <li>오늘 할 일이 <strong>한 화면에 보이는</strong> 단순 홈 (PillCheck는 “지금 찍은 알” 중심)</li>
+        <li>가족·보호자 연계 아이디어 (Medfriend → v1.2 로드맵)</li>
+      </ul>
+      <span class="avoid">피할 것</span> 작은 터치 영역, 프리미엄/기능 혼란, 온보딩 없이 방치
+    </div>
+    <div class="box ref">
+      <strong>Drugs.com Pill Identifier · RxNorm / DailyMed (US)</strong>
+      <span class="borrow">가져올 것</span>
+      <ul>
+        <li><strong>각인(imprint) + 색·형태</strong> 병렬 표시 (이미지 기반 식별 연구에서 선호)</li>
+        <li>순위 후보 + <strong>사용자가 최종 선택</strong> (credibility·accessible 점수 균형)</li>
+        <li>“왜 틀릴 수 있는지” 짧은 설명 (신뢰 보강)</li>
+      </ul>
+      <span class="avoid">피할 것</span> 99% 마케팅 문구, 진단·처방 대체 톤
+    </div>
+    <div class="box ref">
+      <strong>Apple Health · iOS Human Interface Guidelines</strong>
+      <span class="borrow">가져올 것</span>
+      <ul>
+        <li><strong>Dynamic Type</strong> — 시스템 글자 크기 연동 (v1.1 설정)</li>
+        <li>Reduce Motion · VoiceOver 레이블 (버튼·후보 카드)</li>
+        <li>Clinical 데이터는 <strong>플레인 텍스트 + 충분한 여백</strong></li>
+      </ul>
+      <span class="avoid">피할 것</span> 장식용 blur·저대비 회색-on-회색
+    </div>
+    <div class="box ref">
+      <strong>Google Material 3 · Android accessibility</strong>
+      <span class="borrow">가져올 것</span>
+      <ul>
+        <li><strong>NavigationBar</strong> 3탭 (촬영·결과·기록) — 이미 Flutter 반영</li>
+        <li>Primary <strong>FilledButton</strong> 1개만 강조 (촬영·분석)</li>
+        <li>48dp 터치 · 4.5:1 대비 (공식 가이드)</li>
+      </ul>
+      <span class="avoid">피할 것</span> FAB 남발, 동일 elevation 카드만 나열
+    </div>
+    <div class="box ref">
+      <strong>식약처 의약품안전나라 · DUR 공공 데이터 (KR)</strong>
+      <span class="borrow">가져올 것</span>
+      <ul>
+        <li>병용금기는 <strong>공식 출처 명시</strong> + 참고용 (v1.1)</li>
+        <li>공공기관 톤: 차분·과장 없음 → PillCheck Clinical 팔레트와 정합</li>
+      </ul>
+      <span class="avoid">피할 것</span> “FDA 승인 AI” 식 과장, 빨간 CTA
+    </div>
+    <div class="box ref">
+      <strong>연구·가이드 (2024–2025)</strong>
+      <span class="borrow">가져올 것</span>
+      <ul>
+        <li>고령층: <strong>큰 글자·큰 버튼·오류 허용</strong> (재촬영 항상 노출)</li>
+        <li>이미지 식별: <strong>확대·크롭 미리보기</strong> (Drugs.com 유사 연구)</li>
+        <li>WCAG 2.2 모바일: 최소 터치 24×24 CSS px + 간격 (Apple 44pt 권장과 병행)</li>
+      </ul>
+      <p class="footnote" style="margin-top:6px">
+        PMC age-friendly review · JRD pill ID usability · Senior WCAG monitoring (2025) 등
+      </p>
+    </div>
+  </div>
+
+  <h3>PillCheck 포지션 (한 줄)</h3>
+  <p style="font-size:11px;max-width:720px">
+    <strong>리마인더 앱이 아니라 “한 번 찍고, 내가 고른다” 식별 앱</strong> — 후보 3개·탭 확정·면책·DUR은
+    글로벌 리마인더/미국 Pill ID의 장점을 취하고, 과장 카피·자동 확정·계정 강제는 피합니다.
+  </p>
+</section>
+
+<!-- P3 Design tokens -->
+<section class="page">
+  <span class="page-tag">Design tokens</span>
+  <h2>구체화 — 색 · 타입 · 간격 · 컴포넌트 (Flutter 타깃)</h2>
+  <p class="lead">값은 <code>lib/theme/app_colors.dart</code> · <code>app_theme.dart</code>와 맞춤. 브로슈어 폰트(IBM Plex)와 앱(Noto Sans KR)은 OFL 동일 계열 — 스토어·iOS에서 Noto 유지.</p>
+
+  <div class="swatches">
+    <div class="swatch"><i style="background:#f4f1ea"></i>background<br/>F4F1EA</div>
+    <div class="swatch"><i style="background:#fffcf6"></i>surface<br/>FFFCF6</div>
+    <div class="swatch"><i style="background:#1f4d4a"></i>accent<br/>1F4D4A</div>
+    <div class="swatch"><i style="background:#1c1916"></i>ink<br/>1C1916</div>
+    <div class="swatch"><i style="background:#5c564e"></i>muted<br/>5C564E</div>
+    <div class="swatch"><i style="background:#8a2a1b"></i>warning<br/>8A2A1B</div>
+    <div class="swatch"><i style="background:#d9d2c4"></i>line<br/>D9D2C4</div>
+  </div>
+
+  <div class="row" style="margin-top:12px">
+    <div class="grow">
+      <h3>타입 스케일 (기본 · 15px body)</h3>
+      <div class="type-sample t-display">촬영</div>
+      <div class="type-sample t-title">훼스탈플러스정</div>
+      <div class="type-sample t-body">3개의 알약을 찾았습니다. 각각 확인해 주세요.</div>
+      <div class="type-sample t-caption">참고용입니다. 복용 전 약사·의사에게 확인하세요.</div>
+      <table class="spec compact" style="margin-top:8px">
+        <tr><th>Role</th><th>sp</th><th>Weight</th><th>용도</th></tr>
+        <tr><td>headlineMedium</td><td>22</td><td>700</td><td>화면 제목</td></tr>
+        <tr><td>titleMedium</td><td>16</td><td>600</td><td>약명·섹션</td></tr>
+        <tr><td>bodyLarge</td><td>15</td><td>400</td><td>본문·후보</td></tr>
+        <tr><td>bodyMedium</td><td>14</td><td>400</td><td>보조 설명</td></tr>
+        <tr><td>bodySmall</td><td>12</td><td>400</td><td>면책·캡션</td></tr>
+        <tr><td>labelLarge</td><td>15</td><td>600</td><td>Primary 버튼</td></tr>
+      </table>
+      <p class="footnote"><strong>큰 글자 모드 (v1.1):</strong> bodyLarge 15→17, titleMedium 16→18, 버튼 min-height 48→52dp, 면책 12→13sp 유지(최소 가독).</p>
+    </div>
+    <div class="grow">
+      <h3>간격 · 모서리 · 터치</h3>
+      <div class="token-grid">
+        <div class="token">Screen padding<code>16 / 20</code></div>
+        <div class="token">Card radius<code>8</code></div>
+        <div class="token">Button radius<code>6</code></div>
+        <div class="token">Btn padding<code>20×14</code></div>
+        <div class="token">Nav icon<code>22</code></div>
+        <div class="token">Min tap<code>48×48</code></div>
+        <div class="token">Card gap<code>8</code></div>
+        <div class="token">Confidence bar<code>6h</code></div>
+      </div>
+      <table class="spec" style="margin-top:10px">
+        <tr><th>대비</th><td>본문 ink on surface ≥ 12.5:1 · muted on surface ≥ 4.6:1 · accent 버튼 흰 글자 ≥ 7:1</td></tr>
+        <tr><th>빨강</th><td>warningInk/bg만 — Primary·Success에 사용 금지</td></tr>
+        <tr><th>각인</th><td>IBM Plex Mono / Roboto Mono · 14–16sp · letter-spacing 0.02em</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>컴포넌트 체크리스트</h3>
+  <table class="spec">
+    <tr><th>컴포넌트</th><th>스펙</th><th>접근성</th></tr>
+    <tr><td>DisclaimerBar</td><td>surface 하단 고정 · warn 배경 · 12sp</td><td>TalkBack: “의료 참고 안내”</td></tr>
+    <tr><td>MockBadge</td><td>Demo/API mock 시만 · accent soft</td><td>색만으로 상태 전달 금지 → 텍스트 병기</td></tr>
+    <tr><td>ConfidenceBar</td><td>6px 높이 · % 숫자 병행</td><td>progressbar role + label</td></tr>
+    <tr><td>후보 Card</td><td>전체 행 탭 · sel 2px border</td><td>“후보 1, 70%, 탭하여 확정”</td></tr>
+    <tr><td>촬영 거절</td><td>셔터 disabled + 이유 1문장</td><td>포커스가 버튼에 가지 않게</td></tr>
+  </table>
+</section>
+
+<!-- P4 Universal UX -->
+<section class="page">
+  <span class="page-tag">Universal UX</span>
+  <h2>전 연령 · 최신형 UI 원칙 (2025–2026)</h2>
+  <p class="lead">“젊은 AI 앱”과 “병원 키오스크” 사이 — <strong>스캔 중심·문장 짧음·한 손 조작·실수 복구</strong>.</p>
+
+  <div class="cols3">
+    <div class="box">
+      <strong>① 한 손 · 큰 손가락</strong>
+      Primary는 하단 1/3 · 네비 3탭만 · 설정·언어는 상단 ⋮ (2depth 이하)
+    </div>
+    <div class="box">
+      <strong>② 읽기 부담 ↓</strong>
+      한 화면 메시지 2문장 이내 · 숫자는 %와 막대 동시 · 약명은 한국어 풀네임
+    </div>
+    <div class="box">
+      <strong>③ 실수 복구</strong>
+      모든 결과에 <strong>다시 촬영</strong> · 확정 전 뒤로가기 · 기록 삭제 확인 1회
+    </div>
+    <div class="box">
+      <strong>④ 신뢰 (credibility)</strong>
+      Demo/Mock 배지 · “참고용” 고정 · 오류 시 “카탈로그에 없을 수 있음” (JRD usability 이슈 대응)
+    </div>
+    <div class="box">
+      <strong>⑤ 다국어·다문화</strong>
+      ko/en/ja/zh-Hans/zh-Hant UI · 약명 KO 본문 · 면책은 locale별 법적 톤 검수
+    </div>
+    <div class="box">
+      <strong>⑥ 모션 절제</strong>
+      분석 중 skeleton · Reduce Motion 시 스피너 정적 · confetti/celebration 없음
+    </div>
+  </div>
+
+  <h3>온보딩 (최초 1회 · 3장 이내)</h3>
+  <table class="spec">
+    <tr><th>1</th><td>“사진으로 알약을 <strong>찾을 후보</strong>를 보여 드립니다. 확정은 직접 눌러 주세요.”</td></tr>
+    <tr><th>2</th><td>촬영 팁 일러스트 (밝기·수평·반사) — v1 텍스트 bullet과 동일</td></tr>
+    <tr><th>3</th><td>면책 동의 체크 1개 → 시작 (의료기기 아님)</td></tr>
+  </table>
+
+  <h3>카피 톤 (연령 공통)</h3>
+  <table class="spec compact">
+    <tr><th>O</th><td>탭하여 이 약으로 확정 · 다시 촬영 · 밝은 곳으로 이동해 주세요</td></tr>
+    <tr><th>X</th><td>AI가 찾았어요! · 정확도 99% · 지금 바로 복용하세요</td></tr>
+  </table>
+</section>
+
+<!-- P5 Mockups: default vs large type -->
+<section class="page">
+  <span class="page-tag">Mockups</span>
+  <h2>시안 — 기본 vs 큰 글자 · 후보 탭 영역</h2>
+  <p class="lead">v1 목업 흐름 유지 + <strong>48dp 후보 행</strong> · 큰 글자 모드 시각화.</p>
+  <div class="row" style="margin-top:10px">
+    <div>
+      <h3 style="margin-top:0">기본 (15sp body)</h3>
+      <div class="phone wide">
+        <div class="phone-notch"><span></span></div>
+        <div class="phone-body">
+          <div class="phone-title">결과</div>
+          <p style="font-size:7px;margin-bottom:6px">1개의 알약을 찾았습니다.</p>
+          <div class="pill-card sel">
+            <div class="pill-card-head"><span>1. 훼스탈플러스정</span><span>70%</span></div>
+            <div class="bar"><i style="width:70%"></i></div>
+          </div>
+          <div class="pill-card">
+            <div class="pill-card-head"><span>2. …</span><span>18%</span></div>
+            <div class="bar"><i style="width:18%"></i></div>
+          </div>
+          <div class="pill-card">
+            <div class="pill-card-head"><span>3. …</span><span>6%</span></div>
+            <div class="bar"><i style="width:6%"></i></div>
+          </div>
+          <div class="disclaimer">참고용 · 복용 전 확인</div>
+          <div class="nav"><span>촬영</span><span class="on">결과</span><span>기록</span></div>
+        </div>
+        <div class="touch-hint"></div>
+      </div>
+      <p class="touch-label">후보 전체 행 ≥ 48dp</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">큰 글자 (v1.1)</h3>
+      <div class="phone wide large-type">
+        <div class="phone-notch"><span></span></div>
+        <div class="phone-body">
+          <div class="phone-title">결과</div>
+          <p style="font-size:8.5px;margin-bottom:8px;line-height:1.45">1개의 알약을 찾았습니다.<br/>아래에서 고르세요.</p>
+          <div class="pill-card sel">
+            <div class="pill-card-head"><span>훼스탈플러스정</span><span>70%</span></div>
+            <div class="bar"><i style="width:70%"></i></div>
+            <p style="font-size:7.5px;color:var(--accent-a);font-weight:600;margin-top:4px">✓ 탭하여 확정</p>
+          </div>
+          <div class="btn outline" style="margin-top:auto">다시 촬영</div>
+          <div class="disclaimer">참고용입니다. 복용 전 약사·의사에게 확인하세요.</div>
+          <div class="nav"><span>촬영</span><span class="on">결과</span><span>기록</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="grow">
+      <h3 style="margin-top:0">촬영 — 거절 상태 (공통)</h3>
+      <div class="phone wide">
+        <div class="phone-body">
+          <div class="frame-box" style="background:#2a2a2a;min-height:100px;border-color:#666;border-style:solid">
+            <span style="color:#ccc;font-size:8px">너무 어두습니다</span>
+          </div>
+          <div class="btn outline" style="opacity:.45;margin-top:6px">사진 촬영</div>
+          <p style="font-size:8px;color:var(--warn-ink);margin-top:8px;font-weight:600">밝은 곳으로 이동해 주세요</p>
+          <ul class="tips" style="margin-top:6px">
+            <li>창가·조명 아래 권장</li>
+            <li>플래시는 반사 주의</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Play · Store 그래픽 톤</h3>
+      <p style="font-size:9px;color:var(--muted)">실기 촬영 UI 스크린 · Clinical 배경 · “참고용 식별” 서브카피 · 5언어 스크린 8장 세트 (Feature graphic는 pill SVG + 틸, gradient 히어로 금지)</p>
+    </div>
+  </div>
+</section>
+
+<!-- P6 Roadmap -->
+<section class="page">
+  <span class="page-tag">Roadmap</span>
+  <h2>기능 로드맵 (제품 · 접근성)</h2>
+  <p class="lead">v1 출시 범위와 이후 개선만 정리합니다. (수익·광고·구독 UX는 별도 기획 시 문서 분리)</p>
+
+  <div class="roadmap">
+    <span class="now">v1 · 촬영·후보·확정·기록·Mock API</span>
+    <span class="now">v1 · 5 UI 언어 · M3 · 면책 · 온보딩 3장</span>
+    <span>v1.1 · FastAPI · DUR 패널</span>
+    <span>v1.1 · 큰 글자 · 다크</span>
+    <span>v1.1 · TTS 결과 읽기 (시니어)</span>
+    <span>v1.2 · 기록 내보내기 · 보호자 공유</span>
+  </div>
+
+  <h3>v1 ↔ v2 문서 맵</h3>
+  <table class="spec">
+    <tr><th>ui-brochure.html</th><td>화면 상태별 CSS 폰 목업 (Direction·Capture·Results·History)</td></tr>
+    <tr><th>ui-brochure-v2-universal.html</th><td>레퍼런스 · 토큰 · 전연령 · 로드맵 (본 문서)</td></tr>
+    <tr><th>lib/theme/*</th><td>구현 소스 · 큰 글자는 TextScaler / Theme extension으로 v1.1</td></tr>
+  </table>
+
+  <div class="cols2" style="margin-top:12px">
+    <div class="box" style="background:var(--accent-a-soft)">
+      <strong>팀 합의 체크 (디자인 리뷰)</strong>
+      <ul>
+        <li>Clinical A 유지 · Trust blue는 스토어 A/B만</li>
+        <li>온보딩 3장 + 면책 체크</li>
+        <li>후보 카드 min-height 48dp</li>
+        <li>Noto Sans KR ↔ 스토어 스크린 일치</li>
+      </ul>
+    </div>
+    <div class="box">
+      <strong>추가 UX 제안 (벤치마크+)</strong>
+      <ul>
+        <li>확정 후 <strong>약 사진 확대</strong> 풀스크린 (pinch)</li>
+        <li>“약사에게 보여주기” <strong>한 페이지 요약</strong> (v1.2)</li>
+        <li>햅틱: 확정 시 가벼운 tick (Reduce Motion 존중)</li>
+        <li>내부 테스트: 60+ 5명 · 20대 5명 · Task: 촬영→확정 3분</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="footnote" style="margin-top:16px">
+    PDF: Chrome/Edge → 인쇄 → PDF · 여백 없음 · 배경 그래픽 켜기 · v1과 v2를 이어 붙여 팀 PDF 12p 권장.<br/>
+    레퍼런스 URL (검색용): medisafeapp.com · material.io · developer.apple.com/design ·
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12350549/">PMC age-friendly mobile review</a>
+  </p>
+</section>
+
+</body>
+</html>

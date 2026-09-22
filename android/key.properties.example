@@ -1,0 +1,8 @@
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+# List aliases: keytool -list -keystore "C:\Users\USER\Downloads\sign.jks"
+keyAlias=sian
+# Existing upload key (keep outside repo; path may be absolute on Windows):
+storeFile=C:/Users/USER/Downloads/sign.jks
+# Or a key inside android/ (not committed — *.jks is gitignored):
+# storeFile=../upload-keystore.jks

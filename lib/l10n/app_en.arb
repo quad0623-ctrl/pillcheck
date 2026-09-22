@@ -7,6 +7,64 @@
   "disclaimer": "For reference only. Confirm with a pharmacist or doctor before taking anything.",
   "resultsTitle": "Results",
   "resultsMock": "Mock mode — API not connected yet.",
+  "mockBadge": "Demo",
   "historyTitle": "History",
-  "historyEmpty": "No scans yet."
+  "historyEmpty": "No scans yet.",
+  "onboardingWelcomeTitle": "How PillCheck works",
+  "onboardingWelcomeBody": "We show up to three possible matches from your photo. You tap to confirm — we never decide for you.",
+  "onboardingCaptureTitle": "Tips for a clear photo",
+  "onboardingCaptureTip1": "Fill the frame with the pill.",
+  "onboardingCaptureTip2": "Hold the phone flat above the pill.",
+  "onboardingCaptureTip3": "Avoid glare and harsh reflections.",
+  "onboardingCaptureTip4": "A plain, light surface works best.",
+  "onboardingLegalTitle": "Reference only",
+  "onboardingLegalBody": "PillCheck is not a medical device. Results are for reference. Always confirm with a pharmacist or doctor before taking any medicine.",
+  "onboardingAgreeLabel": "I understand and agree.",
+  "onboardingNext": "Next",
+  "onboardingBack": "Back",
+  "onboardingStart": "Get started",
+  "analyzePhoto": "Analyze",
+  "retakePhoto": "Retake",
+  "noResultsYet": "Take a photo on the Capture tab and tap Analyze to see candidates here.",
+  "catalogScope": "Model scope: {count} drug types (reference only)",
+  "@catalogScope": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "pillsFound": "{count, plural, one{1 pill detected} other{{count} pills detected}}",
+  "@pillsFound": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "tapToConfirmHint": "Tap a candidate to select it, then confirm. We never auto-confirm.",
+  "confirmSelection": "Save confirmed choice",
+  "confirmedSaved": "Saved to History on this device.",
+  "outsideCatalog": "No confident match",
+  "outsideCatalogHint": "The pill may be outside the trained catalog or the photo may be unclear. Retake in better light.",
+  "settingsTitle": "Settings",
+  "privacyPolicy": "Privacy policy",
+  "privacyPolicySubtitle": "How we handle photos and data",
+  "privacyPolicyBody": "PillCheck (kr.sianlab.pillcheck) is operated by Sian Lab.\n\nPhotos you capture are sent to our identification server only when you tap Analyze, unless Demo mode is enabled in your build. We do not require an account.\n\nHistory entries you confirm are stored locally on your device and are not uploaded automatically.\n\nWe do not sell personal data. Contact: quad0623@gmail.com for deletion requests or questions.\n\nThis app is not a medical device. Results are for reference only.",
+  "privacyPolicyUpdated": "Last updated: 2026-09-22",
+  "contactSupport": "Contact",
+  "replayOnboarding": "View intro again",
+  "resetOnboardingFlag": "Reset intro (debug)",
+  "onboardingResetDone": "Intro will show on next cold start.",
+  "aboutDisclaimer": "PillCheck does not diagnose, prescribe, or replace professional advice.",
+  "copyrightNotice": "© 2026 Team SD",
+  "coDevelopedBy": "Co-developed by Team SD.",
+  "agreementStrong": "Models agree — higher confidence",
+  "agreementMedium": "Partial agreement — confirm carefully",
+  "agreementWeak": "Split result — your tap confirms",
+  "imprintLabel": "Imprint",
+  "drugMeta": "{shape} · {color}",
+  "@drugMeta": {
+    "placeholders": {
+      "shape": {"type": "String"},
+      "color": {"type": "String"}
+    }
+  },
+  "cropHintApi": "Fill the frame with one pill (70%+ of image) for best results."
 }
