@@ -9,7 +9,7 @@ Clinical 톤 · 실기 UI 캡처 위에 짧은 헤드라인만 올립니다.
 |---|-----------|---------------|----------------|
 | 1 | 온보딩 1 | 후보를 보여 드립니다 | 확정은 직접 탭하세요 |
 | 2 | 촬영 가이드 | 알약을 또렷하게 | 밝은 곳 · 수평 촬영 |
-| 3 | 촬영 거절(어두움) | 안내가 먼저 | 너무 어두우면 촬영을 막습니다 |
+| 3 | 촬영 · 한 알 | 한 알을 가운데 | 배경은 단순하게 |
 | 4 | 결과 · 후보 3 | 항상 후보 3개 | 신뢰도와 함께 표시 |
 | 5 | 결과 · 탭 확정 | 내가 고른 약 | 자동 확정 없음 |
 | 6 | 기록 | 기기에만 저장 | 계정 없이 로컬 기록 |
@@ -20,12 +20,19 @@ Clinical 톤 · 실기 UI 캡처 위에 짧은 헤드라인만 올립니다.
 
 1. See candidates — You confirm by tap  
 2. Clear photos — Bright light, flat phone  
-3. Quality first — Blocked when too dark  
+3. Center one pill — Keep the background plain  
 4. Three options — Always ranked  
 5. Your choice — No auto-confirm  
 6. On-device history — No account  
 7. Reference only — Ask a pharmacist  
 8. Five languages — Built in  
+
+## 스토어 제목 (런처 이름은 PillCheck 유지)
+
+Play 스토어 제목만 검색용 부제를 붙입니다. 아이콘 아래 이름·패키지 `kr.sianlab.pillcheck`는 바꾸지 않습니다.
+
+- 한국어 (30자 이내): `PillCheck - 알약 참고`
+- 영어 (30자 이내): `PillCheck - Pill Reference`
 
 ## 스토어 짧은 설명 (ko, 80자 내)
 

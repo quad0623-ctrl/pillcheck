@@ -41,7 +41,9 @@ flutter build appbundle --release `
   --dart-define=PILLCHECK_PRIVACY_URL=https://YOUR-SITE/privacy-policy.html
 ```
 
-4. 업로드: `build\app\outputs\bundle\release\app-release.aab`
+4. 업로드: `build\app\outputs\bundle\release\app-release.aab`  
+   **2026-09-23 빌드됨** (47.6MB, `PILLCHECK_MOCK=false`).  
+   스토어 그래픽: `docs\store-assets\png-en\` (아이콘 512, feature 1024×500, screenshot 01–08).
 
 ## GPU 서버 (30종)
 
@@ -73,9 +75,9 @@ Google Play에는 「1인 개발 / 팀 개발」 전용 체크는 없습니다. 
 
 1. **스토어에 보이는 개발자 이름** — Play Console → **설정 → 개발자 계정** (개인 이름 vs **조직/팀명**). 팀명을 쓰려면 조직 계정·D-U-N-S 등 요건 확인.
 2. **콘솔 권한** — **사용자 및 권한**에 친구 Google 계정을 **관리자/개발자**로 초대 (같이 배포·심사 대응).
-3. **심사 메모 (Review notes)** — 제출 시 자유 입력란 예시:
+3. **심사 메모 (Review notes)** — 제출 시 자유 입력란에 아래를 그대로 붙여 넣기 (2026-09-23 프로덕션 AAB 기준):
 
-   `PillCheck is co-developed by Team SD (not a solo project). Copyright © Team SD shown in-app footer and Settings. No test login required. …`
+   `PillCheck is co-developed by Team SD (not a solo project). Copyright © Team SD is shown in the in-app footer and Settings. This is not a medical device: it suggests identification candidates within the trained catalog and does not diagnose, prescribe, or instruct dosing. No account and no test login. Camera is used only when the user takes a photo. The release build talks to the live API (not demo/mock). Please keep the identification server available during review.`
 
 4. **앱 내** — 하단 면책 바 + 설정 하단 `© 2026 Team SD` / 공동 제작 문구 (구현됨).
 
@@ -83,9 +85,25 @@ Google Play에는 「1인 개발 / 팀 개발」 전용 체크는 없습니다. 
 
 ## 스토어 문구 · 그래픽
 
-`docs/play-store-screens-copy.md` 참고. **진단·99%·복용 권유** 문구 금지.
+런처 이름·패키지는 **PillCheck** / `kr.sianlab.pillcheck` 유지. Play 스토어 제목만:
+
+- 한국어: `PillCheck - 알약 참고`
+- 영어: `PillCheck - Pill Reference`
+
+`docs/play-store-screens-copy.md` 참고. **진단·99%·복용 권유** 문구 금지. 스크린 3번은 밝기 차단이 아니라 「한 알을 가운데 / 배경은 단순하게」.
 
 스크린·기능 그래픽 (목업): **`docs/store-assets/play-store-graphics.html`** — Syne/DM Sans 에디토리얼 + Clinical `#1F4D4A`, 라이트/다크 교차 8슬라이드.
+
+## 심사 후 (v1.0.2+)
+
+앱 코드는 1.0.1 심사본을 유지합니다. 통과 뒤에 넣을 항목:
+
+- 촬영 화면 안 오류 안내 (서버 꺼짐, 카메라 권한 거부)
+- 앨범에서 고르기, 알약 프레임 가이드
+- Noto Sans KR 앱 내 포함
+- 저장 후 기록 탭으로 이동
+- TestFlight (Mac 또는 Mac 빌더 + Apple Developer)
+- 수익화는 식별 횟수 제한과 구독. 결과 화면 배너 광고는 넣지 않음
 
 ## iOS (추후)
 
