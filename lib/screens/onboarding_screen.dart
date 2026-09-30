@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pillcheck/l10n/app_localizations.dart';
 import 'package:pillcheck/theme/app_colors.dart';
+import 'package:pillcheck/widgets/app_buttons.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key, required this.onComplete});
@@ -76,6 +77,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         _TipRow(text: l10n.onboardingCaptureTip2),
                         _TipRow(text: l10n.onboardingCaptureTip3),
                         _TipRow(text: l10n.onboardingCaptureTip4),
+                        _TipRow(text: l10n.onboardingCaptureTip5),
+                        _TipRow(text: l10n.onboardingCaptureTip6),
                       ],
                     ),
                   ),
@@ -112,7 +115,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       child: Text(l10n.onboardingBack),
                     ),
                   const SizedBox(width: 8),
-                  FilledButton(
+                  AppFilledButton(
                     onPressed: canContinue ? () => _next(l10n) : null,
                     child: Text(
                       isLast ? l10n.onboardingStart : l10n.onboardingNext,

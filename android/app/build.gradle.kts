@@ -61,3 +61,10 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Release resource linking (AppCompat dialog layouts used by plugins).
+    // Matching layout/anim/drawable XML also lives under src/main/res so
+    // the linker can see them when the Gradle resource merge drops them.
+    implementation("androidx.appcompat:appcompat:1.7.0")
+}

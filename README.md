@@ -6,7 +6,8 @@
 
 - **App:** Flutter (`lib/`)
 
-- **Server:** FastAPI + 30-class Keras (`server/app/main.py`)
+- **Production server:** partner FastAPI API 0.6 (`POST /v1/identify`)
+- **Legacy demo server:** 30-class Keras (`server/app/main.py`)
 
 - **Weights:** not in Git — `C:\Users\USER\PillCheck_AI_Project\runs\` or Elice bucket
 
@@ -95,17 +96,27 @@ flutter run --dart-define=PILLCHECK_MOCK=false --dart-define=PILLCHECK_API_URL=h
 
 See **`docs/server-overview.md`**. Default base URL when mock is off:
 
-`https://desktop-uv0oi23.tail58aa66.ts.net` → `POST /v1/identify_crop` (field `image`).
+`https://desktop-uv0oi23.tail58aa66.ts.net` → `POST /v1/identify` (field `image`, full photo).
+
+The app also uses:
+
+- `POST /v1/identify_sides` for the same pill's other side
+- `POST /v1/dur/check` after a confirmed or user-selected result
+- `GET /v1/health` for service status
 
 ```powershell
 flutter run --dart-define=PILLCHECK_MOCK=false
 ```
 
-Optional overrides: `PILLCHECK_IDENTIFY_PATH`, `PILLCHECK_HEALTH_PATH`, `PILLCHECK_IMAGE_FIELD`.
+Optional overrides: `PILLCHECK_IDENTIFY_PATH`,
+`PILLCHECK_IDENTIFY_SIDES_PATH`, `PILLCHECK_DUR_CHECK_PATH`,
+`PILLCHECK_HEALTH_PATH`, `PILLCHECK_IMAGE_FIELD`.
 
 ## Demo / Mock (internal test only)
 
-Default `PILLCHECK_MOCK=true` shows sample candidates with **Demo** badge.
+Default `PILLCHECK_MOCK=false` uses the production API. Set
+`--dart-define=PILLCHECK_MOCK=true` only for internal UI testing; the app then
+shows a **Demo** badge.
 
 
 

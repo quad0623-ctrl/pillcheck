@@ -15,6 +15,7 @@ abstract final class AppTheme {
       error: AppColors.warningInk,
       onError: Colors.white,
       outline: AppColors.line,
+      onSurfaceVariant: AppColors.muted,
     );
 
     final base = ThemeData(
@@ -28,33 +29,46 @@ abstract final class AppTheme {
         fontSize: 22,
         fontWeight: FontWeight.w700,
         color: AppColors.ink,
-        letterSpacing: -0.3,
+        height: 1.3,
+      ),
+      titleLarge: GoogleFonts.notoSansKr(
+        fontSize: 22,
+        fontWeight: FontWeight.w700,
+        color: AppColors.ink,
+        height: 1.3,
       ),
       titleMedium: GoogleFonts.notoSansKr(
         fontSize: 16,
         fontWeight: FontWeight.w600,
         color: AppColors.ink,
+        height: 1.35,
+      ),
+      titleSmall: GoogleFonts.notoSansKr(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: AppColors.ink,
+        height: 1.35,
       ),
       bodyLarge: GoogleFonts.notoSansKr(
-        fontSize: 15,
+        fontSize: 16,
         fontWeight: FontWeight.w400,
         color: AppColors.ink,
-        height: 1.5,
+        height: 1.45,
       ),
       bodyMedium: GoogleFonts.notoSansKr(
-        fontSize: 14,
+        fontSize: 16,
         fontWeight: FontWeight.w400,
-        color: AppColors.muted,
+        color: AppColors.ink,
         height: 1.45,
       ),
       labelLarge: GoogleFonts.notoSansKr(
-        fontSize: 15,
+        fontSize: 16,
         fontWeight: FontWeight.w600,
       ),
       bodySmall: GoogleFonts.notoSansKr(
-        fontSize: 12,
+        fontSize: 14,
         fontWeight: FontWeight.w400,
-        color: AppColors.muted,
+        color: AppColors.ink,
         height: 1.4,
       ),
     );
@@ -73,11 +87,12 @@ abstract final class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.surface,
         indicatorColor: AppColors.accentSoft,
+        height: 64,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return GoogleFonts.notoSansKr(
-            fontSize: 12,
-            fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+            fontSize: 13,
+            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
             color: selected ? AppColors.accent : AppColors.muted,
           );
         }),
@@ -93,24 +108,26 @@ abstract final class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.accent,
           foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          minimumSize: const Size(64, 48),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           textStyle: textTheme.labelLarge,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.ink,
-          side: const BorderSide(color: AppColors.line),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+          foregroundColor: AppColors.accent,
+          side: const BorderSide(color: AppColors.accent),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          minimumSize: const Size(64, 48),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
       cardTheme: CardThemeData(
         color: AppColors.surface,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(16),
           side: const BorderSide(color: AppColors.line),
         ),
         margin: EdgeInsets.zero,

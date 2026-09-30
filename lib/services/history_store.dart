@@ -28,4 +28,15 @@ abstract final class HistoryStore {
     list.insert(0, entry);
     await save(list);
   }
+
+  static Future<void> remove(String id) async {
+    final list = await load();
+    list.removeWhere((entry) => entry.id == id);
+    await save(list);
+  }
+
+  static Future<void> clear() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_key);
+  }
 }

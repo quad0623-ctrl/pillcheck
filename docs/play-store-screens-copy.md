@@ -7,23 +7,23 @@ Clinical 톤 · 실기 UI 캡처 위에 짧은 헤드라인만 올립니다.
 
 | # | 화면 캡처 | 헤드라인 (ko) | 서브 (ko, 1줄) |
 |---|-----------|---------------|----------------|
-| 1 | 온보딩 1 | 후보를 보여 드립니다 | 확정은 직접 탭하세요 |
-| 2 | 촬영 가이드 | 알약을 또렷하게 | 밝은 곳 · 수평 촬영 |
-| 3 | 촬영 · 한 알 | 한 알을 가운데 | 배경은 단순하게 |
-| 4 | 결과 · 후보 3 | 항상 후보 3개 | 신뢰도와 함께 표시 |
-| 5 | 결과 · 탭 확정 | 내가 고른 약 | 자동 확정 없음 |
-| 6 | 기록 | 기기에만 저장 | 계정 없이 로컬 기록 |
+| 1 | 온보딩 1 | 찍고 직접 확인하세요 | 앱이 복용을 결정하지 않습니다 |
+| 2 | 촬영 가이드 | 한 장에 여러 알약 | 사진 전체를 분석합니다 |
+| 3 | 갤러리 선택 | 찍은 사진도 분석 | 카메라·갤러리 모두 지원 |
+| 4 | 결과 상태 | 식별됨 · 선택 필요 · 식별 불가 | 목록 밖 약은 이름 미표시 |
+| 5 | 결과 · 후보 선택 | 비슷한 약은 직접 선택 | 필요하면 같은 알약의 뒷면 촬영 |
+| 6 | 참고 기록 | 기기에만 저장 | 계정 없이 삭제 가능 |
 | 7 | 면책 바 강조 | 참고용입니다 | 복용 전 약사·의사 확인 |
 | 8 | 5개 언어 설정 | 다국어 UI | ko · en · ja · 中文 |
 
 ## en (짧은 헤드라인)
 
-1. See candidates — You confirm by tap  
-2. Clear photos — Bright light, flat phone  
-3. Center one pill — Keep the background plain  
-4. Three options — Always ranked  
-5. Your choice — No auto-confirm  
-6. On-device history — No account  
+1. Photograph, then confirm — The app never decides dosing  
+2. Multiple pills, one photo — Full-frame analysis  
+3. Camera or gallery — Use an existing photo  
+4. Clear result states — Unlisted drugs are not named  
+5. Your choice — Scan the same pill's other side if needed  
+6. On-device references — No account, easy deletion  
 7. Reference only — Ask a pharmacist  
 8. Five languages — Built in  
 
@@ -36,7 +36,7 @@ Play 스토어 제목만 검색용 부제를 붙입니다. 아이콘 아래 이�
 
 ## 스토어 짧은 설명 (ko, 80자 내)
 
-사진으로 알약 후보를 찾아 보세요. 후보 3개·직접 확정. 참고용이며 의료기기가 아닙니다.
+사진으로 알약을 좁혀 보고 직접 확인하세요. 식약처 연계 안전정보를 제공하는 참고용 앱입니다.
 
 ## 주의 (카피 Don't)
 

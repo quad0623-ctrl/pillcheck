@@ -16,8 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureTitle => 'Capture';
 
   @override
-  String get captureHint =>
-      'Fill the frame with pills. Hold the phone flat above them.';
+  String get captureHint => 'Fill the center with the pills.';
 
   @override
   String get takePhoto => 'Take photo';
@@ -46,22 +45,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingWelcomeBody =>
-      'We show up to three possible matches from your photo. You tap to confirm — we never decide for you.';
+      'Photo AI references 4,519 drugs. If several look alike, we show up to 8 candidates. Results are for reference only—not a final diagnosis. You choose when needed.';
 
   @override
   String get onboardingCaptureTitle => 'Tips for a clear photo';
 
   @override
-  String get onboardingCaptureTip1 => 'Fill the frame with the pill.';
+  String get onboardingCaptureTip1 =>
+      'Move closer until the pills fill the center box. Leave a small margin so the pills themselves are not cut off.';
 
   @override
-  String get onboardingCaptureTip2 => 'Hold the phone flat above the pill.';
+  String get onboardingCaptureTip2 =>
+      'Hold the phone flat above the pills, with the imprint facing the camera.';
 
   @override
-  String get onboardingCaptureTip3 => 'Avoid glare and harsh reflections.';
+  String get onboardingCaptureTip3 =>
+      'Use light from the side, not the flash. A shallow shadow makes the letters readable.';
 
   @override
-  String get onboardingCaptureTip4 => 'A plain, light surface works best.';
+  String get onboardingCaptureTip4 =>
+      'Use a plain surface. White pills on dark paper, colored pills on white paper. Group several pills in the center.';
+
+  @override
+  String get onboardingCaptureTip5 =>
+      'One to four pills per photo helps read imprints more clearly.';
+
+  @override
+  String get captureCoachLine =>
+      '1–4 pills per photo\nPlain dark surface · Phone level, directly overhead\nMove in close · Flash off\nEven light · Avoid glare and hard shadows';
+
+  @override
+  String get onboardingCaptureTip6 =>
+      'Hold the phone level, directly above the pill, and avoid glare and hard shadows.';
+
+  @override
+  String get nationalTwinBody =>
+      'More than one drug shares this imprint and look. Choose one, or photograph the other side.';
+
+  @override
+  String get appearanceClippedHint =>
+      'The photo is too bright and the color is blown out. Turn the flash off and take it again.';
+
+  @override
+  String get appearanceUnreliableHint =>
+      'Color and size are uncertain. A color match is for reference only.';
+
+  @override
+  String get faceKindLogo =>
+      'This side shows a logo. Photograph the imprint on the other side.';
+
+  @override
+  String get faceKindScoreOnly =>
+      'This side shows only a score line. Photograph the imprint on the other side.';
+
+  @override
+  String get faceKindBlank =>
+      'This side has no imprint. Photograph the other side.';
+
+  @override
+  String get exposureLocked => 'Brightness is locked to this spot.';
+
+  @override
+  String get analyzeStepFindPills => 'Step 1/3: Finding pills…';
+
+  @override
+  String get analyzeStepReadImprint => 'Step 2/3: Reading imprints…';
+
+  @override
+  String get analyzeStepMatchName => 'Step 3/3: Matching names…';
 
   @override
   String get onboardingLegalTitle => 'Reference only';
@@ -90,11 +141,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noResultsYet =>
-      'Take a photo on the Capture tab and tap Analyze to see candidates here.';
+      'Analyze a photo on Capture. The result shows up here.';
 
   @override
   String catalogScope(int count) {
-    return 'Model scope: $count drug types (reference only)';
+    return 'This check covers $count oral medicines. If a drug is not on the list, its name is not shown.';
   }
 
   @override
@@ -110,20 +161,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tapToConfirmHint =>
-      'Tap a candidate to select it, then confirm. We never auto-confirm.';
+      'A shown name is the identified result. If several candidates appear, choose one.';
 
   @override
-  String get confirmSelection => 'Save confirmed choice';
+  String get confirmSelection => 'Save as reference';
 
   @override
-  String get confirmedSaved => 'Saved to History on this device.';
+  String get confirmedSaved => 'Reference saved on this device.';
 
   @override
-  String get outsideCatalog => 'No confident match';
+  String get outsideCatalog => 'Not recognized';
 
   @override
   String get outsideCatalogHint =>
-      'The pill may be outside the trained catalog or the photo may be unclear. Retake in better light.';
+      'The pill may not be in the database or the photo may be unclear. Retake in better light.';
 
   @override
   String get settingsTitle => 'Settings';
@@ -181,6 +232,505 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cropHintApi =>
-      'Fill the frame with one pill (70%+ of image) for best results.';
+  String get fullFrameHintApi =>
+      'The photo is sent as taken, without cropping.';
+
+  @override
+  String get statusConfirmed => 'Identified';
+
+  @override
+  String get statusUnsure => 'Needs your choice';
+
+  @override
+  String get statusUnknown => 'Not recognized';
+
+  @override
+  String get statusUnknownHint =>
+      'This pill may not be in the database or the photo may be unclear.';
+
+  @override
+  String pillNumber(int n) {
+    return 'Pill $n';
+  }
+
+  @override
+  String get choicesPrompt => 'Several drugs look alike. Choose one.';
+
+  @override
+  String get imprintConflictWarning =>
+      'Imprint readers disagree with another signal. Confirm with a professional.';
+
+  @override
+  String get durLoadingHint => 'Loading drug safety (DUR) information…';
+
+  @override
+  String get durSectionTitle => 'Safety information (DUR)';
+
+  @override
+  String get durListedFalse =>
+      'No DUR warnings are listed for this product. This does not mean it is safe.';
+
+  @override
+  String durSameIngredientProxy(String name) {
+    return 'Based on a marketed product with the same ingredient ($name).';
+  }
+
+  @override
+  String get durMfdsOriginal => 'MFDS original';
+
+  @override
+  String get durIngredientFallback => 'this ingredient';
+
+  @override
+  String get durGroupFallback => 'the same effect';
+
+  @override
+  String get durPlainContraindicationMix =>
+      'This ingredient may interact with other medicines. Ask a doctor or pharmacist before combining.';
+
+  @override
+  String get durPlainPregnancy =>
+      'Do not use if you are pregnant or may become pregnant.';
+
+  @override
+  String get durPlainAge =>
+      'May not be suitable for certain ages. See the original text below.';
+
+  @override
+  String durPlainDoseLimit(String ingr) {
+    return '$ingr has a daily limit. Combining products with the same ingredient can exceed it.';
+  }
+
+  @override
+  String get durPlainDuration => 'Do not use longer than directed.';
+
+  @override
+  String get durPlainElderly => 'Use with extra care in older adults.';
+
+  @override
+  String durPlainDuplicateEffect(String group) {
+    return 'Other medicines with $group may overlap — effects could be excessive.';
+  }
+
+  @override
+  String get durPlainDoNotSplit =>
+      'Swallow whole — do not crush, chew, or split.';
+
+  @override
+  String get durPlainAdditive => 'Contains additives some people should avoid.';
+
+  @override
+  String get durPlainGeneric => 'See the official text below.';
+
+  @override
+  String get durInteractionTitle => 'Drug interaction';
+
+  @override
+  String durInteractionBody(String a, String b) {
+    return '$a and $b should not be taken together.';
+  }
+
+  @override
+  String get durDuplicateTitle => 'Duplicate effect';
+
+  @override
+  String durDuplicateBody(String group) {
+    return 'These medicines may share the same effect ($group).';
+  }
+
+  @override
+  String get durProductInfoTitle => 'Product information';
+
+  @override
+  String get durProductName => 'Product';
+
+  @override
+  String get durCompany => 'Company';
+
+  @override
+  String get durOtcType => 'Type';
+
+  @override
+  String get durDrugClass => 'Class';
+
+  @override
+  String get durAppearance => 'Appearance';
+
+  @override
+  String get durIngredients => 'Ingredients';
+
+  @override
+  String get durStorage => 'Storage';
+
+  @override
+  String get durDocEfficacy => 'Efficacy (PDF)';
+
+  @override
+  String get durDocUsage => 'Dosage (PDF)';
+
+  @override
+  String get durDocCaution => 'Cautions (PDF)';
+
+  @override
+  String get durMfdsDetail => 'MFDS detail page';
+
+  @override
+  String get linkOpenFailed => 'Could not open link';
+
+  @override
+  String get pickFromGallery => 'Choose from gallery';
+
+  @override
+  String get chooseAnotherPhoto => 'Choose another photo';
+
+  @override
+  String get guideFrameHint => 'Fill this frame with the pills.';
+
+  @override
+  String get msgConfirmed =>
+      'Identified. Confirm with a pharmacist or doctor before taking it.';
+
+  @override
+  String get msgTied =>
+      'Several drugs match this side. Choose one, or photograph the other side of the same pill.';
+
+  @override
+  String get msgNotRecognized =>
+      'Not recognized. It may be outside the list, or the photo may be unclear.';
+
+  @override
+  String msgOutsideCatalog(String text) {
+    return 'The imprint \"$text\" was read. It is not on the list, so no drug name is shown.';
+  }
+
+  @override
+  String get msgUnsureRetake =>
+      'This side is not clear enough to name the drug. Photograph this pill alone, closer, with light from the side, or shoot the other side.';
+
+  @override
+  String get msgSidesDiffer =>
+      'These two photos look like different pills. Flip the same pill and try again.';
+
+  @override
+  String get hintSmall =>
+      'This pill looks small. Photograph that pill alone, larger, in the center.';
+
+  @override
+  String get hintBlur => 'The photo looks blurry. Hold steady and retake.';
+
+  @override
+  String get scanOtherSide => 'Photograph the other side';
+
+  @override
+  String get otherSideTitle => 'Scan the same pill\'s other side';
+
+  @override
+  String get otherSideHint =>
+      'Keep the same pill and flip it over. Do not use a different pill.';
+
+  @override
+  String get takeOtherSidePhoto => 'Take other-side photo';
+
+  @override
+  String get retryAction => 'Retry';
+
+  @override
+  String get errorTimeout =>
+      'The server took too long. Check your connection and try again.';
+
+  @override
+  String get errorNetwork =>
+      'Could not connect to the server. Check Wi-Fi or mobile data.';
+
+  @override
+  String get errorServer =>
+      'The service is temporarily unavailable. Please try again.';
+
+  @override
+  String get errorOtherSide =>
+      'Could not compare the two sides. Please try again.';
+
+  @override
+  String get errorMissingPillBox =>
+      'This result cannot scan the other side. Analyze the full photo again.';
+
+  @override
+  String get serviceStatus => 'Identification service';
+
+  @override
+  String get serviceChecking => 'Checking connection…';
+
+  @override
+  String get serviceOnline => 'Online';
+
+  @override
+  String get serviceOffline => 'Offline — identification may not work';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get errorNoPills =>
+      'No pills were found. Move closer, use a plain background, and keep every pill fully visible.';
+
+  @override
+  String get saveReferenceTitle => 'Save reference results?';
+
+  @override
+  String saveReferenceSummary(int saved, int skipped) {
+    return '$saved pill(s) will be saved. $skipped unresolved pill(s) will be skipped.';
+  }
+
+  @override
+  String get cancelAction => 'Cancel';
+
+  @override
+  String get saveReferenceAction => 'Save reference';
+
+  @override
+  String referencesSaved(int count) {
+    return '$count reference(s) saved on this device.';
+  }
+
+  @override
+  String get viewHistory => 'View history';
+
+  @override
+  String get clearHistory => 'Clear history';
+
+  @override
+  String get clearHistoryTitle => 'Clear all reference history?';
+
+  @override
+  String get clearHistoryBody =>
+      'This removes all saved references from this device. It cannot be undone.';
+
+  @override
+  String get deleteHistoryTitle => 'Delete this reference?';
+
+  @override
+  String get deleteHistoryBody =>
+      'This saved reference will be removed from this device.';
+
+  @override
+  String get deleteAction => 'Delete';
+
+  @override
+  String get undoAction => 'Undo';
+
+  @override
+  String get historyDeleted => 'Reference deleted.';
+
+  @override
+  String get historyCode => 'Drug code';
+
+  @override
+  String get historySavedAt => 'Saved';
+
+  @override
+  String get historyReferenceNotice =>
+      'Reference only. Confirm the pill with a pharmacist or doctor before taking it.';
+
+  @override
+  String get settingsLanguage => 'App language';
+
+  @override
+  String get settingsLanguageSubtitle => 'Buttons and on-screen guidance';
+
+  @override
+  String get languageSystem => 'Use device language';
+
+  @override
+  String get languageKorean => '한국어';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageJapanese => '日本語';
+
+  @override
+  String get languageChineseSimplified => '简体中文';
+
+  @override
+  String get languageChineseTraditional => '繁體中文';
+
+  @override
+  String get detectionPreviewTitle => 'Detected pills in photo';
+
+  @override
+  String get cameraUnavailable =>
+      'Could not open the camera. Choose a photo from your gallery.';
+
+  @override
+  String get shapeRound => 'Round';
+
+  @override
+  String get shapeOval => 'Oval';
+
+  @override
+  String get shapeCapsule => 'Capsule-shaped';
+
+  @override
+  String get shapeTriangle => 'Triangle';
+
+  @override
+  String get shapeSquare => 'Square';
+
+  @override
+  String get shapePentagon => 'Pentagon';
+
+  @override
+  String get shapeHexagon => 'Hexagon';
+
+  @override
+  String get shapeOctagon => 'Octagon';
+
+  @override
+  String get shapeDiamond => 'Diamond';
+
+  @override
+  String get colorWhite => 'White';
+
+  @override
+  String get colorPink => 'Pink';
+
+  @override
+  String get colorYellow => 'Yellow';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorLightGreen => 'Light green';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorPurple => 'Purple';
+
+  @override
+  String get colorBrown => 'Brown';
+
+  @override
+  String get colorGray => 'Gray';
+
+  @override
+  String get colorBlack => 'Black';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get analyzingOnServer => 'Analyzing on server…';
+
+  @override
+  String get analyzeOfflineHint =>
+      'Cannot analyze while offline. Check Wi-Fi or mobile data.';
+
+  @override
+  String get galleryFrameHintTitle => 'Compare with the guide frame';
+
+  @override
+  String get galleryFrameHintBody =>
+      'Like the white frame on the Capture tab, keeping the full pill in view helps identification. Choose another photo if needed.';
+
+  @override
+  String get galleryFrameHintDismiss => 'OK';
+
+  @override
+  String get firstSaveCoachTitle => 'Reference saved';
+
+  @override
+  String get firstSaveCoachBody =>
+      'Open the History tab to review saved pills. Always confirm the actual pill with a pharmacist or doctor before taking it.';
+
+  @override
+  String get durTypeContraindication => 'Contraindication';
+
+  @override
+  String get durTypePregnancy => 'Pregnancy & nursing';
+
+  @override
+  String get durTypeAge => 'Age restriction';
+
+  @override
+  String get durTypeDose => 'Dose & administration';
+
+  @override
+  String get durTypeDuration => 'Duration of use';
+
+  @override
+  String get durTypeElderly => 'Elderly caution';
+
+  @override
+  String get durTypeDuplicate => 'Duplicate ingredient';
+
+  @override
+  String get durTypeDoNotSplit => 'Do not split';
+
+  @override
+  String get durTypeAdditive => 'Additive effects';
+
+  @override
+  String get durTypeGeneric => 'Caution';
+
+  @override
+  String get demoFlowTitle => '30-second demo flow';
+
+  @override
+  String get demoFlowSubtitle => 'Save → History → Detail';
+
+  @override
+  String get demoFlowBody =>
+      '1. On Capture, analyze a photo, pick drugs on Results, then tap Save reference.\n2. Open the History tab and tap the item you just saved.\n3. On the detail screen, review drug info and DUR summary.\n\nFor demos: confirm Wi-Fi and that the server is online first.';
+
+  @override
+  String get nationalListTitle => 'Candidate from the imprint';
+
+  @override
+  String get nationalListBody =>
+      'This drug is not in the 4,519 photo list. It was found from the official imprint list and is not confirmed. Compare the official photo with the real pill.';
+
+  @override
+  String get choicesPromptSingle =>
+      'Check whether this candidate matches the pill.';
+
+  @override
+  String get officialPhotoTitle => 'Official photo';
+
+  @override
+  String get officialPhotoMissing => 'The official photo could not be loaded.';
+
+  @override
+  String get sidesUpdated => 'This pill was updated from the other-side photo.';
+
+  @override
+  String get durTabooTitle => 'Ingredients not to combine';
+
+  @override
+  String get durTabooBody =>
+      'From the official list, including drugs not in this photo. This does not mean the drug is safe.';
+
+  @override
+  String get yourPhotoLabel => 'Your photo';
+
+  @override
+  String get predictedDrugLabel => 'Predicted drug (official)';
+
+  @override
+  String get nationalPairExactHint =>
+      'Both imprints matched as a pair on the national list. Compare with the real pill.';
+
+  @override
+  String get durUnknownCodesTitle => 'DUR lookup incomplete';
+
+  @override
+  String durUnknownCodesBody(String codes) {
+    return 'No DUR data for: $codes. This does not mean the drug is safe.';
+  }
 }

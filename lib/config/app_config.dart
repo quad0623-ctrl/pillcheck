@@ -9,4 +9,7 @@ abstract final class AppConfig {
     'PILLCHECK_SUPPORT_EMAIL',
     defaultValue: 'quad0623@gmail.com',
   );
+
+  /// Identifiable drugs per partner catalog (classifier codes.json).
+  static const int catalogIdentifiableCount = 4519;
 }
