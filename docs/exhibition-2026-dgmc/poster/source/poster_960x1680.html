@@ -287,7 +287,7 @@ table.m td{padding:7px 12px}
 .teamcard .mem b{color:#fff;font-family:Paperlogy;font-weight:800;font-size:32px;min-width:140px}
 .teamcard .ct{font-size:24px}
 .teamcard .og{font-size:22px;color:#aab8dc;margin-top:auto}
-.ph{border:2px dashed #ffd84d;color:#ffd84d;border-radius:10px;padding:2px 12px;font-size:22px;font-weight:700}
+
 
 .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .tags{flex-wrap:wrap;gap:12px}
@@ -399,6 +399,85 @@ table.cmp td.pc{font-size:38px}
 .prob b{font-size:26px;white-space:nowrap;letter-spacing:-.5px}
 table.cmp th:first-child{width:262px}
 table.cmp th.f{white-space:nowrap;font-size:26px}
+
+/* ---- v6 ---- */
+.qr-top .u2{font-size:19px;color:#aab8dc;margin-top:2px}
+.qr-top .live{font-size:22px}
+.str{display:grid;grid-template-columns:1fr;gap:14px}
+.sc{background:#fff;border-radius:24px;padding:18px 24px;box-shadow:0 8px 22px rgba(29,79,224,.08)}
+.sc .sh{display:flex;align-items:center;gap:12px;font-family:Paperlogy;font-weight:800;font-size:32px;color:var(--navy);margin-bottom:8px}
+.sc .si{width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-family:Paperlogy;font-weight:800}
+.sc.mf{background:linear-gradient(110deg,#ffffff,#e3f8f3)}
+.sc.mf .si{background:var(--teal);color:#06231d}
+.sc ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.sc li{font-size:26px;line-height:1.4;padding-left:22px;position:relative;color:var(--ink)}
+.sc li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.sc.mf li::before{background:var(--teal)}
+.sc li b{color:var(--navy)}
+.teamcard .url{margin-top:auto;font-size:20px;color:#ffd84d;font-weight:700;letter-spacing:-.2px}
+
+.col{gap:74px}
+.str{gap:10px}
+.sc{padding:13px 22px}
+.sc .sh{font-size:30px;margin-bottom:4px}
+.sc .si{width:42px;height:42px;font-size:22px}
+.sc li{font-size:25px;line-height:1.36}
+.sc li::before{top:14px}
+.teamcard{gap:10px;padding:22px 28px}
+.teamcard .tt{font-size:34px;padding-bottom:4px}
+.teamcard .mem b{font-size:34px}
+.teamcard .desc{font-size:22px}
+.teamcard .url{font-size:19px}
+body{word-break:keep-all}
+.teamcard .url{white-space:nowrap;font-size:17px;letter-spacing:-.3px}
+
+/* ---- v8 final QA ---- */
+/* [치명2] identical phone frames: same aspect, crop from top */
+.phone .frame img{aspect-ratio:1100/2540;object-fit:cover;object-position:top}
+.phone{width:396px}
+.feat .mid{height:860px}
+.feat .mid .t{font-size:29px}
+/* [중요4,5] hero: larger QR card, stats fill the height */
+.hero-right{align-self:stretch;align-items:stretch}
+.stats{justify-content:stretch;gap:16px}
+.stat{flex:1;width:380px;display:flex;flex-direction:column;justify-content:center;padding:12px 24px}
+.stat .n{font-size:66px}
+.qr-top{width:352px;padding:14px 18px 12px}
+.qr-top img{width:268px;height:268px;padding:0;margin:6px 0 6px;border-radius:12px}
+.qr-top .t{font-size:31px}
+/* 01/04 equal height so 02/05 headers align */
+.prob{min-height:234px}
+/* funnel boxes even */
+.fz{flex:1 1 0}
+.fz:first-child{flex:1.7 1 0}
+/* arrow glyph */
+.arw{font-family:NotoKR;font-weight:700}
+/* mstrip caption */
+.mstrip .tr2{background:transparent;box-shadow:none;color:var(--muted);font-weight:500;padding:0 4px;font-size:22px}
+/* bottom band: next steps + bigger url */
+.bottom{grid-template-columns:1.12fr 1.1fr 470px}
+.nxt{margin-top:16px}
+.nxt .nt{font-family:Paperlogy;font-weight:800;font-size:26px;color:var(--navy);margin-bottom:8px}
+.nxt ol{list-style:none;counter-reset:n;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.nxt li{counter-increment:n;display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;font-size:23px;line-height:1.25;box-shadow:0 4px 12px rgba(29,79,224,.07)}
+.nxt li::before{content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.teamcard .url{font-size:20px}
+/* equalise column bottoms */
+.col:first-child > section:last-child{margin-top:28px}
+
+.qr-top img{width:244px;height:244px;margin:4px 0}
+.qr-top{padding:10px 16px 10px;width:330px}
+.qr-top .live{font-size:21px}
+.qr-top .t{font-size:29px;line-height:1.2}
+.stat .n{font-size:60px}
+.hero-right{max-height:367px}
+.nxt li{padding:6px 10px;font-size:22px}
+.nxt ol{gap:6px 10px}
+.nxt{margin-top:12px}
+.nxt .nt{font-size:24px;margin-bottom:6px}
+.flow{grid-template-columns:155.5px 36px 1fr}
+.col:first-child > section:last-child{margin-top:42px}
+.nxt li{font-weight:600;color:var(--navy);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -430,19 +509,20 @@ table.cmp th.f{white-space:nowrap;font-size:26px}
     <div class="hero-right">
       <div class="stats">
         <div class="stat"><div class="n">4,519<small>종</small></div><div class="l">사진만으로 바로 알아보는 약</div></div>
-        <div class="stat"><div class="n">25,000<small>여 종</small></div><div class="l">알약 글자·모양·색으로 찾는 약</div></div>
+        <div class="stat"><div class="n">25,000<small>여종</small></div><div class="l">알약 글자·모양·색으로 찾는 약</div></div>
       </div>
       <div class="qr qr-top">
-        <div class="live">LIVE DEMO</div>
-        <img src="img/qr.png" alt="라이브 데모 QR">
-        <div class="t">직접 써 보세요</div>
+        <div class="live">데모 · 팀 소개</div>
+        <img src="img/qr_showcase_q4.png" alt="소개 페이지 QR">
+        <div class="t">QR로 바로 써보세요</div>
+        <div class="u2">라이브 데모 · 개발 과정 · 팀</div>
       </div>
     </div>
   </div>
 
 <div class="tags">
-        <span># 여러 알약 한 번에</span><span># 알약 글자 판독</span><span># 확실할 때만 알려 줌</span>
-        <span># 병용금기 확인</span><span># 쉬운 말 안내</span><span># 직접 만든 AI 모델</span>
+        <span>#여러 알약 한 번에</span><span>#알약 글자 판독</span><span>#확실할 때만 답함</span>
+        <span>#병용금기 확인</span><span>#쉬운 말 안내</span><span>#직접 만든 AI</span>
       </div>
 
   <div class="grid">
@@ -450,12 +530,12 @@ table.cmp th.f{white-space:nowrap;font-size:26px}
     <div class="col">
       <section>
         <div class="sec-t"><span class="dot"></span><h2><span class="no">01</span>프로젝트 소개</h2><span class="rule"></span></div>
-        <div class="quote">“찍으면 이름을 알려 주고, 위험하면 경고합니다”</div>
-        <p class="body">휴대폰으로 알약을 찍으면 <b>PillCheck</b>가 사진 속 알약을 <mark>하나하나 찾아 이름을 알려 줍니다</mark>. AI 판단, 알약 글자 판독, 식약처 목록을 서로 맞춰 본 뒤에만 이름을 보여 주고, <mark>함께 먹으면 안 되는 약</mark>이 있는지도 <b>쉬운 말</b>로 알려 줍니다.</p>
+        <div class="quote">“찍으면 약 이름을, 위험하면 경고를”</div>
+        <p class="body">휴대폰으로 알약을 찍으면 <b>PillCheck</b>가 <mark>알약을 하나하나 찾아 이름을 알려줍니다</mark>. 확실할 때만 이름을 보여주고, <mark>함께 먹으면 안 되는 약</mark>도 <b>쉬운 말</b>로 알려줍니다.</p>
         <div class="problems">
-          <div class="prob"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17.2v.1"/></svg></div><b>정체 모를 낱알</b>봉투에서 꺼낸 알약은 무슨 약인지 알기 어렵습니다</div>
-          <div class="prob"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></div><b>여러 약 함께 복용</b>약을 여러 개 드시는 어르신은 같이 먹어도 되는지 알기 어렵습니다</div>
-          <div class="prob"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div><b>이름을 알아야 조회</b>기존 의약품 안전 조회(DUR)는 약 이름을 알아야 쓸 수 있습니다</div>
+          <div class="prob"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17.2v.1"/></svg></div><b>정체 모를 낱알</b>봉투에서 꺼내면 무슨 약인지 알 수 없습니다</div>
+          <div class="prob"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></div><b>여러 약 함께 복용</b>어르신은 함께 먹어도 되는지 알기 어렵습니다</div>
+          <div class="prob"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div><b>이름을 알아야 조회</b>기존 DUR 조회는 약 이름부터 알아야 합니다</div>
         </div>
       </section>
 
@@ -464,8 +544,8 @@ table.cmp th.f{white-space:nowrap;font-size:26px}
         <div class="feat">
           <div class="phone">
             <div class="frame"><img src="img/screen_scan.png" alt="촬영 화면: 알약 3개 검출"></div>
-            <h3>찍으면, 찾아 준다</h3>
-            <p>여러 알약을 한 번에 찍으면<br>알약마다 번호를 붙여 찾아 줍니다</p>
+            <h3>여러 알약을 한 번에</h3>
+            <p>한 장에 찍으면 알약마다<br>번호를 붙여 하나씩 찾아줍니다</p>
           </div>
           <div class="mid">
             <div class="arrow"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
@@ -473,8 +553,8 @@ table.cmp th.f{white-space:nowrap;font-size:26px}
           </div>
           <div class="phone">
             <div class="frame"><img src="img/screen_result.png" alt="결과 화면: 확인됨·불확실·병용금기"></div>
-            <h3>확인하고, 알려 준다</h3>
-            <p>확실한 약만 ‘확인됨’으로 표시하고<br>위험한 조합은 경고합니다</p>
+            <h3>확실한 약만 ‘확인됨’</h3>
+            <p>애매하면 다시 찍어달라고 하고<br>위험한 조합은 바로 경고합니다</p>
           </div>
         </div>
       </section>
@@ -485,17 +565,17 @@ table.cmp th.f{white-space:nowrap;font-size:26px}
           <div class="card box">
             <h4>식약처 DUR 8개 항목 조회</h4>
             <div class="chips"><span class="hot">병용금기</span><span>특정연령대금기</span><span>임부금기</span><span>용량주의</span><span>투여기간주의</span><span>노인주의</span><span>효능군중복</span><span>서방정분할</span></div>
-            <p style="font-size:24px;color:var(--muted);margin-top:14px;line-height:1.4">병용금기는 A약→B약, B약→A약 <b>양쪽 모두</b> 확인합니다</p>
+            <p style="font-size:24px;color:var(--muted);margin-top:14px;line-height:1.4">병용금기는 <b>양방향으로</b> 확인합니다</p>
           </div>
           <div class="card box">
-            <h4>원문 40줄 → 쉬운 말 1문장</h4>
+            <h4>원문 40줄 <span class="arw">→</span> 쉬운 말 1문장</h4>
             <div class="ease">
-              <div class="raw"><div style="font-size:21px;margin-bottom:8px">식약처 DUR 원문 · 이부프로펜 예시 (약 40줄)</div><div style="display:flex;flex-direction:column;gap:7px"><i style="display:block;height:9px;width:96%;background:#d5dbe8;border-radius:5px"></i><i style="display:block;height:9px;width:88%;background:#d5dbe8;border-radius:5px"></i><i style="display:block;height:9px;width:92%;background:#d5dbe8;border-radius:5px"></i><i style="display:block;height:9px;width:60%;background:#d5dbe8;border-radius:5px"></i></div></div>
+              <div class="raw"><div style="font-size:22px;margin-bottom:8px;color:#5b6475">DUR 원문 · 이부프로펜 예시 (약 40줄)</div><div style="display:flex;flex-direction:column;gap:7px"><i style="display:block;height:9px;width:96%;background:#d5dbe8;border-radius:5px"></i><i style="display:block;height:9px;width:88%;background:#d5dbe8;border-radius:5px"></i><i style="display:block;height:9px;width:92%;background:#d5dbe8;border-radius:5px"></i><i style="display:block;height:9px;width:60%;background:#d5dbe8;border-radius:5px"></i></div></div>
               <div class="plain"><i>● 병용금기</i> 메토트렉세이트와 함께 드시면 혈액 관련 부작용 위험이 커질 수 있어요.</div>
             </div>
           </div>
         </div>
-        <p class="note">조회 결과가 없으면 ‘안전합니다’ 대신 <mark>‘등록된 주의사항이 없습니다’</mark>로 안내합니다.</p>
+        <p class="note">결과가 없을 때도 ‘안전합니다’가 아니라 <mark>‘등록된 주의사항이 없습니다’</mark>라고 알려줍니다.</p>
       </section>
     </div>
 
@@ -512,33 +592,34 @@ table.cmp th.f{white-space:nowrap;font-size:26px}
                 <div><div class="ev"><span class="ok">각인 TYLENOL ✓</span><span class="ok">근거 2개 이상 일치</span></div>
                 <div class="res" style="color:var(--green)">✓ 확인됨 · 타이레놀정500mg</div></div></div>
               <div class="lane"><div class="pill"><img src="img/pill_az.png" alt=""></div>
-                <div><div class="ev"><span>각인 AZ</span><span class="q">약품 2개 일치</span></div>
-                <div class="res" style="color:#c27310">? 불확실 · 반대쪽 면 촬영 요청</div></div></div>
+                <div><div class="ev"><span>각인 AZ</span><span class="q">2개 약품 일치</span></div>
+                <div class="res" style="color:#c27310">? 불확실 · 반대쪽 면을 찍어주세요</div></div></div>
               <div class="lane"><div class="pill"><img src="img/pill_br4.png" alt=""></div>
                 <div><div class="ev"><span class="ok">각인 BR4 ✓</span><span class="ok">근거 2개 이상 일치</span></div>
                 <div class="res" style="color:var(--red)">✓ 확인됨 · 부루펜정400mg · 병용금기 2건</div></div></div>
             </div>
           </div>
-          <div class="rule-band">AI 2종, 글자 판독, 식약처 목록 중 <b>2가지 이상이 같은 약을 가리킬 때만 ‘확인됨’</b>으로 표시합니다. 확실하지 않으면 추측하지 않고 다시 찍어 달라고 안내합니다.</div>
+          <div class="rule-band">AI 두 종류, 각인 판독, 식약처 목록 중 <b>2가지 이상이 같은 약을 가리킬 때만 ‘확인됨’</b>, 애매하면 다시 찍어달라고 합니다.</div>
         </div>
       </section>
 
       <section>
-        <div class="sec-t"><span class="dot"></span><h2><span class="no">05</span>기존 앱과 무엇이 다를까?</h2><span class="rule"></span></div>
-        <div class="card" style="padding:10px 18px 16px">
-          <table class="cmp">
-            <tr><th></th><th>알약 스**너</th><th>이게*약</th><th>스마트D**</th><th>오픈소스 YOLO</th><th class="pch">PillCheck</th></tr>
-            <tr><th class="f">여러 알약 한 번에</th><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="tri">△</td><td class="pc">✓</td></tr><tr><th class="f">알약 글자(각인) 판독</th><td class="no">—</td><td class="tri">△</td><td class="no">—</td><td class="no">—</td><td class="pc">✓</td></tr><tr><th class="f">실시간 병용금기(DUR)</th><td class="tri">△</td><td class="no">—</td><td class="part">✓ <small>직접 입력</small></td><td class="no">—</td><td class="pc">✓</td></tr><tr><th class="f">쉬운 말 설명</th><td class="no">—</td><td class="tri">△</td><td class="no">—</td><td class="no">—</td><td class="pc">✓</td></tr><tr><th class="f">불확실하면 판정 보류</th><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="pc">✓</td></tr>
-          </table>
-          <div class="cmp-note">✓ 있음 · △ 일부 · — 없음 · 2026년 9월 팀 자체 조사</div>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">05</span>우리 팀의 강점</h2><span class="rule"></span></div>
+        <div class="str">
+          <div class="sc"><div class="sh"><span class="si">AI</span>AI와 협업하는 방식</div>
+            <ul><li><b>초안은 AI, 결정과 검증은 사람</b></li><li>계획 → 승인 → 실행, 범위를 정해 위임</li><li>언어가 다른 팀원과 <b>AI가 읽는 요청서</b>로 소통</li></ul></div>
+          <div class="sc"><div class="sh"><span class="si">✓</span>정직한 평가</div>
+            <ul><li>99.97%를 의심해 <b>데이터 누수</b> 발견</li><li>촬영 세션 단위로 다시 나눠 재평가</li><li>모든 성능 수치에 <b>측정 조건</b> 표기</li></ul></div>
+          <div class="sc mf"><div class="sh"><span class="si">⚙</span>제조 현장으로 이어지는 기술</div>
+            <ul><li><b>작은 부품 검출</b>과 위치 표시</li><li><b>각인·레이저 마킹 판독</b>, 외관 검사</li><li>애매하면 <b>판정 보류</b> 후 사람이 확인</li></ul></div>
         </div>
-        <div class="mstrip"><b>직접 만든 AI</b><span>PillNet <i>알약 찾기</i></span><span>CNN16 + EfficientNet-B0 <i>약 맞히기</i></span><span>각인 OCR 2종 <i>글자 읽기</i></span><span class="tr">학습: AI Hub 사진 약 261만 장 · A100 × 2</span></div>
+        <div class="mstrip"><b>직접 만든 AI</b><span>PillNet <i>알약 찾기</i></span><span>CNN16 + EfficientNet-B0 <i>약 맞히기</i></span><span>각인 OCR 2종 <i>글자 읽기</i></span><span class="tr2">학습: AI Hub 사진 약 261만 장 · A100 × 2</span></div>
       </section>
 
       <section>
         <div class="sec-t"><span class="dot"></span><h2><span class="no">06</span>AI가 모르는 약도 찾아냅니다</h2><span class="rule"></span></div>
         <div class="funnel">
-          <div class="fz"><div class="k">식약처 낱알식별 목록</div><div class="v">25,000<small>여 종</small></div></div>
+          <div class="fz"><div class="k">식약처 낱알식별 목록</div><div class="v">25,000<small>여종</small></div></div>
           <div class="fchev">›</div>
           <div class="fz"><div class="k">각인 ‘YH’</div><div class="v">82<small>종</small></div></div>
           <div class="fchev">›</div>
@@ -548,12 +629,12 @@ table.cmp th.f{white-space:nowrap;font-size:26px}
           <div class="fchev">›</div>
           <div class="fz last"><div class="k">결과</div><div class="v">알마겔정</div></div>
         </div>
-        <p class="note" style="font-size:27px;margin-top:16px">AI가 학습하지 않은 약은 각인·모양·색으로 검색해 <mark>‘후보’로 안내</mark>하고, 뒷면 사진을 더 찍어 후보를 좁힙니다.</p>
+        <p class="note" style="font-size:27px;margin-top:16px">AI가 학습하지 않은 약은 각인·모양·색으로 검색해 <mark>‘후보’로 보여주고</mark>, 뒷면 사진으로 후보를 좁힙니다.</p>
       </section>
 
       <section>
         <div class="sec-t"><span class="dot"></span><h2><span class="no">07</span>성능</h2><span class="rule"></span></div>
-        <div class="honest-top">학습에 쓰지 않은 AI Hub 촬영 사진으로 평가 · <b>실제 휴대폰 사진 성능은 검증 중</b></div>
+        <div class="honest-top">학습에 쓰지 않은 AI Hub 촬영 사진 기준 · <b>실제 휴대폰 사진 성능은 검증 중</b></div>
         <div class="perf">
           <div class="pf"><div class="k"><b>알약 찾기</b><br>정확도 (mAP50)</div><div class="v">0.985</div></div>
           <div class="pf"><div class="k"><b>약 맞히기 · CNN16</b><br>첫 답 정답률 (Top-1)</div><div class="v">99.99<small>%</small></div></div>
@@ -571,9 +652,9 @@ table.cmp th.f{white-space:nowrap;font-size:26px}
   <div>
     <h2>기대 효과</h2>
     <ol>
-      <li><span>이름을 몰라도 <b>사진만으로 병용금기까지</b> 확인해, 낱알 약을 잘못 먹는 일을 줄입니다.</span></li>
-      <li><span>약을 여러 개 드시는 <b>어르신·보호자</b>가 같이 먹어도 되는지 쉬운 말로 바로 확인합니다.</span></li>
-      <li><span>확실하지 않으면 추측하지 않아, <b>틀린 약 이름을 알려 주지 않는</b> 안전한 AI를 지향합니다.</span></li>
+      <li><span>이름을 몰라도 <b>사진 한 장으로 병용금기까지</b> 확인해 낱알 약 오복용을 줄입니다.</span></li>
+      <li><span>여러 약을 드시는 <b>어르신과 보호자</b>가 함께 먹어도 되는지 바로 알 수 있습니다.</span></li>
+      <li><span>애매하면 추측하지 않아 <b>틀린 약 이름을 내놓지 않는</b> AI를 만듭니다.</span></li>
     </ol>
   </div>
   <div>
@@ -584,8 +665,8 @@ table.cmp th.f{white-space:nowrap;font-size:26px}
       <div><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></i>방문간호</div>
       <div><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></i>응급실</div>
     </div>
-    <p class="next">다음 단계: <b>실제 휴대폰 사진으로 성능 검증</b> → 휴대폰 환경 재학습 → e약은요 연동 → <b>Google Play 출시</b></p>
-    <p class="mob">작은 물체를 찾고 글자를 읽는 이 기술은 <b>부품 외관 검사·각인 판독</b> 같은 제조 품질 검사에도 쓸 수 있습니다.</p>
+    <div class="nxt"><div class="nt">다음 단계</div><ol><li>휴대폰 사진 성능 검증</li><li>휴대폰 환경 재학습</li><li>e약은요 연동</li><li>Google Play 출시</li></ol></div>
+
   </div>
   <div class="teamcard">
     <div class="tt">만든 사람들</div>
@@ -593,6 +674,7 @@ table.cmp th.f{white-space:nowrap;font-size:26px}
       <div class="desc">모델 설계·학습 → 앱 연동·추론 서버</div></div>
     <div class="m2"><div class="mem"><b>유시안</b><span class="role">플랫폼 · 프로덕트</span></div>
       <div class="desc">학습 인프라 → 앱 개발·디자인·배포</div></div>
+    <div class="url">quad0623-ctrl.github.io/pillcheck-showcase</div>
   </div>
 </div>
 </body>
