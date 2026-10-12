@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>PillCheck Poster A1</title>
+<style>
+@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-5Medium.ttf);font-weight:500}
+@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-6SemiBold.ttf);font-weight:600}
+@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-7Bold.ttf);font-weight:700}
+@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-8ExtraBold.ttf);font-weight:800}
+@font-face{font-family:NotoKR;src:url(fonts/NotoSansKR-VF.ttf);font-weight:100 900}
+@page{size:594mm 841mm;margin:0}
+:root{
+  --blue:#1d4fe0; --blue-d:#163bb0; --navy:#0e1a3d; --ink:#253150; --muted:#5d6a88;
+  --line:#c9d8f7; --card:#ffffff; --tint:#eef4ff; --teal:#14c3a4; --yellow:#fff06a;
+  --red:#e5484d; --amber:#f2a33a; --green:#1fae6b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:2245px;height:3179px}
+body{font-family:NotoKR,sans-serif;color:var(--ink);font-size:30px;line-height:1.55;
+  background:linear-gradient(180deg,#f4f8ff 0%,#e8f0ff 45%,#d7e5ff 100%);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden;position:relative}
+.bg-orb{position:absolute;border-radius:50%;pointer-events:none}
+.orb1{width:1500px;height:1500px;left:-520px;top:-760px;background:radial-gradient(circle,#ffffff 0%,#e9f1ff 60%,rgba(233,241,255,0) 72%)}
+.orb2{width:900px;height:900px;right:-380px;top:1250px;background:radial-gradient(circle,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 70%)}
+.wrap{position:relative;padding:84px 96px 0}
+.h{font-family:Paperlogy,sans-serif}
+mark{background:linear-gradient(transparent 12%,var(--yellow) 12%,var(--yellow) 92%,transparent 92%);color:var(--navy);font-weight:700;padding:0 4px}
+b{color:var(--navy);font-weight:700}
+.blue{color:var(--blue)}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:flex-start;font-size:38px}
+.top .org{font-family:Paperlogy;font-weight:700;color:var(--blue)}
+.top .team{text-align:right;color:var(--navy);font-weight:500;line-height:1.45}
+.top .team span{color:#9fb2d9;margin:0 14px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;margin-top:40px}
+.logo-row{display:flex;align-items:center;gap:34px}
+.logo-icon{width:205px;height:205px;flex:none}
+.logo-txt .tag{font-family:Paperlogy;font-weight:700;font-size:50px;color:var(--navy);letter-spacing:-1px;margin-left:8px}
+.logo-txt .tag em{font-style:normal;color:var(--blue)}
+.logo-txt .word{font-family:Paperlogy;font-weight:800;font-size:228px;line-height:.92;letter-spacing:-7px;
+  background:linear-gradient(100deg,#1236b8 0%,#1d4fe0 55%,#2f7bff 100%);-webkit-background-clip:text;color:transparent}
+.logo-txt .sub{display:flex;align-items:center;gap:22px;margin:14px 0 0 10px;font-size:40px;color:var(--muted)}
+.logo-txt .sub .kr{font-family:Paperlogy;font-weight:800;color:var(--blue);font-size:48px}
+.hero-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:20px;padding-bottom:6px}
+.tags{display:flex;flex-wrap:nowrap;gap:16px;margin-top:34px}
+.tags span{border:3px solid var(--blue);color:var(--blue-d);border-radius:999px;padding:6px 28px;font-weight:700;font-size:34px;background:rgba(255,255,255,.75)}
+.stats{display:flex;gap:22px}
+.stat{background:var(--card);border-radius:28px;padding:22px 34px;box-shadow:0 10px 30px rgba(29,79,224,.12);text-align:left}
+.stat .n{font-family:Paperlogy;font-weight:800;font-size:70px;color:var(--blue);line-height:1}
+.stat .n small{font-size:40px;margin-left:4px}
+.stat .n .pre{font-size:40px;margin-right:6px}
+.stat .l{font-size:28px;color:var(--muted);margin-top:8px}
+
+/* body grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 90px;margin-top:48px}
+.col{display:flex;flex-direction:column;gap:40px}
+.sec-t{display:flex;align-items:center;gap:22px;margin-bottom:20px}
+.sec-t .dot{width:30px;height:30px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 12px rgba(29,79,224,.16),0 0 0 24px rgba(29,79,224,.07);flex:none;margin-left:12px}
+.sec-t h2{font-family:Paperlogy;font-weight:800;font-size:58px;color:var(--navy);letter-spacing:-1.5px;white-space:nowrap}
+.sec-t h2 .no{color:var(--blue);margin-right:14px}
+.sec-t .rule{flex:1;height:3px;background:linear-gradient(90deg,var(--blue),rgba(29,79,224,0));margin-left:6px}
+.card{background:var(--card);border-radius:30px;box-shadow:0 12px 36px rgba(29,79,224,.10)}
+p.body{font-size:29px;color:var(--ink);line-height:1.5}
+
+/* 01 intro */
+.quote{border:3px solid var(--line);border-radius:30px;background:rgba(255,255,255,.9);padding:20px 30px;text-align:center;font-family:Paperlogy;font-weight:700;font-size:40px;color:var(--navy);letter-spacing:-.5px;margin-bottom:20px}
+.problems{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.prob{background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:0 8px 24px rgba(29,79,224,.08);font-size:24px;line-height:1.4;color:var(--muted)}
+.prob .ic{width:50px;height:50px;border-radius:14px;background:var(--tint);display:flex;align-items:center;justify-content:center;float:left;margin:0 12px 4px 0}
+.prob b{display:block;font-size:28px;margin-bottom:8px;line-height:50px}
+
+/* 02 features */
+.feat{display:flex;gap:0;align-items:flex-start;justify-content:space-between}
+.phone{width:330px;flex:none;text-align:center}
+.phone .frame{background:#0d0f14;border-radius:56px;padding:13px;box-shadow:0 26px 50px rgba(14,26,61,.28),inset 0 0 0 3px #3a3f4a}
+.phone .frame img{display:block;width:100%;border-radius:44px}
+.phone h3{font-family:Paperlogy;font-weight:800;font-size:38px;color:var(--navy);margin-top:18px;letter-spacing:-.5px}
+.phone p{font-size:25px;color:var(--muted);line-height:1.4;margin-top:4px}
+.feat .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:740px;gap:14px}
+.feat .mid .arrow{width:84px;height:84px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(29,79,224,.35)}
+.feat .mid .t{font-family:Paperlogy;font-weight:700;color:var(--blue);font-size:30px;text-align:center;line-height:1.3}
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.st{background:var(--card);border-radius:20px;padding:12px 8px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 22px rgba(29,79,224,.08)}
+.st .ic{width:52px;height:52px;flex:none;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center}
+.st b{font-family:Paperlogy;font-weight:800;font-size:28px;display:block;white-space:nowrap}
+.st span{display:none}
+
+/* 03 DUR */
+.dur{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dur .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.dur .chips span{background:var(--tint);color:var(--blue-d);border-radius:12px;padding:4px 16px;font-size:26px;font-weight:600}
+.dur .chips span.hot{background:#ffe9ea;color:var(--red)}
+.dur .box{padding:22px 24px}
+.dur .box h4{font-family:Paperlogy;font-weight:800;font-size:34px;color:var(--navy)}
+.ease{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.ease .raw{font-size:22px;color:#8a94ad;line-height:1.35;background:#f3f5fa;border-radius:14px;padding:12px 16px}
+.ease .plain{background:#fff3f3;border:2px solid #f6c5c7;border-radius:16px;padding:14px 18px;font-size:27px;line-height:1.42;color:#5b1d20}
+.ease .plain i{font-style:normal;font-weight:800;color:var(--red)}
+.note{margin-top:16px;font-size:27px}
+
+/* 04 pipeline */
+.pipe{padding:24px 26px}
+.flow{display:grid;grid-template-columns:170px 40px 1fr;align-items:center;gap:0}
+.flow .ph{border-radius:24px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.flow .ph img{width:100%;display:block}
+.flow .arr{display:flex;justify-content:center}
+.lanes{display:flex;flex-direction:column;gap:14px}
+.lane{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.lane .pill{height:86px;border-radius:18px;background:#22262e;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px solid var(--teal)}
+.lane .pill img{max-height:80px;max-width:112px}
+.ev{display:flex;gap:8px;flex-wrap:wrap}
+.ev span{font-size:23px;border-radius:10px;padding:3px 12px;font-weight:600;background:var(--tint);color:var(--blue-d)}
+.ev span.ok{background:#e3f7ee;color:#137a4b}
+.ev span.q{background:#fff3df;color:#a8600b}
+.res{font-family:Paperlogy;font-weight:800;font-size:30px;margin-top:2px}
+.rule-band{margin-top:18px;background:var(--navy);color:#fff;border-radius:18px;padding:14px 22px;font-size:26px;line-height:1.4}
+.rule-band b{color:var(--yellow)}
+
+/* 05 models */
+table.m{width:100%;border-collapse:separate;border-spacing:0;font-size:26px}
+table.m th{font-weight:700;color:var(--muted);text-align:left;font-size:22px;padding:12px 14px 8px;border-bottom:3px solid var(--line)}
+table.m td{padding:7px 14px;border-bottom:2px solid #edf1fa;vertical-align:middle}
+table.m td.r{color:var(--muted);font-size:24px;width:90px}
+table.m td.n{font-weight:800;color:var(--navy);font-family:Paperlogy;font-size:28px;white-space:nowrap}
+table.m td.s{color:var(--ink);font-size:24px}
+.bd{display:inline-block;border-radius:10px;padding:2px 12px;font-size:21px;font-weight:700;white-space:nowrap}
+.bd.own{background:var(--blue);color:#fff}
+.bd.part{background:#d9f6ef;color:#0c7a66}
+.bd.ext{background:#e9ecf3;color:#5d6a88}
+.infra{display:flex;gap:12px;margin-top:14px}
+.infra div{flex:1;background:var(--tint);border-radius:16px;padding:10px 12px;text-align:center;font-size:23px;color:var(--muted);line-height:1.3}
+.infra div b{display:block;font-family:Paperlogy;font-weight:800;font-size:30px;color:var(--blue)}
+
+/* 06 funnel */
+.funnel{display:flex;align-items:stretch;gap:10px}
+.fz{flex:1;background:var(--card);border-radius:22px;padding:16px 10px;text-align:center;box-shadow:0 8px 22px rgba(29,79,224,.08);display:flex;flex-direction:column;justify-content:center}
+.fz .k{font-size:23px;color:var(--muted);line-height:1.3}
+.fz .v{font-family:Paperlogy;font-weight:800;font-size:46px;color:var(--blue);line-height:1.15}
+.fz .v small{font-size:26px}
+.fz.last{background:var(--blue);}
+.fz.last .k{color:#cfe0ff}.fz.last .v{color:#fff;font-size:38px}
+.fchev{display:flex;align-items:center;color:var(--blue);font-weight:800;font-size:34px}
+
+/* 07 perf */
+.perf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pf{background:var(--card);border-radius:22px;padding:16px 20px;box-shadow:0 8px 22px rgba(29,79,224,.08)}
+.pf .k{font-size:23px;color:var(--muted);line-height:1.3}
+.pf .k b{font-size:25px}
+.pf .v{font-family:Paperlogy;font-weight:800;font-size:54px;color:var(--blue);line-height:1.1;margin-top:6px}
+.pf .v small{font-size:30px}
+.pf.dark{background:var(--navy)}
+.pf.dark .k{color:#aab8dc}.pf.dark .k b{color:#fff}.pf.dark .v{color:#fff}
+.honest{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+.honest span{border:2px dashed #9fb2d9;border-radius:14px;padding:6px 16px;font-size:24px;color:var(--ink);background:rgba(255,255,255,.7)}
+
+/* bottom */
+.bottom{position:absolute;left:96px;right:96px;bottom:70px;height:410px;border-radius:40px;
+  background:linear-gradient(110deg,#ffffff 0%,#eef4ff 55%,#cfe0ff 100%);box-shadow:0 18px 50px rgba(29,79,224,.16);
+  display:grid;grid-template-columns:1.3fr 1fr 430px;gap:0 50px;padding:34px 50px}
+.bottom h2{font-family:Paperlogy;font-weight:800;font-size:48px;color:var(--navy);letter-spacing:-1px;padding-bottom:10px;border-bottom:3px solid var(--navy);margin-bottom:16px}
+.bottom ol{list-style:none;counter-reset:k;display:flex;flex-direction:column;gap:12px}
+.bottom ol li{counter-increment:k;display:grid;grid-template-columns:52px 1fr;font-size:27px;line-height:1.4}
+.bottom ol li::before{content:counter(k);width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.uses div{background:#fff;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;font-family:Paperlogy;font-weight:700;font-size:29px;color:var(--navy);box-shadow:0 6px 16px rgba(29,79,224,.08)}
+.uses div i{width:52px;height:52px;border-radius:14px;background:var(--tint);display:flex;align-items:center;justify-content:center;flex:none}
+.next{margin-top:18px;font-size:26px;color:var(--muted);line-height:1.45}
+.next b{color:var(--blue)}
+.qr{background:var(--navy);border-radius:30px;padding:22px 24px 18px;display:flex;flex-direction:column;align-items:center;color:#fff;text-align:center}
+.qr .live{font-family:Paperlogy;font-weight:800;font-size:30px;color:#ff6b70;letter-spacing:2px}
+.qr .live::before{content:"";display:inline-block;width:20px;height:20px;border-radius:50%;background:#ff4d55;margin-right:10px;vertical-align:2px}
+.qr img{width:210px;height:210px;background:#fff;border-radius:18px;padding:12px;margin:12px 0 10px}
+.qr .t{font-family:Paperlogy;font-weight:800;font-size:36px}
+.qr .u{font-size:21px;color:#aab8dc;margin-top:2px}
+
+/* ---- pass 2 compaction ---- */
+.top{font-size:36px}
+.hero{margin-top:28px}
+.tags{margin-top:24px}
+.grid{margin-top:40px}
+.bottom{height:350px;padding:28px 46px;grid-template-columns:1.3fr 1fr 400px}
+.bottom h2{font-size:42px;padding-bottom:8px;margin-bottom:14px}
+.bottom ol{gap:8px}
+.bottom ol li{font-size:25px;line-height:1.38}
+.bottom ol li::before{width:38px;height:38px;font-size:23px}
+.uses{gap:10px}
+.uses div{font-size:26px;padding:9px 14px}
+.uses div i{width:44px;height:44px}
+.next{font-size:23px;margin-top:12px}
+.qr{padding:16px 20px 14px}
+.qr img{width:178px;height:178px;margin:8px 0 6px;padding:10px}
+.qr .live{font-size:26px}
+.qr .t{font-size:32px}
+.quote{font-size:36px;padding:16px 24px;margin-bottom:16px}
+p.body{font-size:28px}
+.problems{margin-top:16px;gap:14px}
+.prob{padding:14px 16px;font-size:23px}
+.prob b{font-size:26px;margin-bottom:4px}
+.phone{width:300px}
+.phone .frame{border-radius:50px;padding:12px}
+.phone .frame img{border-radius:40px}
+.phone h3{font-size:36px;margin-top:14px}
+.feat .mid{height:660px}
+.dur .box{padding:18px 20px}
+.dur .box h4{font-size:31px}
+.dur .chips{gap:8px;margin-top:10px}
+.dur .chips span{font-size:23px;padding:3px 12px}
+.ease{margin-top:10px;gap:10px}
+.ease .plain{font-size:25px;padding:12px 16px}
+.note{font-size:25px;margin-top:12px}
+.pipe{padding:20px 22px}
+.flow{grid-template-columns:150px 36px 1fr}
+.lanes{gap:10px}
+.lane{grid-template-columns:110px 1fr;gap:14px}
+.lane .pill{height:74px}
+.lane .pill img{max-height:68px;max-width:102px}
+.ev span{font-size:21px;padding:2px 10px}
+.res{font-size:27px}
+.rule-band{font-size:24px;padding:12px 20px;margin-top:14px}
+table.m{font-size:24px}
+table.m td{padding:5px 12px}
+table.m td.n{font-size:26px}
+table.m td.s{font-size:22px}
+.train{font-size:22px;color:var(--muted);margin-top:12px;line-height:1.4}
+.train b{color:var(--blue)}
+.funnel{gap:8px}
+.fz{padding:12px 8px;flex:1 1 auto}
+.fz:first-child{flex:1.5 1 auto}
+.fz .k{font-size:21px}
+.fz .v{font-size:40px}
+.fz.last .v{font-size:32px}
+.fchev{font-size:30px}
+.perf{gap:12px}
+.pf{padding:12px 18px}
+.pf .k{font-size:21px}
+.pf .k b{font-size:23px}
+.pf .v{font-size:48px;margin-top:2px}
+.honest{margin-top:12px;gap:10px}
+.honest span{font-size:22px;padding:4px 14px}
+.col{gap:22px}
+.grid{margin-top:30px}
+.pf .v{font-size:44px}
+.sec-t{margin-bottom:16px}
+
+.stats{flex-direction:column;gap:14px}
+.stat{padding:14px 28px;display:flex;align-items:baseline;gap:18px;min-width:560px}
+.stat .n{font-size:62px}
+.stat .l{font-size:25px;margin-top:0}
+.phone p{margin:4px -60px 0}
+.note{font-size:24px}
+
+/* ---- v2 ---- */
+.logo-icon{width:185px;height:185px}
+.logo-txt .word{font-size:212px;letter-spacing:-6px}
+.logo-txt .tag{font-size:54px}
+.logo-txt .tag em{color:var(--blue)}
+.hero-right{flex-direction:row;align-items:stretch;gap:18px;padding-bottom:0}
+.stats{flex-direction:column;gap:14px;justify-content:space-between}
+.stat{display:block;min-width:0;width:430px;padding:14px 24px}
+.stat .n{font-size:60px}
+.stat .l{font-size:24px;margin-top:4px}
+.qr-top{width:290px;padding:16px 18px 14px;justify-content:center}
+.qr-top img{width:200px;height:200px;margin:8px 0 6px;padding:10px}
+.qr-top .live{font-size:24px}
+.qr-top .t{font-size:30px}
+.tags span{font-size:32px}
+.h2s{font-family:NotoKR;font-weight:600;font-size:28px;color:var(--muted);margin-left:16px;letter-spacing:0}
+.quote{font-size:34px}
+.phone{width:320px}
+table.m td.r{width:150px;white-space:nowrap;font-weight:600;color:var(--navy)}
+table.m td{padding:7px 12px}
+.honest-top{background:#fff8c9;border:2px solid #f0dc6a;border-radius:16px;padding:10px 18px;font-size:25px;color:var(--navy);margin-bottom:14px}
+.honest-top b{color:#9a5b00}
+.bottom{grid-template-columns:1.25fr 1.15fr 420px}
+.uses{grid-template-columns:repeat(4,auto);justify-content:start;gap:10px}
+.uses div{font-size:24px;padding:8px 12px;gap:8px}
+.uses div i{width:38px;height:38px}
+.uses div i svg{width:24px;height:24px}
+.next{margin-top:12px}
+.mob{margin-top:10px;font-size:23px;line-height:1.4;color:var(--ink);background:#fff;border-left:6px solid var(--teal);border-radius:10px;padding:8px 14px}
+.mob b{color:#0c7a66}
+.teamcard{background:var(--navy);border-radius:30px;padding:24px 28px;color:#fff;display:flex;flex-direction:column;gap:12px}
+.teamcard .tt{font-family:Paperlogy;font-weight:800;font-size:38px;border-bottom:2px solid rgba(255,255,255,.3);padding-bottom:8px}
+.teamcard .mem{display:flex;align-items:center;gap:14px;font-size:28px}
+.teamcard .mem b{color:#fff;font-family:Paperlogy;font-weight:800;font-size:32px;min-width:140px}
+.teamcard .ct{font-size:24px}
+.teamcard .og{font-size:22px;color:#aab8dc;margin-top:auto}
+.ph{border:2px dashed #ffd84d;color:#ffd84d;border-radius:10px;padding:2px 12px;font-size:22px;font-weight:700}
+
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tags{flex-wrap:wrap;gap:12px}
+.tags span{font-size:30px;padding:4px 24px}
+table.m{table-layout:fixed}
+table.m th:nth-child(1){width:140px}table.m th:nth-child(2){width:250px}table.m th:nth-child(4){width:150px}
+table.m td.n{white-space:normal;font-size:25px;line-height:1.25}
+.funnel{min-width:0}.fz{min-width:0}
+
+.teamcard{gap:14px;padding:22px 26px}
+.teamcard .tt{font-size:36px;padding-bottom:6px}
+.teamcard .m2{display:flex;flex-direction:column;gap:4px}
+.teamcard .mem{gap:12px}
+.teamcard .mem b{min-width:0;font-size:34px}
+.teamcard .role{background:var(--teal);color:#06231d;border-radius:999px;padding:2px 14px;font-size:21px;font-weight:800;white-space:nowrap}
+.teamcard .desc{font-size:22px;color:#cfd9f2;line-height:1.35}
+
+.bottom{grid-template-columns:1.2fr 1.1fr 470px}
+.teamcard{justify-content:flex-start;gap:12px}
+.teamcard .desc{font-size:22px;white-space:nowrap}
+
+.bottom{grid-template-columns:1.05fr 1.25fr 440px;gap:0 40px;align-items:start}
+.uses div{white-space:nowrap;font-size:23px;padding:7px 12px}
+.bottom h2{margin-bottom:12px}
+.teamcard{height:294px}
+
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:24px}
+table.cmp th,table.cmp td{text-align:center;padding:9px 6px;border-bottom:2px solid #edf1fa}
+table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:none}
+table.cmp tr:first-child th{font-size:21px;color:var(--blue-d);font-weight:700;padding-top:12px}
+table.cmp th:first-child{width:250px}
+table.cmp th.f{text-align:left;font-family:Paperlogy;font-weight:700;font-size:25px;color:var(--navy)}
+table.cmp td.no{color:#a3adc2;font-weight:700}
+table.cmp td.tri{color:#c27310;font-weight:800}
+table.cmp td.part{color:var(--green);font-weight:800}
+table.cmp td.part small{font-size:18px}
+table.cmp th.pch{background:var(--blue);color:#fff !important;font-family:Paperlogy;font-weight:800;font-size:26px !important;border-radius:16px 16px 0 0}
+table.cmp td.pc{background:#e6eeff;color:var(--blue);font-weight:900;font-size:34px;line-height:1}
+table.cmp tr:last-child td.pc{border-radius:0 0 16px 16px}
+.cmp-note{font-size:20px;color:var(--muted);margin-top:8px}
+.mstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;font-size:22px}
+.mstrip b{font-family:Paperlogy;font-weight:800;color:#fff;background:var(--navy);border-radius:10px;padding:4px 14px}
+.mstrip span{background:#fff;border-radius:10px;padding:4px 12px;color:var(--navy);font-weight:700;box-shadow:0 4px 12px rgba(29,79,224,.08)}
+.mstrip span i{font-style:normal;color:var(--muted);font-weight:500;margin-left:4px}
+.mstrip span.tr{background:transparent;box-shadow:none;color:var(--muted);font-weight:500;padding:0 4px}
+table.cmp tr:first-child th{font-size:20px;white-space:nowrap;letter-spacing:-.5px}
+table.cmp th:first-child{width:236px}
+</style>
+</head>
+<body>
+<div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+<div class="wrap">
+
+  <div class="top">
+    <div class="org">2026 계명대학교 산학 프로젝트</div>
+    <div class="team">D5 ABB 과정 · SD팀<span>|</span>Dagmawe<span>|</span>유시안</div>
+  </div>
+
+  <div class="hero">
+    <div class="logo-row">
+      <svg class="logo-icon" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#1236b8"/></linearGradient></defs>
+        <g transform="rotate(-38 60 60)">
+          <rect x="14" y="38" width="92" height="44" rx="22" fill="#fff" stroke="#1d4fe0" stroke-width="5"/>
+          <path d="M60 38 h24 a22 22 0 0 1 0 44 h-24 z" fill="url(#g1)"/>
+        </g>
+        <circle cx="88" cy="88" r="25" fill="#14c3a4" stroke="#fff" stroke-width="5"/>
+        <path d="M76 88 l8 8 l15 -16" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="logo-txt">
+        <div class="tag">이 알약, <em>무슨 약이지?</em> 같이 먹어도 될까?</div>
+        <div class="word">PillCheck</div>
+        <div class="sub"><span class="kr">필체크</span><span>사진 한 장으로 여러 알약을 한 번에 확인합니다</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stats">
+        <div class="stat"><div class="n">4,519<small>종</small></div><div class="l">사진만으로 바로 알아보는 약</div></div>
+        <div class="stat"><div class="n">25,000<small>여 종</small></div><div class="l">알약 글자·모양·색으로 찾는 약</div></div>
+      </div>
+      <div class="qr qr-top">
+        <div class="live">LIVE DEMO</div>
+        <img src="img/qr.png" alt="라이브 데모 QR">
+        <div class="t">직접 써 보세요</div>
+      </div>
+    </div>
+  </div>
+
+<div class="tags">
+        <span># 여러 알약 한 번에</span><span># 알약 글자 판독</span><span># 확실할 때만 알려 줌</span>
+        <span># 병용금기 확인</span><span># 쉬운 말 안내</span><span># 직접 만든 AI 모델</span>
+      </div>
+
+  <div class="grid">
+    <!-- LEFT -->
+    <div class="col">
+      <section>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">01</span>프로젝트 소개</h2><span class="rule"></span></div>
+        <div class="quote">“찍으면 이름을 알려 주고, 위험하면 경고합니다”</div>
+        <p class="body">휴대폰으로 알약을 찍으면 <b>PillCheck</b>가 사진 속 알약을 <mark>하나하나 찾아 이름을 알려 줍니다</mark>. AI 판단, 알약 글자 판독, 식약처 목록을 서로 맞춰 본 뒤에만 이름을 보여 주고, <mark>함께 먹으면 안 되는 약</mark>이 있는지도 <b>쉬운 말</b>로 알려 줍니다.</p>
+        <div class="problems">
+          <div class="prob"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17.2v.1"/></svg></div><b>정체 모를 낱알</b>봉투에서 꺼낸 알약은 무슨 약인지 알기 어렵습니다</div>
+          <div class="prob"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></div><b>여러 약 함께 복용</b>약을 여러 개 드시는 어르신은 같이 먹어도 되는지 알기 어렵습니다</div>
+          <div class="prob"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div><b>이름을 알아야 조회</b>기존 의약품 안전 조회(DUR)는 약 이름을 알아야 쓸 수 있습니다</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">02</span>주요 기능</h2><span class="rule"></span></div>
+        <div class="feat">
+          <div class="phone">
+            <div class="frame"><img src="img/screen_scan.png" alt="촬영 화면: 알약 3개 검출"></div>
+            <h3>찍으면, 찾아 준다</h3>
+            <p>여러 알약을 한 번에 찍으면<br>알약마다 번호를 붙여 찾아 줍니다</p>
+          </div>
+          <div class="mid">
+            <div class="arrow"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+            <div class="t">알약 하나에<br>1~1.5초</div>
+          </div>
+          <div class="phone">
+            <div class="frame"><img src="img/screen_result.png" alt="결과 화면: 확인됨·불확실·병용금기"></div>
+            <h3>확인하고, 알려 준다</h3>
+            <p>확실한 약만 ‘확인됨’으로 표시하고<br>위험한 조합은 경고합니다</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">03</span>함께 먹어도 될까?<small class="h2s">식약처 DUR 연동</small></h2><span class="rule"></span></div>
+        <div class="dur">
+          <div class="card box">
+            <h4>식약처 DUR 8개 항목 조회</h4>
+            <div class="chips"><span class="hot">병용금기</span><span>특정연령대금기</span><span>임부금기</span><span>용량주의</span><span>투여기간주의</span><span>노인주의</span><span>효능군중복</span><span>서방정분할</span></div>
+            <p style="font-size:24px;color:var(--muted);margin-top:14px;line-height:1.4">병용금기는 A약→B약, B약→A약 <b>양쪽 모두</b> 확인합니다</p>
+          </div>
+          <div class="card box">
+            <h4>원문 40줄 → 쉬운 말 1문장</h4>
+            <div class="ease">
+              <div class="raw"><div style="font-size:21px;margin-bottom:8px">식약처 DUR 원문 · 이부프로펜 예시 (약 40줄)</div><div style="display:flex;flex-direction:column;gap:7px"><i style="display:block;height:9px;width:96%;background:#d5dbe8;border-radius:5px"></i><i style="display:block;height:9px;width:88%;background:#d5dbe8;border-radius:5px"></i><i style="display:block;height:9px;width:92%;background:#d5dbe8;border-radius:5px"></i><i style="display:block;height:9px;width:60%;background:#d5dbe8;border-radius:5px"></i></div></div>
+              <div class="plain"><i>● 병용금기</i> 메토트렉세이트와 함께 드시면 혈액 관련 부작용 위험이 커질 수 있어요.</div>
+            </div>
+          </div>
+        </div>
+        <p class="note">조회 결과가 없으면 ‘안전합니다’ 대신 <mark>‘등록된 주의사항이 없습니다’</mark>로 안내합니다.</p>
+      </section>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col">
+      <section>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">04</span>사진 한 장이 결과가 되기까지</h2><span class="rule"></span></div>
+        <div class="card pipe">
+          <div class="flow">
+            <div class="ph"><img src="img/screen_scan.png" alt=""></div>
+            <div class="arr"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+            <div class="lanes">
+              <div class="lane"><div class="pill"><img src="img/pill_tylenol.png" alt=""></div>
+                <div><div class="ev"><span class="ok">각인 TYLENOL ✓</span><span class="ok">근거 2개 이상 일치</span></div>
+                <div class="res" style="color:var(--green)">✓ 확인됨 · 타이레놀정500mg</div></div></div>
+              <div class="lane"><div class="pill"><img src="img/pill_az.png" alt=""></div>
+                <div><div class="ev"><span>각인 AZ</span><span class="q">약품 2개 일치</span></div>
+                <div class="res" style="color:#c27310">? 불확실 · 반대쪽 면 촬영 요청</div></div></div>
+              <div class="lane"><div class="pill"><img src="img/pill_br4.png" alt=""></div>
+                <div><div class="ev"><span class="ok">각인 BR4 ✓</span><span class="ok">근거 2개 이상 일치</span></div>
+                <div class="res" style="color:var(--red)">✓ 확인됨 · 부루펜정400mg · 병용금기 2건</div></div></div>
+            </div>
+          </div>
+          <div class="rule-band">AI 2종, 글자 판독, 식약처 목록 중 <b>2가지 이상이 같은 약을 가리킬 때만 ‘확인됨’</b>으로 표시합니다. 확실하지 않으면 추측하지 않고 다시 찍어 달라고 안내합니다.</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">05</span>기존 앱과 무엇이 다를까?</h2><span class="rule"></span></div>
+        <div class="card" style="padding:10px 18px 16px">
+          <table class="cmp">
+            <tr><th></th><th>알약 스**너</th><th>이게*약</th><th>스마트D**</th><th>오픈소스 YOLO</th><th class="pch">PillCheck</th></tr>
+            <tr><th class="f">여러 알약 한 번에</th><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="tri">△</td><td class="pc">✓</td></tr><tr><th class="f">알약 글자(각인) 판독</th><td class="no">—</td><td class="tri">△</td><td class="no">—</td><td class="no">—</td><td class="pc">✓</td></tr><tr><th class="f">실시간 병용금기(DUR)</th><td class="tri">△</td><td class="no">—</td><td class="part">✓ <small>직접 입력</small></td><td class="no">—</td><td class="pc">✓</td></tr><tr><th class="f">쉬운 말 설명</th><td class="no">—</td><td class="tri">△</td><td class="no">—</td><td class="no">—</td><td class="pc">✓</td></tr><tr><th class="f">불확실하면 판정 보류</th><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="pc">✓</td></tr>
+          </table>
+          <div class="cmp-note">✓ 있음 · △ 일부 · — 없음 · 2026년 9월 팀 자체 조사</div>
+        </div>
+        <div class="mstrip"><b>직접 만든 AI</b><span>PillNet <i>알약 찾기</i></span><span>CNN16 + EfficientNet-B0 <i>약 맞히기</i></span><span>각인 OCR 2종 <i>글자 읽기</i></span><span class="tr">학습: AI Hub 사진 약 261만 장 · A100 × 2</span></div>
+      </section>
+
+      <section>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">06</span>AI가 모르는 약도 찾아냅니다</h2><span class="rule"></span></div>
+        <div class="funnel">
+          <div class="fz"><div class="k">식약처 낱알식별 목록</div><div class="v">25,000<small>여 종</small></div></div>
+          <div class="fchev">›</div>
+          <div class="fz"><div class="k">각인 ‘YH’</div><div class="v">82<small>종</small></div></div>
+          <div class="fchev">›</div>
+          <div class="fz"><div class="k">+ 원형 · 흰색</div><div class="v">14<small>종</small></div></div>
+          <div class="fchev">›</div>
+          <div class="fz"><div class="k">+ 뒷면 ‘AMG’</div><div class="v">1<small>종</small></div></div>
+          <div class="fchev">›</div>
+          <div class="fz last"><div class="k">결과</div><div class="v">알마겔정</div></div>
+        </div>
+        <p class="note" style="font-size:27px;margin-top:16px">AI가 학습하지 않은 약은 각인·모양·색으로 검색해 <mark>‘후보’로 안내</mark>하고, 뒷면 사진을 더 찍어 후보를 좁힙니다.</p>
+      </section>
+
+      <section>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">07</span>성능</h2><span class="rule"></span></div>
+        <div class="honest-top">학습에 쓰지 않은 AI Hub 촬영 사진으로 평가 · <b>실제 휴대폰 사진 성능은 검증 중</b></div>
+        <div class="perf">
+          <div class="pf"><div class="k"><b>알약 찾기</b><br>정확도 (mAP50)</div><div class="v">0.985</div></div>
+          <div class="pf"><div class="k"><b>약 맞히기 · CNN16</b><br>첫 답 정답률 (Top-1)</div><div class="v">99.99<small>%</small></div></div>
+          <div class="pf"><div class="k"><b>약 맞히기 · EfficientNet</b><br>첫 답 정답률 (Top-1)</div><div class="v">99.86<small>%</small></div></div>
+          <div class="pf"><div class="k"><b>글자 읽기 · 어텐션</b><br>글자 완전 일치</div><div class="v">99.5<small>%</small></div></div>
+          <div class="pf"><div class="k"><b>글자 읽기 · CTC</b><br>글자 완전 일치</div><div class="v">97.4<small>%</small></div></div>
+          <div class="pf dark"><div class="k"><b>처리 속도</b><br>알약 하나 · RTX 2060</div><div class="v">1~1.5<small>초</small></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div>
+    <h2>기대 효과</h2>
+    <ol>
+      <li><span>이름을 몰라도 <b>사진만으로 병용금기까지</b> 확인해, 낱알 약을 잘못 먹는 일을 줄입니다.</span></li>
+      <li><span>약을 여러 개 드시는 <b>어르신·보호자</b>가 같이 먹어도 되는지 쉬운 말로 바로 확인합니다.</span></li>
+      <li><span>확실하지 않으면 추측하지 않아, <b>틀린 약 이름을 알려 주지 않는</b> 안전한 AI를 지향합니다.</span></li>
+    </ol>
+  </div>
+  <div>
+    <h2>향후 사용처</h2>
+    <div class="uses">
+      <div><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>약국 복약지도</div>
+      <div><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg></i>요양시설</div>
+      <div><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></i>방문간호</div>
+      <div><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d4fe0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></i>응급실</div>
+    </div>
+    <p class="next">다음 단계: <b>실제 휴대폰 사진으로 성능 검증</b> → 휴대폰 환경 재학습 → e약은요 연동 → <b>Google Play 출시</b></p>
+    <p class="mob">작은 물체를 찾고 글자를 읽는 이 기술은 <b>부품 외관 검사·각인 판독</b> 같은 제조 품질 검사에도 쓸 수 있습니다.</p>
+  </div>
+  <div class="teamcard">
+    <div class="tt">만든 사람들</div>
+    <div class="m2"><div class="mem"><b>Dagmawe</b><span class="role">AI 엔진</span></div>
+      <div class="desc">모델 설계·학습 → 앱 연동·추론 서버</div></div>
+    <div class="m2"><div class="mem"><b>유시안</b><span class="role">플랫폼 · 프로덕트</span></div>
+      <div class="desc">학습 인프라 → 앱 개발·디자인·배포</div></div>
+  </div>
+</div>
+</body>
+</html>
