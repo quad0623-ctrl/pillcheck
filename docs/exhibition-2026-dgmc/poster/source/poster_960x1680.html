@@ -478,6 +478,9 @@ body{word-break:keep-all}
 .flow{grid-template-columns:155.5px 36px 1fr}
 .col:first-child > section:last-child{margin-top:42px}
 .nxt li{font-weight:600;color:var(--navy);white-space:nowrap}
+
+.disc{position:absolute;left:96px;right:96px;bottom:26px;text-align:center;font-size:21px;color:var(--muted)}
+.col:last-child > section:nth-child(3) .sec-t .rule{display:none}
 </style>
 </head>
 <body>
@@ -508,8 +511,8 @@ body{word-break:keep-all}
     </div>
     <div class="hero-right">
       <div class="stats">
-        <div class="stat"><div class="n">4,519<small>종</small></div><div class="l">사진만으로 바로 알아보는 약</div></div>
-        <div class="stat"><div class="n">25,000<small>여종</small></div><div class="l">알약 글자·모양·색으로 찾는 약</div></div>
+        <div class="stat"><div class="n">4,519<small>종</small></div><div class="l">사진만으로 바로 알아보는 알약</div></div>
+        <div class="stat"><div class="n">25,000<small>여종</small></div><div class="l">각인·모양·색으로 찾는 알약</div></div>
       </div>
       <div class="qr qr-top">
         <div class="live">데모 · 팀 소개</div>
@@ -521,8 +524,8 @@ body{word-break:keep-all}
   </div>
 
 <div class="tags">
-        <span>#여러 알약 한 번에</span><span>#알약 글자 판독</span><span>#확실할 때만 답함</span>
-        <span>#병용금기 확인</span><span>#쉬운 말 안내</span><span>#직접 만든 AI</span>
+        <span>#여러 알약 한 번에</span><span>#자체 검출 모델</span><span>#확실할 때만 답함</span>
+        <span>#병용금기 확인</span><span>#교차검증</span><span>#Flutter 앱 배포</span>
       </div>
 
   <div class="grid">
@@ -606,18 +609,18 @@ body{word-break:keep-all}
       <section>
         <div class="sec-t"><span class="dot"></span><h2><span class="no">05</span>우리 팀의 강점</h2><span class="rule"></span></div>
         <div class="str">
-          <div class="sc"><div class="sh"><span class="si">AI</span>AI와 협업하는 방식</div>
-            <ul><li><b>초안은 AI, 결정과 검증은 사람</b></li><li>계획 → 승인 → 실행, 범위를 정해 위임</li><li>언어가 다른 팀원과 <b>AI가 읽는 요청서</b>로 소통</li></ul></div>
           <div class="sc"><div class="sh"><span class="si">✓</span>정직한 평가</div>
             <ul><li>99.97%를 의심해 <b>데이터 누수</b> 발견</li><li>촬영 세션 단위로 다시 나눠 재평가</li><li>모든 성능 수치에 <b>측정 조건</b> 표기</li></ul></div>
+          <div class="sc"><div class="sh"><span class="si">AI</span>AI와 협업하는 방식</div>
+            <ul><li><b>초안은 AI, 결정과 검증은 사람</b></li><li>계획 → 승인 → 실행, 범위를 정해 위임</li><li>언어가 다른 팀원과 <b>AI가 읽는 요청서</b>로 소통</li></ul></div>
           <div class="sc mf"><div class="sh"><span class="si">⚙</span>부품 품질 검사로 확장 가능</div>
-            <ul><li><b>작은 부품 검출</b>과 위치 표시</li><li><b>각인·레이저 마킹 판독</b>, 외관 검사</li><li>애매하면 <b>판정 보류</b> 후 사람이 확인</li></ul></div>
+            <ul><li>검출 → 판독 → 교차검증, <b>외관 검사와 비슷한 구조</b></li><li><b>작은 부품 검출</b>, 각인·레이저 마킹 판독</li><li>애매하면 <b>판정 보류</b> 후 사람이 확인</li></ul></div>
         </div>
         <div class="mstrip"><b>직접 만든 AI</b><span>PillNet <i>알약 찾기</i></span><span>CNN16 + EfficientNet-B0 <i>약 맞히기</i></span><span>각인 OCR 2종 <i>글자 읽기</i></span><span class="tr2">학습: AI Hub 사진 약 261만 장 · A100 × 2</span></div>
       </section>
 
       <section>
-        <div class="sec-t"><span class="dot"></span><h2><span class="no">06</span>AI가 모르는 약도 찾아냅니다</h2><span class="rule"></span></div>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">06</span>학습하지 않은 약은 목록 검색으로</h2><span class="rule"></span></div>
         <div class="funnel">
           <div class="fz"><div class="k">식약처 낱알식별 목록</div><div class="v">25,000<small>여종</small></div></div>
           <div class="fchev">›</div>
@@ -641,13 +644,14 @@ body{word-break:keep-all}
           <div class="pf"><div class="k"><b>약 맞히기 · EfficientNet</b><br>첫 답 정답률 (Top-1)</div><div class="v">99.86<small>%</small></div></div>
           <div class="pf"><div class="k"><b>글자 읽기 · 어텐션</b><br>글자 완전 일치</div><div class="v">99.5<small>%</small></div></div>
           <div class="pf"><div class="k"><b>글자 읽기 · CTC</b><br>글자 완전 일치</div><div class="v">97.4<small>%</small></div></div>
-          <div class="pf dark"><div class="k"><b>처리 속도</b><br>알약 하나 · RTX 2060</div><div class="v">1~1.5<small>초</small></div></div>
+          <div class="pf dark"><div class="k"><b>처리 속도 (서버)</b><br>알약 하나 · RTX 2060</div><div class="v">1~1.5<small>초</small></div></div>
         </div>
       </section>
     </div>
   </div>
 </div>
 
+<div class="disc">PillCheck는 약 확인을 돕는 참고용 서비스이며, 의사·약사의 진료나 상담을 대신하지 않습니다.</div>
 <div class="bottom">
   <div>
     <h2>기대 효과</h2>
