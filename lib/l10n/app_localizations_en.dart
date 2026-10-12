@@ -16,7 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureTitle => 'Capture';
 
   @override
-  String get captureHint => 'Fill the center with the pills.';
+  String get captureHint => 'Take a photo of one or more pills.';
 
   @override
   String get takePhoto => 'Take photo';
@@ -52,27 +52,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingCaptureTip1 =>
-      'Move closer until the pills fill the center box. Leave a small margin so the pills themselves are not cut off.';
+      'Use a dark, plain surface (black paper or cloth).';
 
   @override
   String get onboardingCaptureTip2 =>
-      'Hold the phone flat above the pills, with the imprint facing the camera.';
+      'Hold the phone straight above the pills.';
 
   @override
   String get onboardingCaptureTip3 =>
-      'Use light from the side, not the flash. A shallow shadow makes the letters readable.';
+      'Move close enough that each pill is clearly visible.';
 
   @override
-  String get onboardingCaptureTip4 =>
-      'Use a plain surface. White pills on dark paper, colored pills on white paper. Group several pills in the center.';
+  String get onboardingCaptureTip4 => 'Use bright, even light when you shoot.';
 
   @override
-  String get onboardingCaptureTip5 =>
-      'One to four pills per photo helps read imprints more clearly.';
+  String get onboardingCaptureTip5 => 'Take a photo of one or more pills.';
 
   @override
   String get captureCoachLine =>
-      '1–4 pills per photo\nPlain dark surface · Phone level, directly overhead\nMove in close · Flash off\nEven light · Avoid glare and hard shadows';
+      'Shoot on a dark, plain surface (black paper or cloth).\nHold the phone straight above the pills.\nMove close enough that each pill is clearly visible.\nUse bright, even light when you shoot.\nAvoid glare and hard shadows.';
 
   @override
   String get onboardingCaptureTip6 =>

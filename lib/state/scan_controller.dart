@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
@@ -7,6 +6,7 @@ import 'package:pillcheck/models/dur_models.dart';
 import 'package:pillcheck/models/identify_models.dart';
 import 'package:pillcheck/services/history_store.dart';
 import 'package:pillcheck/services/pillcheck_api.dart';
+import 'package:pillcheck/utils/network_error.dart';
 
 class ScanController extends ChangeNotifier {
   ScanController({PillCheckApi? api}) : _api = api ?? PillCheckApi();
@@ -60,8 +60,8 @@ class ScanController extends ChangeNotifier {
   }
 
   Future<bool> analyze() async {
-    final path = photo?.path;
-    if (path == null) return false;
+    final file = photo;
+    if (file == null) return false;
 
     analyzing = true;
     errorMessage = null;
@@ -71,7 +71,7 @@ class ScanController extends ChangeNotifier {
     notifyListeners();
 
     try {
-      response = await _api.identify(File(path));
+      response = await _api.identify(file);
       if (response!.pills.isEmpty) {
         errorMessage = 'no_pills';
         analyzing = false;
@@ -86,10 +86,8 @@ class ScanController extends ChangeNotifier {
       errorMessage = e.message;
     } on TimeoutException {
       errorMessage = 'timeout';
-    } on SocketException {
-      errorMessage = 'network';
     } catch (e) {
-      errorMessage = e.toString();
+      errorMessage = isOfflineError(e) ? 'network' : e.toString();
     }
 
     analyzing = false;
@@ -124,8 +122,8 @@ class ScanController extends ChangeNotifier {
 
     try {
       final sidesResponse = await _api.identifySides(
-        frontImage: File(frontPath),
-        backImage: File(backPhoto.path),
+        frontImage: XFile(frontPath),
+        backImage: backPhoto,
         frontBox: frontBox,
       );
       if (sidesResponse.pills.isEmpty) {
@@ -156,12 +154,11 @@ class ScanController extends ChangeNotifier {
       return true;
     } on TimeoutException {
       sidesErrorByPillIndex[pillIndex] = 'timeout';
-    } on SocketException {
-      sidesErrorByPillIndex[pillIndex] = 'network';
     } on PillCheckApiException {
       sidesErrorByPillIndex[pillIndex] = 'server';
-    } catch (_) {
-      sidesErrorByPillIndex[pillIndex] = 'unexpected';
+    } catch (e) {
+      sidesErrorByPillIndex[pillIndex] =
+          isOfflineError(e) ? 'network' : 'unexpected';
     } finally {
       sidesLoadingPillIndices.remove(pillIndex);
       notifyListeners();
@@ -250,11 +247,8 @@ class ScanController extends ChangeNotifier {
     } on TimeoutException {
       durError = 'timeout';
       durResponse = null;
-    } on SocketException {
-      durError = 'network';
-      durResponse = null;
     } catch (e) {
-      durError = e.toString();
+      durError = isOfflineError(e) ? 'network' : e.toString();
       durResponse = null;
     }
 

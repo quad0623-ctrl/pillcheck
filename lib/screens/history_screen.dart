@@ -2,20 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:pillcheck/l10n/app_localizations.dart';
 import 'package:pillcheck/models/identify_models.dart';
-import 'package:pillcheck/state/scan_controller.dart';
+import 'package:pillcheck/state/history_controller.dart';
 import 'package:pillcheck/utils/ui_language.dart';
 import 'package:pillcheck/widgets/official_drug_photo.dart';
 
 class HistoryScreen extends StatelessWidget {
-  const HistoryScreen({super.key, required this.scan, this.onOpenSettings});
+  const HistoryScreen({super.key, required this.controller, this.onOpenSettings});
 
-  final ScanController scan;
+  final HistoryController controller;
   final VoidCallback? onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) => _build(context),
+    );
+  }
+
+  Widget _build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final entries = scan.history;
+    final entries = controller.history;
 
     return Scaffold(
       appBar: AppBar(
@@ -54,14 +61,14 @@ class HistoryScreen extends StatelessWidget {
                   direction: DismissDirection.endToStart,
                   confirmDismiss: (_) => _confirmDelete(context),
                   onDismissed: (_) async {
-                    await scan.removeHistory(e.id);
+                    await controller.remove(e.id);
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(l10n.historyDeleted),
                         action: SnackBarAction(
                           label: l10n.undoAction,
-                          onPressed: () => scan.restoreHistory(e),
+                          onPressed: () => controller.restore(e),
                         ),
                       ),
                     );
@@ -131,7 +138,7 @@ class HistoryScreen extends StatelessWidget {
         ],
       ),
     );
-    if (clear == true) await scan.clearHistory();
+    if (clear == true) await controller.clear();
   }
 
   void _showDetails(

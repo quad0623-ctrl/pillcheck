@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
+import 'package:cross_file/cross_file.dart';
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 import 'package:pillcheck/config/api_config.dart';
 import 'package:pillcheck/models/dur_models.dart';
 import 'package:pillcheck/models/identify_models.dart';
@@ -20,7 +21,23 @@ class PillCheckApi {
 
   final http.Client _client;
 
-  Future<IdentifyResponse> identify(File imageFile) async {
+  Future<http.MultipartFile> _imagePart(String field, XFile file) async {
+    final name = file.name.trim().isEmpty ? 'photo.jpg' : file.name.trim();
+    final lower = name.toLowerCase();
+    final subtype = lower.endsWith('.png')
+        ? 'png'
+        : lower.endsWith('.webp')
+            ? 'webp'
+            : 'jpeg';
+    return http.MultipartFile.fromBytes(
+      field,
+      await file.readAsBytes(),
+      filename: name,
+      contentType: MediaType('image', subtype),
+    );
+  }
+
+  Future<IdentifyResponse> identify(XFile imageFile) async {
     if (ApiConfig.useMock) {
       return _mockIdentifyResponse();
     }
@@ -28,12 +45,7 @@ class PillCheckApi {
     final uri = _uri(ApiConfig.identifyPath);
     final request = http.MultipartRequest('POST', uri)
       ..headers.addAll(_authHeaders)
-      ..files.add(
-        await http.MultipartFile.fromPath(
-          ApiConfig.multipartField,
-          imageFile.path,
-        ),
-      );
+      ..files.add(await _imagePart(ApiConfig.multipartField, imageFile));
 
     final streamed =
         await _client.send(request).timeout(
@@ -52,8 +64,8 @@ class PillCheckApi {
   }
 
   Future<IdentifyResponse> identifySides({
-    required File frontImage,
-    required File backImage,
+    required XFile frontImage,
+    required XFile backImage,
     required String frontBox,
   }) async {
     if (ApiConfig.useMock) {
@@ -66,12 +78,8 @@ class PillCheckApi {
     )
       ..headers.addAll(_authHeaders)
       ..fields['front_box'] = frontBox
-      ..files.add(
-        await http.MultipartFile.fromPath('front', frontImage.path),
-      )
-      ..files.add(
-        await http.MultipartFile.fromPath('back', backImage.path),
-      );
+      ..files.add(await _imagePart('front', frontImage))
+      ..files.add(await _imagePart('back', backImage));
 
     final streamed =
         await _client.send(request).timeout(

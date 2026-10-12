@@ -1,17 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'package:pillcheck/l10n/app_localizations.dart';
 
-import 'package:pillcheck/screens/capture_screen.dart';
-
 import 'package:pillcheck/screens/history_screen.dart';
 
 import 'package:pillcheck/screens/onboarding_screen.dart';
-
-import 'package:pillcheck/screens/results_screen.dart';
 
 import 'package:pillcheck/screens/settings_screen.dart';
 
@@ -19,11 +14,13 @@ import 'package:pillcheck/services/locale_prefs.dart';
 
 import 'package:pillcheck/services/onboarding_prefs.dart';
 
-import 'package:pillcheck/state/scan_controller.dart';
+import 'package:pillcheck/state/history_controller.dart';
 
 import 'package:pillcheck/theme/app_theme.dart';
 
-import 'package:pillcheck/widgets/disclaimer_bar.dart';
+import 'package:pillcheck/flow/flow_controller.dart';
+
+import 'package:pillcheck/flow/flow_screen.dart';
 
 
 
@@ -172,183 +169,55 @@ class _AppEntryState extends State<_AppEntry> {
 
 
 class _HomeShell extends StatefulWidget {
-
   const _HomeShell({required this.localeController});
-
-
 
   final AppLocaleController localeController;
 
-
-
   @override
-
   State<_HomeShell> createState() => _HomeShellState();
-
 }
 
-
-
+/// The partner page `/ui` flow; history and settings open over it.
 class _HomeShellState extends State<_HomeShell> {
-
-  int _index = 0;
-
-  late final ScanController _scan;
-
-
+  final HistoryController _history = HistoryController();
+  late final FlowController _flow = FlowController(onHistoryChanged: _history.load);
 
   @override
-
   void initState() {
-
     super.initState();
-
-    _scan = ScanController()..loadHistory();
-
+    _history.load();
   }
-
-
 
   @override
-
   void dispose() {
-
-    _scan.dispose();
-
+    _flow.dispose();
+    _history.dispose();
     super.dispose();
-
   }
-
-
 
   void _openSettings() {
-
     Navigator.of(context).push(
-
       MaterialPageRoute<void>(
-
-        builder: (_) => SettingsScreen(
-
-          localeController: widget.localeController,
-
-        ),
-
+        builder: (_) => SettingsScreen(localeController: widget.localeController),
       ),
-
     );
-
   }
 
-
+  void _openHistory() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => HistoryScreen(controller: _history, onOpenSettings: _openSettings),
+      ),
+    );
+  }
 
   @override
-
   Widget build(BuildContext context) {
-
-    final l10n = AppLocalizations.of(context)!;
-
-
-
-    return ListenableBuilder(
-
-      listenable: _scan,
-
-      builder: (context, _) {
-
-        return Scaffold(
-
-          body: Column(
-
-            children: [
-
-              Expanded(
-
-                child: IndexedStack(
-
-                  index: _index,
-
-                  children: [
-
-                    CaptureScreen(
-
-                      scan: _scan,
-
-                      onAnalyzeSuccess: () => setState(() => _index = 1),
-
-                      onOpenSettings: _openSettings,
-
-                    ),
-
-                    ResultsScreen(
-
-                      scan: _scan,
-
-                      onOpenSettings: _openSettings,
-
-                      onViewHistory: () => setState(() => _index = 2),
-
-                    ),
-
-                    HistoryScreen(scan: _scan, onOpenSettings: _openSettings),
-
-                  ],
-
-                ),
-
-              ),
-
-              const DisclaimerBar(),
-
-            ],
-
-          ),
-
-          bottomNavigationBar: NavigationBar(
-
-            selectedIndex: _index,
-
-            onDestinationSelected: (i) {
-              if (i != _index) HapticFeedback.selectionClick();
-              setState(() => _index = i);
-            },
-
-            destinations: [
-
-              NavigationDestination(
-
-                icon: const Icon(Icons.photo_camera_outlined),
-
-                label: l10n.captureTitle,
-
-              ),
-
-              NavigationDestination(
-
-                icon: const Icon(Icons.fact_check_outlined),
-
-                label: l10n.resultsTitle,
-
-              ),
-
-              NavigationDestination(
-
-                icon: const Icon(Icons.history),
-
-                label: l10n.historyTitle,
-
-              ),
-
-            ],
-
-          ),
-
-        );
-
-      },
-
+    return FlowScreen(
+      controller: _flow,
+      localeController: widget.localeController,
+      onOpenHistory: _openHistory,
+      onOpenSettings: _openSettings,
     );
-
   }
-
 }
-

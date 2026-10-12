@@ -1,11 +1,12 @@
-import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
 import 'package:pillcheck/l10n/app_localizations.dart';
 import 'package:pillcheck/models/identify_models.dart';
 import 'package:pillcheck/theme/app_colors.dart';
 import 'package:pillcheck/ui/pill_box_colors.dart';
+import 'package:pillcheck/widgets/local_photo_image.dart';
 
 /// Photo preview with server pill boxes mapped to the displayed image.
 class PillPhotoWithBoxes extends StatefulWidget {
@@ -48,7 +49,7 @@ class _PillPhotoWithBoxesState extends State<PillPhotoWithBoxes> {
   }
 
   Future<void> _loadSize() async {
-    final bytes = await File(widget.imagePath).readAsBytes();
+    final bytes = await XFile(widget.imagePath).readAsBytes();
     final codec = await ui.instantiateImageCodec(bytes);
     final frame = await codec.getNextFrame();
     if (!mounted) return;
@@ -106,8 +107,8 @@ class _PillPhotoWithBoxesState extends State<PillPhotoWithBoxes> {
                         return Stack(
                           fit: StackFit.expand,
                           children: [
-                            Image.file(
-                              File(widget.imagePath),
+                            LocalPhotoImage(
+                              path: widget.imagePath,
                               fit: BoxFit.contain,
                             ),
                             if (boxed.isNotEmpty)

@@ -16,7 +16,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get captureTitle => '촬영';
 
   @override
-  String get captureHint => '알약을 가운데에 크게 담아 주세요.';
+  String get captureHint => '알약 한 개 이상을 촬영하세요.';
 
   @override
   String get takePhoto => '사진 촬영';
@@ -50,30 +50,26 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingCaptureTitle => '잘 찍는 방법';
 
   @override
-  String get onboardingCaptureTip1 =>
-      '알약이 칸의 절반 이상을 채울 때까지 가까이 가세요. 알약 자체는 잘리지 않게 하세요.';
+  String get onboardingCaptureTip1 => '어둡고 무늬 없는 바닥(검은 종이나 천)에서 촬영하세요.';
 
   @override
-  String get onboardingCaptureTip2 => '휴대폰을 알약 위에서 평평하게 들고, 각인이 보이게 하세요.';
+  String get onboardingCaptureTip2 => '휴대폰을 알약 바로 위에서 수평으로 들고 촬영하세요.';
 
   @override
-  String get onboardingCaptureTip3 =>
-      '플래시 대신 옆에서 비추세요. 각인에 얕은 그림자가 생겨야 글자가 읽힙니다.';
+  String get onboardingCaptureTip3 => '각 알약이 선명하게 보일 만큼 가까이 촬영하세요.';
 
   @override
-  String get onboardingCaptureTip4 =>
-      '무늬 없는 바닥을 쓰세요. 흰 알은 어두운 종이, 색 알은 흰 종이가 좋습니다. 여러 알은 가운데로 모으세요.';
+  String get onboardingCaptureTip4 => '밝고 고른 조명에서 촬영하세요.';
 
   @override
-  String get onboardingCaptureTip5 => '한 장에는 1~4알만 담으면 각인을 더 잘 읽습니다.';
+  String get onboardingCaptureTip5 => '알약 한 개 이상을 촬영하세요.';
 
   @override
   String get captureCoachLine =>
-      '한 장 1~4알\n어두운 무늬 없는 바닥 · 바로 위에서 수평\n가까이 · 플래시 끄기\n고른 조명 · 반사와 진한 그림자 피하기';
+      '어둡고 무늬 없는 바닥(검은 종이나 천)에서 촬영하세요.\n휴대폰을 알약 바로 위에서 수평으로 들고 촬영하세요.\n각 알약이 선명하게 보일 만큼 가까이 촬영하세요.\n밝고 고른 조명에서 촬영하세요.\n빛 반사와 진한 그림자는 피하세요.';
 
   @override
-  String get onboardingCaptureTip6 =>
-      '휴대폰을 알약 바로 위에서 수평으로 들고, 반사와 진한 그림자를 피하세요.';
+  String get onboardingCaptureTip6 => '빛 반사와 진한 그림자는 피하세요.';
 
   @override
   String get nationalTwinBody =>

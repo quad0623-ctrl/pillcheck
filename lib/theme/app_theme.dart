@@ -5,15 +5,15 @@ import 'package:pillcheck/theme/app_colors.dart';
 abstract final class AppTheme {
   static ThemeData light() {
     const scheme = ColorScheme(
-      brightness: Brightness.light,
+      brightness: Brightness.dark,
       primary: AppColors.accent,
       onPrimary: Colors.white,
-      secondary: AppColors.accent,
-      onSecondary: Colors.white,
+      secondary: AppColors.accentBright,
+      onSecondary: Colors.black,
       surface: AppColors.surface,
       onSurface: AppColors.ink,
       error: AppColors.warningInk,
-      onError: Colors.white,
+      onError: Colors.black,
       outline: AppColors.line,
       onSurfaceVariant: AppColors.muted,
     );
@@ -78,14 +78,14 @@ abstract final class AppTheme {
       appBarTheme: AppBarTheme(
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.background,
         foregroundColor: AppColors.ink,
         centerTitle: false,
         titleTextStyle: textTheme.titleMedium,
         surfaceTintColor: Colors.transparent,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.background,
         indicatorColor: AppColors.accentSoft,
         height: 64,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
@@ -93,13 +93,13 @@ abstract final class AppTheme {
           return GoogleFonts.notoSansKr(
             fontSize: 13,
             fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-            color: selected ? AppColors.accent : AppColors.muted,
+            color: selected ? AppColors.accentBright : AppColors.muted,
           );
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return IconThemeData(
-            color: selected ? AppColors.accent : AppColors.muted,
+            color: selected ? AppColors.accentBright : AppColors.muted,
             size: 22,
           );
         }),
@@ -116,8 +116,8 @@ abstract final class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.accent,
-          side: const BorderSide(color: AppColors.accent),
+          foregroundColor: Colors.white,
+          side: const BorderSide(color: AppColors.outlineButton),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           minimumSize: const Size(64, 48),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),

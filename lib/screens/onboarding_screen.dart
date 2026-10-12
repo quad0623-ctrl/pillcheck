@@ -77,7 +77,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         _TipRow(text: l10n.onboardingCaptureTip2),
                         _TipRow(text: l10n.onboardingCaptureTip3),
                         _TipRow(text: l10n.onboardingCaptureTip4),
-                        _TipRow(text: l10n.onboardingCaptureTip5),
                         _TipRow(text: l10n.onboardingCaptureTip6),
                       ],
                     ),

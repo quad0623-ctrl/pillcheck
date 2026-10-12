@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 
-/// Colors sampled from the launcher icon: sky #50C0F8, mid #28B0F0, deep #005098.
-/// Body text stays dark so contrast stays above WCAG AAA on the light surfaces.
+/// Sampled from the live PillCheck web UI (`/ui`): black field, teal action, gray type.
 abstract final class AppColors {
-  static const background = Color(0xFFF3F8FC);
-  static const surface = Color(0xFFFBFCFE);
-  static const ink = Color(0xFF102033);
-  static const muted = Color(0xFF3A5670);
-  static const line = Color(0xFFD5E4F2);
-  static const accent = Color(0xFF005098);
-  static const accentBright = Color(0xFF28B0F0);
-  static const accentSoft = Color(0xFFE7F5FD);
-  static const warningBg = Color(0xFFF8EBE7);
-  static const warningInk = Color(0xFF8A2A1B);
+  static const background = Color(0xFF0A0A0A);
+  static const surface = Color(0xFF141414);
+  static const ink = Color(0xFFFFFFFF);
+  static const body = Color(0xFFE5E7EB);
+  static const muted = Color(0xFF9CA3AF);
+  static const line = Color(0x14FFFFFF);
+  static const accent = Color(0xFF0F766E);
+  static const accentBright = Color(0xFF2DD4BF);
+  static const accentSoft = Color(0xFF132E2B);
+  static const outlineButton = Color(0x737F7F7F);
+  static const warningBg = Color(0xFF3F2420);
+  static const warningInk = Color(0xFFF6C7BE);
 }

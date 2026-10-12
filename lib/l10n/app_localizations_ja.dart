@@ -16,7 +16,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get captureTitle => '撮影';
 
   @override
-  String get captureHint => '錠剤を中央に大きく入れてください。';
+  String get captureHint => '錠剤を1つ以上撮影してください。';
 
   @override
   String get takePhoto => '写真を撮る';
@@ -50,26 +50,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingCaptureTitle => 'きれいに撮るコツ';
 
   @override
-  String get onboardingCaptureTip1 =>
-      '錠剤が中央の枠の半分以上を占めるまで近づいてください。錠剤自体は切れないよう、少し余白を残します。';
+  String get onboardingCaptureTip1 => '暗く模様のない面（黒い紙や布）で撮影してください。';
 
   @override
-  String get onboardingCaptureTip2 => '錠剤の真上で水平に持ち、刻印がカメラを向くようにしてください。';
+  String get onboardingCaptureTip2 => '錠剤の真上から、水平に持って撮影してください。';
 
   @override
-  String get onboardingCaptureTip3 =>
-      'フラッシュではなく横から光を当ててください。刻印に浅い影ができると文字が読めます。';
+  String get onboardingCaptureTip3 => '各錠剤がはっきり見える距離まで近づいて撮影してください。';
 
   @override
-  String get onboardingCaptureTip4 =>
-      '無地の台を使ってください。白い錠は暗い紙、色のついた錠は白い紙が向いています。複数は中央にまとめます。';
+  String get onboardingCaptureTip4 => '明るく均一な照明で撮影してください。';
 
   @override
-  String get onboardingCaptureTip5 => '1枚に1〜4錠までだと刻印を読み取りやすくなります。';
+  String get onboardingCaptureTip5 => '錠剤を1つ以上撮影してください。';
 
   @override
   String get captureCoachLine =>
-      '1枚1〜4錠\n模様のない暗い面 · 真上から水平に\n近づける · フラッシュオフ\n均一な光 · 反射と濃い影を避ける';
+      '暗く模様のない面（黒い紙や布）で撮影してください。\n錠剤の真上から、水平に持って撮影してください。\n各錠剤がはっきり見える距離まで近づいて撮影してください。\n明るく均一な照明で撮影してください。\n光の反射と濃い影は避けてください。';
 
   @override
   String get onboardingCaptureTip6 => '錠剤の真上から水平に構え、反射と濃い影を避けてください。';

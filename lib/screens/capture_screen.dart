@@ -1,7 +1,3 @@
-import 'dart:io';
-
-
-
 import 'package:flutter/material.dart';
 
 import 'package:image_picker/image_picker.dart';
@@ -9,8 +5,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:pillcheck/config/api_config.dart';
 
 import 'package:pillcheck/l10n/app_localizations.dart';
-
-import 'package:pillcheck/screens/in_app_camera_screen.dart';
 
 import 'package:pillcheck/services/pillcheck_api.dart';
 
@@ -21,13 +15,20 @@ import 'package:pillcheck/state/scan_controller.dart';
 import 'package:pillcheck/theme/app_colors.dart';
 
 import 'package:pillcheck/widgets/app_buttons.dart';
+import 'package:pillcheck/widgets/local_photo_image.dart';
 
 import 'package:pillcheck/widgets/analyze_progress_banner.dart';
 import 'package:pillcheck/widgets/capture_guide_overlay.dart';
+import 'package:pillcheck/widgets/server_capture_tips.dart';
 
 import 'package:pillcheck/widgets/mock_badge.dart';
 
-
+ButtonStyle get _captureActionStyle => OutlinedButton.styleFrom(
+      foregroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
+      side: const BorderSide(color: AppColors.accentBright, width: 2),
+      minimumSize: const Size.fromHeight(48),
+    );
 
 class CaptureScreen extends StatefulWidget {
 
@@ -41,6 +42,8 @@ class CaptureScreen extends StatefulWidget {
 
     this.onOpenSettings,
 
+    this.assumeServiceOnline = false,
+
   });
 
 
@@ -50,6 +53,9 @@ class CaptureScreen extends StatefulWidget {
   final VoidCallback? onAnalyzeSuccess;
 
   final VoidCallback? onOpenSettings;
+
+  /// Skips the live health check. Widget screenshots use this.
+  final bool assumeServiceOnline;
 
 
 
@@ -81,7 +87,11 @@ class _CaptureScreenState extends State<CaptureScreen> {
 
     _recoverInterruptedPick();
 
-    _refreshServiceHealth();
+    if (widget.assumeServiceOnline) {
+      _serviceOnline = true;
+    } else {
+      _refreshServiceHealth();
+    }
 
   }
 
@@ -138,38 +148,18 @@ class _CaptureScreenState extends State<CaptureScreen> {
 
 
   Future<void> _pick(ImageSource source) async {
-
-    if (source == ImageSource.camera) {
-
-      final path = await Navigator.of(context).push<String>(
-
-        MaterialPageRoute(builder: (_) => const InAppCameraScreen()),
-
-      );
-
-      if (!mounted || path == null) return;
-
-      setState(() => _galleryGuideVisible = false);
-
-      widget.scan.setPhoto(XFile(path));
-
-      return;
-
-    }
-
-    final file = await _picker.pickImage(
-
-      source: source,
-
-      preferredCameraDevice: CameraDevice.rear,
-
-      maxWidth: 3072,
-
-      maxHeight: 3072,
-
-      imageQuality: 92,
-
-    );
+    final file = source == ImageSource.camera
+        ? await _picker.pickImage(
+            source: source,
+            preferredCameraDevice: CameraDevice.rear,
+          )
+        : await _picker.pickImage(
+            source: source,
+            preferredCameraDevice: CameraDevice.rear,
+            maxWidth: 3072,
+            maxHeight: 3072,
+            imageQuality: 92,
+          );
 
     if (!mounted || file == null) return;
 
@@ -299,91 +289,45 @@ class _CaptureScreenState extends State<CaptureScreen> {
 
 
 
-              final preview = _PreviewPane(
-
-                photo: photo,
-
-                showGalleryGuide: _galleryGuideVisible,
-
-                onDismissGalleryGuide: _dismissGalleryGuide,
-
-              );
-
-
-
               final children = <Widget>[
 
-                Text(
+                const SizedBox(height: 4),
 
-                  l10n.captureHint,
+                if (photo != null)
 
-                  style: theme.textTheme.bodyLarge,
+                  if (compact)
 
-                  maxLines: 2,
+                    SizedBox(
 
-                  overflow: TextOverflow.ellipsis,
+                      height: (constraints.maxHeight * 0.42).clamp(200.0, 340.0),
 
-                ),
+                      child: _PreviewPane(
 
-                const SizedBox(height: 6),
+                        photo: photo,
 
-                Text(
+                        showGalleryGuide: _galleryGuideVisible,
 
-                  l10n.captureCoachLine,
+                        onDismissGalleryGuide: _dismissGalleryGuide,
 
-                  style: theme.textTheme.bodySmall?.copyWith(
+                      ),
 
-                    color: AppColors.accent,
+                    )
 
-                    fontWeight: FontWeight.w600,
+                  else
 
-                    height: 1.35,
+                    Expanded(
 
-                  ),
+                      child: _PreviewPane(
 
-                  maxLines: 6,
+                        photo: photo,
 
-                  overflow: TextOverflow.ellipsis,
+                        showGalleryGuide: _galleryGuideVisible,
 
-                ),
+                        onDismissGalleryGuide: _dismissGalleryGuide,
 
-                if (!ApiConfig.useMock) ...[
-
-                  const SizedBox(height: 4),
-
-                  Text(
-
-                    l10n.fullFrameHintApi,
-
-                    style: theme.textTheme.bodySmall?.copyWith(
-
-                      color: AppColors.muted,
+                      ),
 
                     ),
-
-                    maxLines: 2,
-
-                    overflow: TextOverflow.ellipsis,
-
-                  ),
-
-                ],
-
-                const SizedBox(height: 8),
-
-                if (compact)
-
-                  SizedBox(
-
-                    height: (constraints.maxHeight * 0.42).clamp(200.0, 340.0),
-
-                    child: preview,
-
-                  )
-
-                else
-
-                  Expanded(child: preview),
 
                 if (scan.errorMessage != null) ...[
 
@@ -426,61 +370,29 @@ class _CaptureScreenState extends State<CaptureScreen> {
                 if (scan.analyzing)
                   AnalyzeProgressBanner(active: scan.analyzing)
 
-                else if (photo == null)
+                else if (photo == null) ...[
 
-                  Row(
+                  const ServerCaptureTips(),
 
-                    children: [
+                  const SizedBox(height: 12),
 
-                      Expanded(
+                  AppOutlinedButton(
+                    onPressed: () => _pick(ImageSource.camera),
+                    style: _captureActionStyle,
+                    icon: const Icon(Icons.photo_camera_outlined),
+                    child: Text(l10n.takePhoto),
+                  ),
 
-                        child: AppFilledButton(
+                  const SizedBox(height: 8),
 
-                          onPressed: () => _pick(ImageSource.camera),
+                  AppOutlinedButton(
+                    onPressed: () => _pick(ImageSource.gallery),
+                    style: _captureActionStyle,
+                    icon: const Icon(Icons.photo_library_outlined),
+                    child: Text(l10n.pickFromGallery),
+                  ),
 
-                          icon: const Icon(Icons.photo_camera_outlined),
-
-                          child: Text(
-
-                            l10n.takePhoto,
-
-                            maxLines: 1,
-
-                            overflow: TextOverflow.ellipsis,
-
-                          ),
-
-                        ),
-
-                      ),
-
-                      const SizedBox(width: 8),
-
-                      Expanded(
-
-                        child: AppOutlinedButton(
-
-                          onPressed: () => _pick(ImageSource.gallery),
-
-                          icon: const Icon(Icons.photo_library_outlined),
-
-                          child: Text(
-
-                            l10n.pickFromGallery,
-
-                            maxLines: 1,
-
-                            overflow: TextOverflow.ellipsis,
-
-                          ),
-
-                        ),
-
-                      ),
-
-                    ],
-
-                  )
+                ]
 
                 else ...[
 
@@ -524,11 +436,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
 
                         child: AppOutlinedButton(
 
-                          onPressed: scan.analyzing
-
-                              ? null
-
-                              : () => _pick(ImageSource.camera),
+                          onPressed: scan.analyzing ? null : scan.clearPhoto,
 
                           icon: const Icon(Icons.photo_camera_outlined),
 
@@ -732,7 +640,7 @@ class _PreviewPane extends StatelessWidget {
 
             else
 
-              Image.file(File(photo!.path), fit: BoxFit.contain),
+              LocalPhotoImage(path: photo!.path, fit: BoxFit.contain),
 
             if (photo != null && showGalleryGuide)
 
@@ -754,7 +662,7 @@ class _PreviewPane extends StatelessWidget {
 
                         const CaptureGuideOverlay(
 
-                          showHint: true,
+                          showHint: false,
 
                           borderOnly: false,
 

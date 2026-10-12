@@ -1,9 +1,10 @@
-import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
 import 'package:pillcheck/l10n/app_localizations.dart';
 import 'package:pillcheck/theme/app_colors.dart';
+import 'package:pillcheck/widgets/local_photo_image.dart';
 
 /// Zooms to one server `box` on the user's photo for side-by-side compare.
 class PillCropPreview extends StatefulWidget {
@@ -42,7 +43,7 @@ class _PillCropPreviewState extends State<PillCropPreview> {
   }
 
   Future<void> _loadSize() async {
-    final bytes = await File(widget.imagePath).readAsBytes();
+    final bytes = await XFile(widget.imagePath).readAsBytes();
     final codec = await ui.instantiateImageCodec(bytes);
     final frame = await codec.getNextFrame();
     if (!mounted) return;
@@ -118,8 +119,8 @@ class _PillCropPreviewState extends State<PillCropPreview> {
                   ),
                   widthFactor: cropW / iw,
                   heightFactor: cropH / ih,
-                  child: Image.file(
-                    File(widget.imagePath),
+                  child: LocalPhotoImage(
+                    path: widget.imagePath,
                     fit: BoxFit.cover,
                   ),
                 ),

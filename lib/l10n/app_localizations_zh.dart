@@ -16,7 +16,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get captureTitle => '拍摄';
 
   @override
-  String get captureHint => '让药片在画面中央拍得大一些。';
+  String get captureHint => '请拍摄一粒或多粒药片。';
 
   @override
   String get takePhoto => '拍照';
@@ -50,23 +50,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingCaptureTitle => '拍摄技巧';
 
   @override
-  String get onboardingCaptureTip1 => '靠近，直到药片占满中央框的一半以上。药片本身不要被裁切，只留一点边。';
+  String get onboardingCaptureTip1 => '请在深色、没有花纹的表面（黑纸或黑布）上拍摄。';
 
   @override
-  String get onboardingCaptureTip2 => '在药片正上方保持手机水平，让刻印对着镜头。';
+  String get onboardingCaptureTip2 => '请将手机放在药片正上方，保持水平拍摄。';
 
   @override
-  String get onboardingCaptureTip3 => '用侧面的光，不要用闪光灯。刻印有浅浅的影子时，文字才容易读出。';
+  String get onboardingCaptureTip3 => '请靠近到每一粒都清晰可见。';
 
   @override
-  String get onboardingCaptureTip4 => '用没有花纹的台面。白色药片配深色纸，有颜色的药片配白纸。多粒药请聚在中央。';
+  String get onboardingCaptureTip4 => '请在明亮、均匀的光线下拍摄。';
 
   @override
-  String get onboardingCaptureTip5 => '每张照片 1~4 粒药更容易读清印字。';
+  String get onboardingCaptureTip5 => '请拍摄一粒或多粒药片。';
 
   @override
   String get captureCoachLine =>
-      '每张 1~4 粒\n深色无花纹表面 · 正上方水平拍摄\n靠近 · 关闭闪光灯\n光线均匀 · 避免反光和硬阴影';
+      '请在深色、没有花纹的表面（黑纸或黑布）上拍摄。\n请将手机放在药片正上方，保持水平拍摄。\n请靠近到每一粒都清晰可见。\n请在明亮、均匀的光线下拍摄。\n请避开反光和硬阴影。';
 
   @override
   String get onboardingCaptureTip6 => '将手机放在药片正上方并保持水平，避免反光和硬阴影。';
@@ -691,7 +691,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get captureTitle => '拍摄';
 
   @override
-  String get captureHint => '让药片在画面中央拍得大一些。';
+  String get captureHint => '请拍摄一粒或多粒药片。';
 
   @override
   String get takePhoto => '拍照';
@@ -725,23 +725,23 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get onboardingCaptureTitle => '拍摄技巧';
 
   @override
-  String get onboardingCaptureTip1 => '靠近，直到药片占满中央框的一半以上。药片本身不要被裁切，只留一点边。';
+  String get onboardingCaptureTip1 => '请在深色、没有花纹的表面（黑纸或黑布）上拍摄。';
 
   @override
-  String get onboardingCaptureTip2 => '在药片正上方保持手机水平，让刻印对着镜头。';
+  String get onboardingCaptureTip2 => '请将手机放在药片正上方，保持水平拍摄。';
 
   @override
-  String get onboardingCaptureTip3 => '用侧面的光，不要用闪光灯。刻印有浅浅的影子时，文字才容易读出。';
+  String get onboardingCaptureTip3 => '请靠近到每一粒都清晰可见。';
 
   @override
-  String get onboardingCaptureTip4 => '用没有花纹的台面。白色药片配深色纸，有颜色的药片配白纸。多粒药请聚在中央。';
+  String get onboardingCaptureTip4 => '请在明亮、均匀的光线下拍摄。';
 
   @override
-  String get onboardingCaptureTip5 => '每张照片 1~4 粒药更容易读清印字。';
+  String get onboardingCaptureTip5 => '请拍摄一粒或多粒药片。';
 
   @override
   String get captureCoachLine =>
-      '每张 1~4 粒\n深色无花纹表面 · 正上方水平拍摄\n靠近 · 关闭闪光灯\n光线均匀 · 避免反光和硬阴影';
+      '请在深色、没有花纹的表面（黑纸或黑布）上拍摄。\n请将手机放在药片正上方，保持水平拍摄。\n请靠近到每一粒都清晰可见。\n请在明亮、均匀的光线下拍摄。\n请避开反光和硬阴影。';
 
   @override
   String get onboardingCaptureTip6 => '将手机放在药片正上方并保持水平，避免反光和硬阴影。';
@@ -1366,7 +1366,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get captureTitle => '拍攝';
 
   @override
-  String get captureHint => '讓藥片在畫面中央拍得大一些。';
+  String get captureHint => '請拍攝一粒或多粒藥片。';
 
   @override
   String get takePhoto => '拍照';
@@ -1400,23 +1400,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get onboardingCaptureTitle => '拍攝技巧';
 
   @override
-  String get onboardingCaptureTip1 => '靠近，直到藥片占滿中央框的一半以上。藥片本身不要被裁切，只留一點邊。';
+  String get onboardingCaptureTip1 => '請在深色、沒有花紋的表面（黑紙或黑布）上拍攝。';
 
   @override
-  String get onboardingCaptureTip2 => '在藥片正上方保持手機水平，讓刻印對著鏡頭。';
+  String get onboardingCaptureTip2 => '請將手機放在藥片正上方，保持水平拍攝。';
 
   @override
-  String get onboardingCaptureTip3 => '用側面的光，不要用閃光燈。刻印有淺淺的影子時，文字才容易讀出。';
+  String get onboardingCaptureTip3 => '請靠近到每一粒都清晰可見。';
 
   @override
-  String get onboardingCaptureTip4 => '用沒有花紋的台面。白色藥片配深色紙，有顏色的藥片配白紙。多粒藥請聚在中央。';
+  String get onboardingCaptureTip4 => '請在明亮、均勻的光線下拍攝。';
 
   @override
-  String get onboardingCaptureTip5 => '每張照片 1~4 粒藥更容易讀清印字。';
+  String get onboardingCaptureTip5 => '請拍攝一粒或多粒藥片。';
 
   @override
   String get captureCoachLine =>
-      '每張 1~4 粒\n深色無花紋表面 · 正上方水平拍攝\n靠近 · 關閉閃光燈\n光線均勻 · 避免反光和硬陰影';
+      '請在深色、沒有花紋的表面（黑紙或黑布）上拍攝。\n請將手機放在藥片正上方，保持水平拍攝。\n請靠近到每一粒都清晰可見。\n請在明亮、均勻的光線下拍攝。\n請避開反光和硬陰影。';
 
   @override
   String get onboardingCaptureTip6 => '將手機放在藥片正上方並保持水平，避免反光和硬陰影。';

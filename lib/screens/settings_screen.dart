@@ -79,25 +79,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Future<void> _showDemoFlow(BuildContext context) async {
-    final l10n = AppLocalizations.of(context)!;
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.demoFlowTitle),
-        content: SingleChildScrollView(
-          child: Text(l10n.demoFlowBody),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(l10n.galleryFrameHintDismiss),
-          ),
-        ],
-      ),
-    );
-  }
-
   Future<void> _resetOnboarding(BuildContext context) async {
     await OnboardingPrefs.clearCompleted();
     if (!context.mounted) return;
@@ -240,12 +221,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             leading: const Icon(Icons.replay_outlined),
             title: Text(l10n.replayOnboarding),
             onTap: () => _replayOnboarding(context),
-          ),
-          ListTile(
-            leading: const Icon(Icons.play_circle_outline),
-            title: Text(l10n.demoFlowTitle),
-            subtitle: Text(l10n.demoFlowSubtitle),
-            onTap: () => _showDemoFlow(context),
           ),
           if (widget.showDebugTools ?? kDebugMode)
             ListTile(

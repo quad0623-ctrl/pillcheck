@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @captureHint.
   ///
   /// In en, this message translates to:
-  /// **'Fill the center with the pills.'**
+  /// **'Take a photo of one or more pills.'**
   String get captureHint;
 
   /// No description provided for @takePhoto.
@@ -185,37 +185,37 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingCaptureTip1.
   ///
   /// In en, this message translates to:
-  /// **'Move closer until the pills fill the center box. Leave a small margin so the pills themselves are not cut off.'**
+  /// **'Use a dark, plain surface (black paper or cloth).'**
   String get onboardingCaptureTip1;
 
   /// No description provided for @onboardingCaptureTip2.
   ///
   /// In en, this message translates to:
-  /// **'Hold the phone flat above the pills, with the imprint facing the camera.'**
+  /// **'Hold the phone straight above the pills.'**
   String get onboardingCaptureTip2;
 
   /// No description provided for @onboardingCaptureTip3.
   ///
   /// In en, this message translates to:
-  /// **'Use light from the side, not the flash. A shallow shadow makes the letters readable.'**
+  /// **'Move close enough that each pill is clearly visible.'**
   String get onboardingCaptureTip3;
 
   /// No description provided for @onboardingCaptureTip4.
   ///
   /// In en, this message translates to:
-  /// **'Use a plain surface. White pills on dark paper, colored pills on white paper. Group several pills in the center.'**
+  /// **'Use bright, even light when you shoot.'**
   String get onboardingCaptureTip4;
 
   /// No description provided for @onboardingCaptureTip5.
   ///
   /// In en, this message translates to:
-  /// **'One to four pills per photo helps read imprints more clearly.'**
+  /// **'Take a photo of one or more pills.'**
   String get onboardingCaptureTip5;
 
   /// No description provided for @captureCoachLine.
   ///
   /// In en, this message translates to:
-  /// **'1–4 pills per photo\nPlain dark surface · Phone level, directly overhead\nMove in close · Flash off\nEven light · Avoid glare and hard shadows'**
+  /// **'Shoot on a dark, plain surface (black paper or cloth).\nHold the phone straight above the pills.\nMove close enough that each pill is clearly visible.\nUse bright, even light when you shoot.\nAvoid glare and hard shadows.'**
   String get captureCoachLine;
 
   /// No description provided for @onboardingCaptureTip6.

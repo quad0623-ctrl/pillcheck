@@ -15,7 +15,6 @@ import 'package:pillcheck/widgets/pill_compare_row.dart';
 import 'package:pillcheck/widgets/pill_photo_with_boxes.dart';
 import 'package:pillcheck/services/ui_prefs.dart';
 import 'package:pillcheck/ui/pill_box_colors.dart';
-import 'package:pillcheck/screens/in_app_camera_screen.dart';
 import 'package:pillcheck/widgets/mock_badge.dart';
 
 class ResultsScreen extends StatelessWidget {
@@ -352,7 +351,7 @@ class _PillCard extends StatelessWidget {
               Text(
                 l10n.nationalListTitle,
                 style: theme.textTheme.titleSmall?.copyWith(
-                  color: const Color(0xFF7A5A00),
+                  color: const Color(0xFFF3D48A),
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -364,7 +363,7 @@ class _PillCard extends StatelessWidget {
               Text(
                 l10n.nationalPairExactHint,
                 style: theme.textTheme.bodySmall?.copyWith(
-                  color: const Color(0xFF1A5C4A),
+                  color: AppColors.accentBright,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -607,11 +606,11 @@ class _PillCard extends StatelessWidget {
     if (source == null || !context.mounted) return;
     final XFile? backPhoto;
     if (source == ImageSource.camera) {
-      final path = await Navigator.of(context).push<String>(
-        MaterialPageRoute(builder: (_) => const InAppCameraScreen()),
+      backPhoto = await ImagePicker().pickImage(
+        source: ImageSource.camera,
+        preferredCameraDevice: CameraDevice.rear,
       );
-      if (path == null || !context.mounted) return;
-      backPhoto = XFile(path);
+      if (backPhoto == null || !context.mounted) return;
     } else {
       backPhoto = await ImagePicker().pickImage(
         source: source,
@@ -695,13 +694,13 @@ class _StatusChip extends StatelessWidget {
     final (label, bg, fg) = switch (status) {
       PillStatus.confirmed => (
           l10n.statusConfirmed,
-          const Color(0xFFE8F2EF),
-          const Color(0xFF1A5C4A),
+          AppColors.accentSoft,
+          AppColors.accentBright,
         ),
       PillStatus.unsure => (
           l10n.statusUnsure,
-          const Color(0xFFFFF4E0),
-          const Color(0xFF7A5A00),
+          const Color(0xFF3A3018),
+          const Color(0xFFF3D48A),
         ),
       PillStatus.unknown => (
           l10n.statusUnknown,

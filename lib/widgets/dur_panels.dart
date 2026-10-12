@@ -42,8 +42,8 @@ class DurSummaryBanners extends StatelessWidget {
     for (final dup in dur.duplicates) {
       children.add(
         _Banner(
-          color: const Color(0xFFFFF4E0),
-          ink: const Color(0xFF7A5A00),
+          color: const Color(0xFF3A3018),
+          ink: const Color(0xFFF3D48A),
           title: l10n.durDuplicateTitle,
           body: l10n.durDuplicateBody(
             dup.group.isNotEmpty ? dup.group : dup.codes.join(', '),
