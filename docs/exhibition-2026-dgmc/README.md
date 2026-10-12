@@ -9,8 +9,9 @@
 | `poster/PillCheck_전시포스터_960x1680.pdf` | **인쇄용 최종본.** D5 템플릿 테두리 포함, 960×1680mm, 약 200dpi |
 | `poster/PillCheck_전시포스터_D5_960x1680_완성.pptx` | D5 템플릿(`docs/D5 청년인재 혁신아카데미 양식_960X1680.pptx`)에 본문 이미지를 얹은 파일 |
 | `poster/PillCheck_전시포스터_미리보기.png` | 공유·확인용 저해상도 미리보기 |
-| `poster/A1/` | 이전 A1(594×841mm) 버전 v5 |
 | `poster/source/` | 포스터 HTML 원본과 이미지 (수정용) |
+
+이전 A1(594×841mm) 작업본과 레퍼런스는 저장소 밖 `Documents/PillCheck_전시자료_보관`에 따로 보관합니다.
 
 ### 원본 수정 후 다시 만들기
 
