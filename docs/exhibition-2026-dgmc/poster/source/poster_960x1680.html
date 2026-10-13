@@ -481,6 +481,7 @@ body{word-break:keep-all}
 
 .disc{position:absolute;left:96px;right:96px;bottom:26px;text-align:center;font-size:21px;color:var(--muted)}
 .col:last-child > section:nth-child(3) .sec-t .rule{display:none}
+.feat .mid .tn{font-size:20px;line-height:1.35;color:var(--muted);text-align:center;margin-top:-6px}
 </style>
 </head>
 <body>
@@ -543,7 +544,7 @@ body{word-break:keep-all}
       </section>
 
       <section>
-        <div class="sec-t"><span class="dot"></span><h2><span class="no">02</span>주요 기능</h2><span class="rule"></span></div>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">02</span>간단하면서, 빠르게</h2><span class="rule"></span></div>
         <div class="feat">
           <div class="phone">
             <div class="frame"><img src="img/screen_scan.png" alt="촬영 화면: 알약 3개 검출"></div>
@@ -553,6 +554,7 @@ body{word-break:keep-all}
           <div class="mid">
             <div class="arrow"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
             <div class="t">알약 하나에<br>1~1.5초</div>
+            <div class="tn">서버 상황에 따라<br>상이할 수 있습니다</div>
           </div>
           <div class="phone">
             <div class="frame"><img src="img/screen_result.png" alt="결과 화면: 확인됨·불확실·병용금기"></div>
@@ -585,7 +587,7 @@ body{word-break:keep-all}
     <!-- RIGHT -->
     <div class="col">
       <section>
-        <div class="sec-t"><span class="dot"></span><h2><span class="no">04</span>사진 한 장이 결과가 되기까지</h2><span class="rule"></span></div>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">04</span>불확실한 결과라면?</h2><span class="rule"></span></div>
         <div class="card pipe">
           <div class="flow">
             <div class="ph"><img src="img/screen_scan.png" alt=""></div>
@@ -607,20 +609,20 @@ body{word-break:keep-all}
       </section>
 
       <section>
-        <div class="sec-t"><span class="dot"></span><h2><span class="no">05</span>우리 팀의 강점</h2><span class="rule"></span></div>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">05</span>우리 팀의 AI 활용방법</h2><span class="rule"></span></div>
         <div class="str">
-          <div class="sc"><div class="sh"><span class="si">✓</span>정직한 평가</div>
-            <ul><li>99.97%를 의심해 <b>데이터 누수</b> 발견</li><li>촬영 세션 단위로 다시 나눠 재평가</li><li>모든 성능 수치에 <b>측정 조건</b> 표기</li></ul></div>
-          <div class="sc"><div class="sh"><span class="si">AI</span>AI와 협업하는 방식</div>
-            <ul><li><b>초안은 AI, 결정과 검증은 사람</b></li><li>계획 → 승인 → 실행, 범위를 정해 위임</li><li>언어가 다른 팀원과 <b>AI가 읽는 요청서</b>로 소통</li></ul></div>
-          <div class="sc mf"><div class="sh"><span class="si">⚙</span>부품 품질 검사로 확장 가능</div>
-            <ul><li>검출 → 판독 → 교차검증, <b>외관 검사와 비슷한 구조</b></li><li><b>작은 부품 검출</b>, 각인·레이저 마킹 판독</li><li>애매하면 <b>판정 보류</b> 후 사람이 확인</li></ul></div>
+          <div class="sc"><div class="sh"><span class="si">AI</span>결정과 검증은 사람이 했습니다</div>
+            <ul><li>AI가 쓴 초안을 <b>사람이 검토하고 결정</b>했습니다</li><li>계획 → 승인 → 실행, 범위를 정해 맡겼습니다</li><li>언어가 다른 팀원과 <b>AI가 읽는 요청서</b>로 소통했습니다</li></ul></div>
+          <div class="sc"><div class="sh"><span class="si">✓</span>AI가 낸 숫자도 의심했습니다</div>
+            <ul><li>99.97%를 의심해 <b>데이터 누수</b>를 찾았습니다</li><li>촬영 세션 단위로 다시 나눠 재평가했습니다</li><li>모든 성능 수치에 <b>측정 조건</b>을 적었습니다</li></ul></div>
+          <div class="sc mf"><div class="sh"><span class="si">⚙</span>애매하면 AI를 멈추게 했습니다</div>
+            <ul><li>근거 <b>2가지 이상</b>이 같을 때만 ‘확인됨’으로 표시했습니다</li><li>애매하면 <b>판정을 보류</b>하고 다시 찍게 했습니다</li><li>같은 구조로 <b>부품 외관 검사</b>에도 쓸 수 있습니다</li></ul></div>
         </div>
         <div class="mstrip"><b>직접 만든 AI</b><span>PillNet <i>알약 찾기</i></span><span>CNN16 + EfficientNet-B0 <i>약 맞히기</i></span><span>각인 OCR 2종 <i>글자 읽기</i></span><span class="tr2">학습: AI Hub 사진 약 261만 장 · A100 × 2</span></div>
       </section>
 
       <section>
-        <div class="sec-t"><span class="dot"></span><h2><span class="no">06</span>학습하지 않은 약은 목록 검색으로</h2><span class="rule"></span></div>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">06</span>식약처 정보 연동을 통한 보완</h2><span class="rule"></span></div>
         <div class="funnel">
           <div class="fz"><div class="k">식약처 낱알식별 목록</div><div class="v">25,000<small>여종</small></div></div>
           <div class="fchev">›</div>
@@ -636,7 +638,7 @@ body{word-break:keep-all}
       </section>
 
       <section>
-        <div class="sec-t"><span class="dot"></span><h2><span class="no">07</span>성능</h2><span class="rule"></span></div>
+        <div class="sec-t"><span class="dot"></span><h2><span class="no">07</span>모델 성능</h2><span class="rule"></span></div>
         <div class="honest-top">학습에 쓰지 않은 AI Hub 촬영 사진 기준 · <b>실제 휴대폰 사진 성능은 검증 중</b></div>
         <div class="perf">
           <div class="pf"><div class="k"><b>알약 찾기</b><br>정확도 (mAP50)</div><div class="v">0.985</div></div>
