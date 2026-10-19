@@ -33,7 +33,7 @@
 
 ## 512 아이콘 (고해상도)
 
-`#icon-512` 노드를 캡처하거나, Flutter `android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png`를 512로 리사이즈.
+`node export-app-icons.cjs`로 스토어 512 아이콘과 런처 아이콘(Android legacy·adaptive, iOS, web)을 **같은 디자인으로 한 번에** 생성합니다. 아이콘을 바꾸면 반드시 둘 다 다시 생성하세요 — 설치 아이콘과 스토어 아이콘이 다르면 Play "혼동을 야기하는 주장" 정책으로 거부됩니다 (2026-10-16 거부 사례).
 
 ## 트렌드 재점검 요약 (2026 Play)
 
