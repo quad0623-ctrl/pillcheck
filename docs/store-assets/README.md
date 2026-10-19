@@ -26,7 +26,7 @@
 1. Chrome/Edge로 `play-store-graphics.html` 열기 (로컬 `file://` OK).
 2. **기능 그래픽**: `#feature-1024x500` 블록만 보이게 스크롤 → Win+Shift+S 또는 [GoFullPage](https://gofullpage.com) 대신 **개발자 도구**:
    - F12 → 요소 선택 → `#feature-1024x500` 우클릭 → **Capture node screenshot** (Chrome).
-3. **스크린샷 8장**: `#slide-1` … `#slide-8` 각각 동일하게 **Capture node screenshot**.
+3. **스크린샷 8장**: HTML 목업(`#slide-*`)은 더 이상 쓰지 않습니다. 실제 앱 화면을 캡처해 `captures/<ko|en>/01–08.png`에 두고 `node compose-screenshots.cjs`로 `png-*/screenshot-*.png`를 만듭니다 (S24+ 프레임 + Android 상태바/제스처 바). 캡처는 Flutter 웹 빌드를 384×786dp @3.75(S24+ 앱 영역)로 열고 실제 서버·실제 알약 사진(`Desktop/pc5k_inference_kit`)으로 진행했습니다. 목업이나 iPhone 프레임은 Play "혼동을 야기하는 주장" 정책 위반 사유가 됩니다 (2026-10-16 거부 사례).
 4. Play Console 업로드:
    - 기능 그래픽: **1024×500**
    - 폰: **1080×1920** (9:16) 권장
