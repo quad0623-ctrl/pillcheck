@@ -1,12 +1,12 @@
-/// Production ensemble API (Tailscale Funnel) — see docs/server-overview.md
-/// Partner API 0.11 (2026-09-29).
+/// Production ensemble API on the cloud server (api.sianlab.kr) — see deploy/cloud/README-ko.md
+/// Partner API 0.11.11 (2026-10-27). CPU-only server: a photo can take over a minute.
 class ApiConfig {
   /// Server processes photos one at a time; partner asks for generous timeouts.
-  static const int identifyTimeoutSeconds = 65;
-  static const int durCheckTimeoutSeconds = 45;
+  static const int identifyTimeoutSeconds = 150;
+  static const int durCheckTimeoutSeconds = 60;
   static const String baseUrl = String.fromEnvironment(
     'PILLCHECK_API_URL',
-    defaultValue: 'https://desktop-uv0oi23.tail58aa66.ts.net',
+    defaultValue: 'https://api.sianlab.kr',
   );
 
   static const bool useMock = bool.fromEnvironment(
@@ -23,6 +23,11 @@ class ApiConfig {
   static const String durCheckPath = String.fromEnvironment(
     'PILLCHECK_DUR_CHECK_PATH',
     defaultValue: '/v1/dur/check',
+  );
+
+  static const String durExplainPath = String.fromEnvironment(
+    'PILLCHECK_DUR_EXPLAIN_PATH',
+    defaultValue: '/v1/dur/explain',
   );
 
   static const String identifySidesPath = String.fromEnvironment(

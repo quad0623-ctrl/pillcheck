@@ -21,6 +21,8 @@ class _FakeApi extends FlowApi {
   Map<String, dynamic>? sidesAnswer;
   FlowRequestError? identifyError;
   final durCalls = <List<String>>[];
+  final explainCalls = <(List<String>, String)>[];
+  bool explainOn = true;
   final feedbackBodies = <Map<String, dynamic>>[];
 
   @override
@@ -42,6 +44,29 @@ class _FakeApi extends FlowApi {
   Future<Map<String, dynamic>> durCheck(List<String> codes, FlowCancelToken cancel) async {
     durCalls.add(codes);
     return _fixture('dur_two.json');
+  }
+
+  /// Shaped like the Oracle server's answer (2026-11-11); off like the Cloud Run 0.11.11 server.
+  @override
+  Future<Map<String, dynamic>> durExplain(
+    List<String> codes,
+    String lang,
+    FlowCancelToken cancel,
+  ) async {
+    explainCalls.add((codes, lang));
+    if (!explainOn) {
+      return {'enabled': false, 'summaries': {}, 'errors': {}, 'fallback': 'fixed_texts'};
+    }
+    return {
+      'enabled': true,
+      'summaries': {
+        for (final c in codes)
+          c: {'text': '$lang plain text of $c', 'provider': 'static'},
+      },
+      'errors': {},
+      'fallback': 'fixed_texts',
+      'not_checked': [],
+    };
   }
 
   @override
@@ -136,6 +161,37 @@ void main() {
     final saved = await tester.runAsync(() => c.saveToHistory(r));
     expect(saved, 1);
     expect(r.historySaved, isTrue);
+  });
+
+  testWidgets('plain DUR texts come after the check, only in ko or en', (tester) async {
+    final api = _FakeApi();
+    final file = await tester.runAsync(_photoFile);
+    final c = FlowController(api: api, picker: (_) async => file)..explainLang = 'ko';
+    await tester.runAsync(c.takePhoto);
+    final r = c.shown!;
+    await tester.runAsync(() => c.choose(r, 0, 'K-000231'));
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    // a record compares its List field by identity, so check the fields one by one
+    final call = api.explainCalls.single;
+    expect(call.$1, ['K-000231']);
+    expect(call.$2, 'ko');
+    final card = c.durCards[0]!;
+    expect(card.code, 'K-000231');
+    expect(c.explainFor(card, 'ko'), 'ko plain text of K-000231');
+    // switched to another language after the lookup: the Korean text is not shown
+    expect(c.explainFor(card, 'en'), isNull);
+
+    // a server with the feature off: nothing, and the card keeps the fixed texts
+    api.explainOn = false;
+    await tester.runAsync(() => c.refreshDur(r));
+    expect(c.durCards[0]?.item?['listed'], isTrue);
+    expect(c.explainFor(c.durCards[0]!, 'ko'), isNull);
+
+    // Japanese or Chinese: not asked
+    c.explainLang = null;
+    final before = api.explainCalls.length;
+    await tester.runAsync(() => c.refreshDur(r));
+    expect(api.explainCalls, hasLength(before));
   });
 
   testWidgets('both sides: the full photo card takes the named drug', (tester) async {

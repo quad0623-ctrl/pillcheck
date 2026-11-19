@@ -391,7 +391,7 @@ class _PillCard extends StatelessWidget {
               for (final h in hints) _Warn(h),
               if (p['imprint_conflict'] == true) _Warn(t('conflict')),
               if (chosen != null) _ChosenBox(pill: p, code: chosen, t: t, face: _face),
-              if (dur != null) _DurBox(state: dur, t: t),
+              if (dur != null) _DurBox(state: dur, t: t, explain: controller.explainFor(dur, t.lang)),
               if (choices.isNotEmpty && chosen == null)
                 Padding(
                   padding: const EdgeInsets.only(top: 12),
@@ -1082,10 +1082,13 @@ class _DurDetail extends StatelessWidget {
 }
 
 class _DurBox extends StatelessWidget {
-  const _DurBox({required this.state, required this.t});
+  const _DurBox({required this.state, required this.t, this.explain});
 
   final DurCardState state;
   final FlowText t;
+
+  /// The server's plain explanation of this drug's own warnings, or null.
+  final String? explain;
 
   @override
   Widget build(BuildContext context) {
@@ -1118,6 +1121,7 @@ class _DurBox extends StatelessWidget {
           children.add(Text(t('dur_none'), style: none));
         } else {
           final ws = maps(it['warnings']);
+          if (explain != null && ws.isNotEmpty) children.add(_ExplainBox(text: explain!, t: t));
           for (var k = 0; k < ws.length; k++) {
             children.add(_DurWarning(w: ws[k], first: k == 0, t: t));
           }
@@ -1225,6 +1229,43 @@ class _DurBox extends StatelessWidget {
           ),
         ),
     ];
+  }
+}
+
+/// `/v1/dur/explain` above the warnings: marked as written by AI and not reviewed by a pharmacist,
+/// so the fixed texts and the 식약처 original below stay the reference.
+class _ExplainBox extends StatelessWidget {
+  const _ExplainBox({required this.text, required this.t});
+
+  final String text;
+  final FlowText t;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: const Color(0xFFECFDF5),
+        border: Border.all(color: const Color(0xFFA7F3D0)),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(t('dur_explain_title'), style: _S.style(size: 12, weight: FontWeight.w700, color: _S.teal)),
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(text, style: _S.style(size: 14, height: 1.5)),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(t('dur_explain_note'), style: _S.style(size: 12, color: _S.gray, height: 1.4)),
+          ),
+        ],
+      ),
+    );
   }
 }
 

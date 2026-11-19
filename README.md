@@ -92,11 +92,11 @@ flutter run --dart-define=PILLCHECK_MOCK=false --dart-define=PILLCHECK_API_URL=h
 
 
 
-## Production API (Tailscale ensemble)
+## Production API (cloud server)
 
 See **`docs/server-overview.md`**. Default base URL when mock is off:
 
-`https://desktop-uv0oi23.tail58aa66.ts.net` → `POST /v1/identify` (field `image`, full photo).
+`https://api.sianlab.kr` → `POST /v1/identify` (field `image`, full photo). Server setup: `deploy/cloud/README-ko.md`.
 
 The app also uses:
 

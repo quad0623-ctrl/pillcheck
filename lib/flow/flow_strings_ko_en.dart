@@ -48,6 +48,8 @@ const Map<String, Map<String, Object>> flowStringsKoEn = {
     's_peak': '(가장 강한 검출값 {p}, 필요값 {t})',
     'back_full': '전체 사진으로 돌아가기', 'scan_another': '다른 알약 촬영',
     'dur_title': 'DUR 안전 정보', 'dur_checking': '확인 중…',
+    'dur_explain_title': '쉬운 설명',
+    'dur_explain_note': 'AI가 식약처 원문을 쉽게 바꿔 쓴 설명이에요(약사 검수 전). 아래 원문도 함께 확인하세요.',
     'dur_pair_note': '양면 각인이 모두 일치하는 약입니다. 실제 알약과 확인하세요.',
     'dur_load_fail': 'DUR 정보를 불러오지 못했습니다.',
     'dur_lookup_fail': 'DUR 조회에 실패했습니다. 잠시 후 다시 시도하세요.',
@@ -154,6 +156,9 @@ const Map<String, Map<String, Object>> flowStringsKoEn = {
     's_peak': '(strongest detector peak {p}, needs {t})',
     'back_full': 'Back to the full photo', 'scan_another': 'Scan another',
     'dur_title': 'DUR safety info', 'dur_checking': 'Checking…',
+    'dur_explain_title': 'In plain words',
+    'dur_explain_note':
+        'Written by AI from the official MFDS text and not yet reviewed by a pharmacist. Please check the original below too.',
     'dur_pair_note': 'Both imprints match this drug. Check it against your pill.',
     'dur_load_fail': 'Could not load DUR information.',
     'dur_lookup_fail': 'DUR lookup failed. Try again later.',

@@ -8,9 +8,10 @@ import 'package:pillcheck/config/api_config.dart';
 
 /// Time limits of `/ui` (TIMEOUT_MS).
 abstract final class FlowTimeouts {
-  static const identify = Duration(seconds: 65);
-  static const sides = Duration(seconds: 65);
-  static const dur = Duration(seconds: 45);
+  static const identify = Duration(seconds: 150);
+  static const sides = Duration(seconds: 150);
+  static const dur = Duration(seconds: 60);
+  static const explain = Duration(seconds: 15);
   static const feedback = Duration(seconds: 15);
 }
 
@@ -140,6 +141,19 @@ class FlowApi {
       ..headers.addAll({..._auth, 'Content-Type': 'application/json'})
       ..body = jsonEncode({'codes': codes});
     return _send(req, FlowTimeouts.dur, cancel);
+  }
+
+  /// One `/v1/dur/explain` (at most 10 codes): plain texts the server wrote ahead for each drug's
+  /// own warnings, in `ko` or `en`.
+  Future<Map<String, dynamic>> durExplain(
+    List<String> codes,
+    String lang,
+    FlowCancelToken cancel,
+  ) {
+    final req = http.Request('POST', Uri.parse('$base${ApiConfig.durExplainPath}'))
+      ..headers.addAll({..._auth, 'Content-Type': 'application/json'})
+      ..body = jsonEncode({'codes': codes, 'lang': lang});
+    return _send(req, FlowTimeouts.explain, cancel);
   }
 
   /// Best effort: the choice still shows when this fails.

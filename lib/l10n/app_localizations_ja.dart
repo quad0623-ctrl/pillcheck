@@ -165,10 +165,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privacyPolicyBody =>
-      'PillCheck (kr.sianlab.pillcheck) は Sian Lab が運営します。分析時のみサーバーに画像を送信します。アカウント不要。確定履歴は端末内のみ。問い合わせ: quad0623@gmail.com。医療機器ではありません。';
+      'PillCheck (kr.sianlab.pillcheck) は Sian Lab が運営します。写真は撮影したとき、またはギャラリーから選んだときだけサーバーに送信し、保存しません。DUR照会のため薬品コードを送信します。アカウント不要。確定履歴は端末内のみ。問い合わせ: quad0623@gmail.com。医療機器ではありません。';
 
   @override
-  String get privacyPolicyUpdated => '最終更新: 2026-09-22';
+  String get privacyPolicyUpdated => '最終更新: 2026-11-19';
 
   @override
   String get contactSupport => 'お問い合わせ';

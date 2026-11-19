@@ -164,10 +164,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyPolicyBody =>
-      'PillCheck (kr.sianlab.pillcheck) 由 Sian Lab 运营。仅在您点分析时上传照片。无需账号。记录仅存于本机。联系: quad0623@gmail.com。非医疗器械。';
+      'PillCheck (kr.sianlab.pillcheck) 由 Sian Lab 运营。仅在您拍照或从相册选择照片时上传该照片，服务器不保存照片。为查询DUR会发送药品代码。无需账号。记录仅存于本机。联系: quad0623@gmail.com。非医疗器械。';
 
   @override
-  String get privacyPolicyUpdated => '更新：2026-09-22';
+  String get privacyPolicyUpdated => '更新：2026-11-19';
 
   @override
   String get contactSupport => '联系';
@@ -839,10 +839,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get privacyPolicyBody =>
-      'PillCheck (kr.sianlab.pillcheck) 由 Sian Lab 运营。仅在您点分析时上传照片。无需账号。记录仅存于本机。联系: quad0623@gmail.com。非医疗器械。';
+      'PillCheck (kr.sianlab.pillcheck) 由 Sian Lab 运营。仅在您拍照或从相册选择照片时上传该照片，服务器不保存照片。为查询DUR会发送药品代码。无需账号。记录仅存于本机。联系: quad0623@gmail.com。非医疗器械。';
 
   @override
-  String get privacyPolicyUpdated => '更新：2026-09-22';
+  String get privacyPolicyUpdated => '更新：2026-11-19';
 
   @override
   String get contactSupport => '联系';
@@ -1514,10 +1514,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get privacyPolicyBody =>
-      'PillCheck (kr.sianlab.pillcheck) 由 Sian Lab 營運。僅在您點分析時上傳照片。無需帳號。紀錄僅存於本機。聯絡: quad0623@gmail.com。非醫療器材。';
+      'PillCheck (kr.sianlab.pillcheck) 由 Sian Lab 營運。僅在您拍照或從相簿選擇照片時上傳該照片，伺服器不保存照片。為查詢DUR會傳送藥品代碼。無需帳號。紀錄僅存於本機。聯絡: quad0623@gmail.com。非醫療器材。';
 
   @override
-  String get privacyPolicyUpdated => '更新：2026-09-22';
+  String get privacyPolicyUpdated => '更新：2026-11-19';
 
   @override
   String get contactSupport => '聯絡';

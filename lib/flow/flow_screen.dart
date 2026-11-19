@@ -32,6 +32,12 @@ class FlowScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
+        // the server writes plain DUR texts in Korean and English only
+        controller.explainLang = switch (FlowText.of(context).lang) {
+          'ko' => 'ko',
+          'en' => 'en',
+          _ => null,
+        };
         final view = controller.view;
         final shown = controller.shown;
         final light = view == FlowView.error || (view == FlowView.result && shown != null);

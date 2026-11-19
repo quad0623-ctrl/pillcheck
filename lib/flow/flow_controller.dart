@@ -79,12 +79,14 @@ class FlowError {
 class DurCardState {
   const DurCardState.checking()
       : checking = true,
+        code = '',
         pairOnly = false,
         item = null,
         partial = false,
         whyKey = null;
 
   const DurCardState({
+    required this.code,
     required this.pairOnly,
     this.item,
     this.partial = false,
@@ -92,6 +94,7 @@ class DurCardState {
   }) : checking = false;
 
   final bool checking;
+  final String code;
   final bool pairOnly;
   final Map<String, dynamic>? item;
   final bool partial;
@@ -159,6 +162,13 @@ class FlowController extends ChangeNotifier {
 
   Map<int, DurCardState> durCards = {};
   List<DurAlert> durAlerts = [];
+
+  /// Language of the plain explanations (`ko` or `en`); null asks for none. Set by the screen.
+  String? explainLang;
+
+  /// `/v1/dur/explain` texts by drug code, written in [durExplainLang].
+  Map<String, String> durExplain = {};
+  String? durExplainLang;
 
   FlowCancelToken? _busy;
   FlowCancelToken? _durReq;
@@ -446,6 +456,8 @@ class FlowController extends ChangeNotifier {
     final byPill = targets.byPill;
     final codes = byPill.values.toSet().toList();
     durAlerts = [];
+    durExplain = {};
+    durExplainLang = null;
     if (codes.isEmpty) {
       durCards = {};
       notifyListeners();
@@ -475,9 +487,9 @@ class FlowController extends ChangeNotifier {
                     : m.failed != null
                         ? 'dur_lookup_fail'
                         : 'dur_not_checked';
-        cards[i] = DurCardState(pairOnly: pair, whyKey: why);
+        cards[i] = DurCardState(code: code, pairOnly: pair, whyKey: why);
       } else {
-        cards[i] = DurCardState(pairOnly: pair, item: it, partial: m.partial.contains(code));
+        cards[i] = DurCardState(code: code, pairOnly: pair, item: it, partial: m.partial.contains(code));
       }
     });
 
@@ -528,7 +540,45 @@ class FlowController extends ChangeNotifier {
     durCards = cards;
     durAlerts = alerts;
     notifyListeners();
-    // (the AI summary, /v1/dur/explain, is off on the server: not called)
+    await _loadExplain(m, req, stale);
+  }
+
+  /// The plain explanation of a card's drug, when one came back in [lang].
+  String? explainFor(DurCardState s, String lang) =>
+      s.code.isEmpty || durExplainLang != lang ? null : durExplain[s.code];
+
+  /// Plain texts for each drug's own warnings (never 병용금기), written ahead on the server and not
+  /// reviewed by a pharmacist. Best effort: without them a card keeps the fixed texts and the
+  /// 식약처 original, and a server with the feature off answers `enabled: false`.
+  Future<void> _loadExplain(_DurMerge m, FlowCancelToken req, bool Function() stale) async {
+    final lang = explainLang;
+    final codes = [
+      for (final e in m.items.entries)
+        if (!m.partial.contains(e.key) && maps(e.value['warnings']).isNotEmpty) e.key,
+    ];
+    if (lang == null || codes.isEmpty) return;
+    final texts = <String, String>{};
+    for (var k = 0; k < codes.length; k += 10) {
+      Map<String, dynamic> res;
+      try {
+        res = await api.durExplain(codes.sublist(k, (k + 10).clamp(0, codes.length)), lang, req);
+      } on FlowCancelled {
+        return;
+      } on FlowRequestError {
+        if (stale()) return;
+        continue;
+      }
+      if (stale()) return;
+      if (res['enabled'] != true) break;
+      asMap(res['summaries']).forEach((code, s) {
+        final text = str(asMap(s)['text']).trim();
+        if (text.isNotEmpty) texts[code] = text;
+      });
+    }
+    if (texts.isEmpty) return;
+    durExplain = texts;
+    durExplainLang = lang;
+    notifyListeners();
   }
 
   /// The server checks at most 10 codes per request and finds 병용금기 / 효능군중복 only between the

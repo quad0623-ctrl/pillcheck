@@ -185,10 +185,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicyBody =>
-      'PillCheck (kr.sianlab.pillcheck) is operated by Sian Lab.\n\nPhotos you capture are sent to our identification server only when you tap Analyze, unless Demo mode is enabled in your build. We do not require an account.\n\nHistory entries you confirm are stored locally on your device and are not uploaded automatically.\n\nWe do not sell personal data. Contact: quad0623@gmail.com for deletion requests or questions.\n\nThis app is not a medical device. Results are for reference only.';
+      'PillCheck (kr.sianlab.pillcheck) is operated by Sian Lab.\n\nA photo is sent to our identification server only when you take it or pick it from your gallery. Photos are used only for the analysis and are not stored on the server. We do not require an account.\n\nDrug codes are sent to load DUR information. When you pick a drug from the candidates, the chosen code and the readings are sent, without the photo.\n\nHistory entries you save stay on your device and are not uploaded automatically.\n\nWe do not sell personal data. Contact: quad0623@gmail.com for deletion requests or questions.\n\nThis app is not a medical device. Results are for reference only.';
 
   @override
-  String get privacyPolicyUpdated => 'Last updated: 2026-09-22';
+  String get privacyPolicyUpdated => 'Last updated: 2026-11-19';
 
   @override
   String get contactSupport => 'Contact';

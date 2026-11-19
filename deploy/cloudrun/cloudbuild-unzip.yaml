@@ -1,0 +1,18 @@
+# Unpacks the official-photo zip inside Google Cloud (02_upload_images.ps1): the PC uploads one 3.9 GB file
+# instead of 68,537 small ones. Result: gs://BUCKET/images/<item_seq>.jpg and gs://BUCKET/faces448/<code>_0|1.jpg
+steps:
+- name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+  entrypoint: bash
+  args:
+  - -c
+  - |
+    set -euo pipefail
+    gcloud storage cp "gs://${_BUCKET}/incoming/${_ZIP}" /workspace/n.zip
+    echo "${_SHA}  /workspace/n.zip" | sha256sum -c -
+    python3 -m zipfile -e /workspace/n.zip /workspace/out
+    rm /workspace/n.zip
+    gcloud storage cp -r /workspace/out/pillcheck/national_images/images /workspace/out/pillcheck/national_images/faces448 "gs://${_BUCKET}/"
+    echo "images: $$(ls /workspace/out/pillcheck/national_images/images | wc -l), faces448: $$(ls /workspace/out/pillcheck/national_images/faces448 | wc -l)"
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 3600s

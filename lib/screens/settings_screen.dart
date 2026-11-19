@@ -54,10 +54,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final l10n = AppLocalizations.of(context)!;
     final url = AppConfig.privacyPolicyUrl;
     if (url.isNotEmpty) {
-      final uri = Uri.parse(url);
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-        return;
+      // No canLaunchUrl gate: on Android 11+ it returns false for https unless the manifest
+      // declares a <queries> entry, which left users on the built-in copy instead of the web page.
+      try {
+        if (await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication)) return;
+      } catch (_) {
+        // No browser: fall through to the built-in copy.
       }
     }
     if (!context.mounted) return;

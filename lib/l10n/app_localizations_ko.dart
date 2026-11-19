@@ -168,10 +168,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get privacyPolicyBody =>
-      'PillCheck(kr.sianlab.pillcheck)는 Sian Lab이 운영합니다.\n\n분석하기를 누를 때만 식별 서버로 사진이 전송됩니다(데모 빌드는 예외). 계정은 필요 없습니다.\n\n확정한 기록은 기기에만 저장되며 자동 업로드하지 않습니다.\n\n문의·삭제 요청: quad0623@gmail.com\n\n의료기기가 아니며 결과는 참고용입니다.';
+      'PillCheck(kr.sianlab.pillcheck)는 Sian Lab이 운영합니다.\n\n알약 사진을 촬영하거나 갤러리에서 고를 때만 그 사진이 식별 서버로 전송됩니다. 사진은 분석에만 쓰고 서버에 저장하지 않습니다. 계정은 필요 없습니다.\n\nDUR 정보를 불러오기 위해 약품 코드를 서버로 보냅니다. 후보 중에서 약을 고르면 고른 약 코드와 판독 결과를 보냅니다(사진 없음).\n\n저장한 기록은 기기에만 남고 자동으로 업로드하지 않습니다.\n\n문의·삭제 요청: quad0623@gmail.com\n\n의료기기가 아니며 결과는 참고용입니다.';
 
   @override
-  String get privacyPolicyUpdated => '최종 수정: 2026-09-22';
+  String get privacyPolicyUpdated => '최종 수정: 2026-11-19';
 
   @override
   String get contactSupport => '문의';

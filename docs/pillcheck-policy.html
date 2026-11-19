@@ -1,51 +1,425 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>PillCheck 개인정보처리방침</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PillCheck 개인정보처리방침 — SianLab (kr.sianlab.pillcheck). Reference-only pill identification.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://sianlab.kr/pillcheck-policy.html">
+  <title>PillCheck 개인정보처리방침 | SianLab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: "Noto Sans KR", system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; color: #1c1916; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.1rem; margin-top: 1.5rem; }
-    .muted { color: #5c564e; font-size: 0.9rem; }
-    a { color: #1f4d4a; }
+    :root {
+      --bg: #0b1210;
+      --surface: #152220;
+      --surface-2: #1a2e2b;
+      --text: #eef6f1;
+      --muted: #9fb0a7;
+      --accent: #3ecf8e;
+      --accent-deep: #1f4d4a;
+      --border: rgba(255, 255, 255, 0.09);
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(31, 77, 74, 0.35), transparent 32rem),
+        radial-gradient(circle at 85% 20%, rgba(62, 207, 142, 0.08), transparent 24rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC",
+        system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      word-break: keep-all;
+    }
+    a { color: #69d8ad; text-underline-offset: 3px; }
+    a:hover { color: #96e9c9; }
+    .page {
+      width: min(100% - 32px, 860px);
+      margin: 0 auto;
+      padding: 48px 0 72px;
+    }
+    .top-link {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .top-link a { color: var(--muted); }
+    .top-link a:hover { color: var(--accent); }
+    .hero {
+      padding: 30px;
+      background: linear-gradient(145deg, rgba(31, 77, 74, 0.22), rgba(21, 34, 32, 0.94));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      line-height: 1.22;
+      letter-spacing: -0.035em;
+    }
+    .updated { margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .summary { margin: 20px 0 0; color: #d6e4dd; font-size: 1.02rem; }
+    .meta {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .language-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 28px;
+    }
+    .language-picker button {
+      appearance: none;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .language-picker button:hover,
+    .language-picker button[aria-pressed="true"] {
+      border-color: rgba(62, 207, 142, 0.65);
+      background: rgba(62, 207, 142, 0.13);
+      color: var(--text);
+    }
+    main { display: grid; gap: 14px; }
+    section {
+      padding: 24px 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+    section h2 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      line-height: 1.45;
+    }
+    section p,
+    section li { margin: 0; color: #cbd9d2; }
+    section p + p,
+    section ul { margin-top: 10px; }
+    section ul { padding-left: 1.2em; }
+    section li + li { margin-top: 6px; }
+    .notice {
+      border-left: 3px solid var(--accent);
+      background: var(--surface-2);
+    }
+    .signature {
+      margin-top: 8px;
+      padding: 26px;
+      border: 1px dashed rgba(62, 207, 142, 0.45);
+      border-radius: 18px;
+      background: rgba(31, 77, 74, 0.12);
+    }
+    .signature h2 { margin: 0 0 12px; color: var(--accent); }
+    .signature dl { margin: 0; display: grid; gap: 8px; }
+    .signature dt {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .signature dd {
+      margin: 0 0 6px;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .related {
+      margin-top: 28px;
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .related h2 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .related ul {
+      margin: 0;
+      padding-left: 1.2em;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .related li + li { margin-top: 6px; }
+    footer {
+      padding-top: 30px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 20px, 860px); padding: 20px 0 44px; }
+      .hero { padding: 23px 20px; border-radius: 19px; }
+      section, .signature, .related { padding: 20px; border-radius: 15px; }
+      body { font-size: 15px; word-break: normal; }
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f8f6;
+        --surface: #ffffff;
+        --surface-2: #edf7f2;
+        --text: #14221c;
+        --muted: #60736a;
+        --border: rgba(20, 34, 28, 0.11);
+        --shadow: 0 18px 48px rgba(22, 54, 40, 0.10);
+      }
+      body {
+        background:
+          radial-gradient(circle at 18% 0%, rgba(31, 77, 74, 0.12), transparent 32rem),
+          var(--bg);
+      }
+      section p, section li { color: #34483f; }
+      a { color: #08794f; }
+    }
   </style>
 </head>
 <body>
-  <h1>개인정보처리방침</h1>
-  <p class="muted">시행일 / 최종 수정일: 2026년 9월 22일<br/>
-  앱: PillCheck · 패키지: kr.sianlab.pillcheck · 운영자: Sian Lab</p>
+  <div class="page">
+    <p class="top-link"><a href="./index.html">← SianLab 홈</a> · <a href="./index.html#pillcheck">PillCheck</a> · <a href="./pillcheck-data-deletion.html">데이터 삭제 요청</a></p>
 
-  <p>PillCheck는 Sian Lab 회원 계정을 두지 않습니다. 사용자가 「분석하기」를 누를 때만 알약 사진이 식별 서버로 전송될 수 있습니다. 확정한 약 정보는 기기에만 저장됩니다.</p>
+    <nav class="language-picker" aria-label="Language">
+      <button type="button" data-language="ko" aria-pressed="true">한국어 (정식)</button>
+      <button type="button" data-language="en" aria-pressed="false">English</button>
+      <button type="button" data-language="ja" aria-pressed="false">日本語</button>
+      <button type="button" data-language="zh" aria-pressed="false">简体中文</button>
+      <button type="button" data-language="zh-hant" aria-pressed="false">繁體中文</button>
+    </nav>
 
-  <h2>1. 수집·이용 목적</h2>
-  <ul>
-    <li>촬영한 알약 사진을 분석해 <strong>참고용</strong> 후보를 제시 (진단·처방 아님)</li>
-    <li>사용자가 확정한 약 이름·식별 코드·시각을 기기 내 기록</li>
-  </ul>
+    <article data-policy="ko">
+      <header class="hero">
+        <p class="brand">PillCheck · SianLab</p>
+        <h1>개인정보처리방침</h1>
+        <p class="updated">시행일: 2026년 9월 22일 · 최종 수정일: 2026년 11월 19일</p>
+        <p class="meta">앱: PillCheck &nbsp;|&nbsp; 패키지: kr.sianlab.pillcheck &nbsp;|&nbsp; 운영자: SianLab</p>
+        <p class="summary">PillCheck는 SianLab 회원 계정을 두지 않습니다. 사용자가 알약 사진을 촬영하거나 갤러리에서 고를 때만 그 사진이 식별 서버로 전송되며, 사진은 서버에 저장하지 않습니다. 확정한 약 정보는 기기에만 저장됩니다. 본 앱은 의료기기가 아니며, 결과는 참고용입니다.</p>
+      </header>
+      <main>
+        <section>
+          <h2>1. 수집·이용 목적</h2>
+          <ul>
+            <li>촬영한 알약 사진을 분석해 <strong>참고용</strong> 후보를 제시 (진단·처방·치료 결정 아님)</li>
+            <li>사용자가 직접 확정한 약 이름·식별 코드·시각을 기기 내에 기록</li>
+          </ul>
+        </section>
+        <section>
+          <h2>2. 처리하는 정보</h2>
+          <ul>
+            <li><strong>알약 사진:</strong> 카메라로 촬영하거나 갤러리에서 고르면 그 사진만 HTTPS로 식별 서버에 전송 (분석에만 쓰고 저장하지 않음)</li>
+            <li><strong>약품 코드:</strong> DUR 주의사항과 쉬운 설명을 불러오기 위해 식별된 약의 코드를 서버에 전송</li>
+            <li><strong>선택 결과:</strong> 사용자가 후보 중에서 약을 고르면, 고른 약 코드와 판독 결과(각인 글자, 색·모양 측정값)를 서버에 전송 (사진 없음)</li>
+            <li><strong>기기 로컬:</strong> 사용자가 확정 저장한 약 정보</li>
+          </ul>
+          <p>회원가입, 실명, 광고 ID, 결제 정보, 위치 추적 목적의 수집은 하지 않습니다.</p>
+        </section>
+        <section>
+          <h2>3. 보관·파기</h2>
+          <p>알약 사진은 분석에만 쓰고 서버에 저장하지 않습니다. 서버에는 접속 기록(IP 주소, 요청 시각), 판독 결과(각인 글자, 색·모양 측정값), 사용자가 고른 약 코드가 사진 없이 남을 수 있으며, 운영과 오류 분석에 필요한 기간만 최소한으로 보관한 뒤 삭제합니다. 기기에 저장된 기록은 앱 데이터 삭제 또는 앱 제거 시 삭제됩니다.</p>
+        </section>
+        <section>
+          <h2>4. 제3자 제공</h2>
+          <p>SianLab은 이용자 정보를 판매하지 않습니다. 법령에 따른 요청 등 정당한 사유가 있는 경우에만 예외적으로 제공할 수 있습니다.</p>
+        </section>
+        <section class="notice">
+          <h2>5. 의료·안전 고지</h2>
+          <p>PillCheck는 의료기기가 아닙니다. AI·규칙 기반 식별 결과는 참고용이며, 복용·중단·교체 등 의료적 결정 전 반드시 약사, 의사 등 자격 있는 전문가에게 확인하세요.</p>
+        </section>
+        <section>
+          <h2>6. 이용자 권리</h2>
+          <ul>
+            <li>기기 설정에서 앱 데이터 삭제·앱 제거로 로컬 기록을 삭제할 수 있습니다.</li>
+            <li>개인정보 관련 문의·삭제 요청은 아래 이메일 또는 <a href="./pillcheck-data-deletion.html"><strong>데이터 삭제 안내 페이지</strong></a>를 이용할 수 있습니다.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>7. 방침 변경</h2>
+          <p>본 방침은 법령·서비스 변경에 따라 개정될 수 있습니다. 중요한 변경 시 본 페이지의 시행일·최종 수정일을 갱신하고, 필요 시 앱 내 안내 등 합리적인 방법으로 알립니다.</p>
+        </section>
+        <section>
+          <h2>8. 문의</h2>
+          <p>운영 주체: SianLab<br>
+          개인정보 문의: <a href="mailto:quad0623@gmail.com">quad0623@gmail.com</a><br>
+          데이터 삭제: <a href="./pillcheck-data-deletion.html">pillcheck-data-deletion.html</a></p>
+        </section>
+        <aside class="signature" aria-label="SianLab 서명">
+          <h2>SianLab 서명</h2>
+          <dl>
+            <dt>운영자 / 개인정보 처리자</dt><dd>SianLab</dd>
+            <dt>앱명</dt><dd>PillCheck</dd>
+            <dt>애플리케이션 ID</dt><dd>kr.sianlab.pillcheck</dd>
+            <dt>시행일</dt><dd>2026년 9월 22일</dd>
+            <dt>연락처</dt><dd><a href="mailto:quad0623@gmail.com">quad0623@gmail.com</a></dd>
+          </dl>
+        </aside>
+      </main>
+    </article>
 
-  <h2>2. 처리하는 정보</h2>
-  <ul>
-    <li><strong>카메라 사진</strong>: 분석 요청 시 HTTPS로 식별 API 전송</li>
-    <li><strong>기기 로컬</strong>: 사용자가 확정 저장한 약 정보</li>
-    <li>회원가입, 실명, 광고 ID, 결제 정보는 수집하지 않습니다.</li>
-  </ul>
+    <article data-policy="en" hidden>
+      <header class="hero">
+        <p class="brand">PillCheck · SianLab</p>
+        <h1>Privacy Policy</h1>
+        <p class="updated">Effective: September 22, 2026 · Last updated: November 19, 2026</p>
+        <p class="meta">App: PillCheck · Package: kr.sianlab.pillcheck · Operator: SianLab</p>
+        <p class="summary">PillCheck has no SianLab account system. A photo is sent to our identification server only when you take it or pick it from your gallery, and photos are not stored on the server. Confirmed drug entries stay on your device. Not a medical device; for reference only. The Korean text is the formal version.</p>
+      </header>
+      <main>
+        <section>
+          <h2>1. Purposes</h2>
+          <p>To show reference-only pill candidates from your photo and to store entries you confirm on device. Not for diagnosis or treatment decisions.</p>
+        </section>
+        <section>
+          <h2>2. Data processed</h2>
+          <ul>
+            <li><strong>Pill photos:</strong> when you take a photo or pick one from your gallery, only that photo is sent to our server over HTTPS (used for the analysis only, not stored)</li>
+            <li><strong>Drug codes:</strong> the codes of identified drugs, sent to load DUR warnings and plain-language explanations</li>
+            <li><strong>Your choices:</strong> when you pick a drug from the candidates, the chosen code and the readings (imprint text, colour and shape measurements) are sent, without the photo</li>
+            <li><strong>On-device:</strong> drug names/codes/times you save after confirming</li>
+          </ul>
+          <p>No accounts, real-name profiles, ad IDs, or payment data.</p>
+        </section>
+        <section>
+          <h2>3. Retention</h2>
+          <p>Photos are used only for the analysis and are not stored on the server. The server may keep records without photos (access logs with IP address and time, imprint readings, colour and shape measurements, and the drug codes you pick) only as long as needed for operations and error analysis, then deletes them. Local history is removed when you clear app data or uninstall.</p>
+        </section>
+        <section>
+          <h2>4. Sharing</h2>
+          <p>We do not sell personal data. We may disclose data when required by law.</p>
+        </section>
+        <section class="notice">
+          <h2>5. Medical notice</h2>
+          <p>Not a medical device. Always confirm with a qualified pharmacist or doctor before taking any medicine.</p>
+        </section>
+        <section>
+          <h2>6. Your rights &amp; deletion</h2>
+          <p>Clear app storage to remove on-device history. For server-side analysis data, see our <a href="./pillcheck-data-deletion.html"><strong>data deletion page</strong></a> or email <a href="mailto:quad0623@gmail.com">quad0623@gmail.com</a>.</p>
+        </section>
+        <aside class="signature">
+          <h2>SianLab signature</h2>
+          <dl>
+            <dt>Operator</dt><dd>SianLab</dd>
+            <dt>App</dt><dd>PillCheck (kr.sianlab.pillcheck)</dd>
+            <dt>Effective</dt><dd>September 22, 2026</dd>
+          </dl>
+        </aside>
+      </main>
+    </article>
 
-  <h2>3. 보관·삭제</h2>
-  <p>서버에 전송된 이미지·로그는 운영상 필요한 기간만 최소 보관 후 삭제합니다. 기기 기록은 앱 데이터 삭제 또는 앱 제거 시 삭제됩니다.</p>
-  <p>문의·삭제 요청: <a href="mailto:quad0623@gmail.com">quad0623@gmail.com</a> ·
-  <a href="https://sianlab.kr/pillcheck-data-deletion.html">데이터 삭제 안내</a></p>
+    <article data-policy="ja" hidden>
+      <header class="hero">
+        <p class="brand">PillCheck · SianLab</p>
+        <h1>プライバシーポリシー</h1>
+        <p class="updated">施行日: 2026年9月22日 · 最終更新: 2026年11月19日</p>
+        <p class="summary">正式版は韓国語です。写真は撮影したとき、またはギャラリーから選んだときだけ送信し、サーバーには保存しません。確定履歴は端末内のみ。医療機器ではありません。</p>
+      </header>
+      <main>
+        <section><h2>1. 目的</h2><p>参考用の候補表示と、ユーザーが確定した記録の端末保存。</p></section>
+        <section><h2>2. データ</h2><p>撮影またはギャラリーから選んだ写真（分析のみに使用し、保存しません）、DUR照会のための薬品コード、端末内の確定記録。アカウント・広告IDは収集しません。</p></section>
+        <section class="notice"><h2>3. 医療上の注意</h2><p>診断・処方の代替ではありません。服用前に薬剤師・医師に確認してください。</p></section>
+        <section><h2>4. お問い合わせ</h2><p><a href="mailto:quad0623@gmail.com">quad0623@gmail.com</a> · <a href="./pillcheck-data-deletion.html">データ削除</a></p></section>
+      </main>
+    </article>
 
-  <h2>4. 제3자 제공</h2>
-  <p>개인정보를 판매하지 않습니다. 법령에 따른 요청이 있는 경우 예외적으로 제공할 수 있습니다.</p>
+    <article data-policy="zh" hidden>
+      <header class="hero">
+        <p class="brand">PillCheck · SianLab</p>
+        <h1>隐私政策</h1>
+        <p class="updated">生效：2026年9月22日 · 最后更新：2026年11月19日</p>
+        <p class="summary">正式版本为韩文。仅在您拍照或从相册选择照片时上传该照片，服务器不保存照片。确认记录仅存于本机。非医疗器械。</p>
+      </header>
+      <main>
+        <section><h2>1. 目的</h2><p>提供仅供参考的候选结果，并在本机保存您确认的记录。</p></section>
+        <section><h2>2. 数据</h2><p>拍摄或从相册选择的照片（仅用于分析，不保存）、用于查询DUR的药品代码、本机确认记录。无账号与广告 ID 收集。</p></section>
+        <section class="notice"><h2>3. 医疗提示</h2><p>不能替代诊断或处方。服用前请咨询药师或医生。</p></section>
+        <section><h2>4. 联系</h2><p><a href="mailto:quad0623@gmail.com">quad0623@gmail.com</a> · <a href="./pillcheck-data-deletion.html">数据删除</a></p></section>
+      </main>
+    </article>
 
-  <h2>5. 의료·안전 고지</h2>
-  <p>PillCheck는 의료기기가 아닙니다. 결과는 참고용이며, 복용·치료 결정 전 반드시 약사 또는 의사 등 전문가에게 확인하세요.</p>
+    <article data-policy="zh-hant" hidden>
+      <header class="hero">
+        <p class="brand">PillCheck · SianLab</p>
+        <h1>隱私權政策</h1>
+        <p class="updated">生效：2026年9月22日 · 最後更新：2026年11月19日</p>
+        <p class="summary">正式版本為韓文。僅在您拍照或從相簿選擇照片時上傳該照片，伺服器不保存照片。確認紀錄僅存於本機。非醫療器材。</p>
+      </header>
+      <main>
+        <section><h2>1. 目的</h2><p>提供僅供參考的候選結果，並在本機保存您確認的紀錄。</p></section>
+        <section><h2>2. 資料</h2><p>拍攝或從相簿選擇的照片（僅用於分析，不保存）、用於查詢DUR的藥品代碼、本機確認紀錄。無帳號與廣告 ID 收集。</p></section>
+        <section class="notice"><h2>3. 醫療提示</h2><p>不能替代診斷或處方。服用前請諮詢藥師或醫師。</p></section>
+        <section><h2>4. 聯絡</h2><p><a href="mailto:quad0623@gmail.com">quad0623@gmail.com</a> · <a href="./pillcheck-data-deletion.html">資料刪除</a></p></section>
+      </main>
+    </article>
 
-  <h2>6. English summary</h2>
-  <p>PillCheck sends photos to our identification server only when you tap Analyze. Confirmed history stays on your device. No account. Not a medical device. Contact: quad0623@gmail.com</p>
+    <nav class="related" aria-label="Other policies">
+      <h2>SianLab · 다른 앱 방침</h2>
+      <ul>
+        <li><a href="./index.html">홈 — sianlab.kr</a></li>
+        <li><a href="./goodgle-policy.html">오늘의 지혜 / Daily Wisdom</a></li>
+        <li><a href="./jbit-policy.html">JBit</a></li>
+        <li><a href="./gatchatest-policy.html">운빨테스트! / Luck Test!</a></li>
+        <li><a href="./onlynine-policy.html">Only Nine / 오직 아홉</a></li>
+        <li><a href="./pillcheck-data-deletion.html"><strong>PillCheck — 데이터 삭제 요청</strong></a></li>
+      </ul>
+    </nav>
 
-  <p class="muted"><a href="https://sianlab.kr/">← Sian Lab</a></p>
+    <footer>PillCheck by SianLab © 2026. <a href="./index.html">sianlab.kr</a> · <a href="./pillcheck-data-deletion.html">데이터 삭제</a></footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll("[data-language]");
+    const policies = document.querySelectorAll("[data-policy]");
+    const supported = ["ko", "en", "ja", "zh", "zh-hant"];
+
+    function selectLanguage(language) {
+      let selected = supported.includes(language) ? language : "en";
+      if (language && language.startsWith("zh") && language !== "zh-hant") {
+        selected = language.includes("tw") || language.includes("hk") || language.includes("hant")
+          ? "zh-hant" : "zh";
+      }
+      document.documentElement.lang = selected === "zh-hant" ? "zh-Hant" : selected;
+      policies.forEach(p => { p.hidden = p.dataset.policy !== selected; });
+      buttons.forEach(b => {
+        b.setAttribute("aria-pressed", String(b.dataset.language === selected));
+      });
+      const titles = {
+        ko: "PillCheck 개인정보처리방침 | SianLab",
+        en: "PillCheck Privacy Policy | SianLab",
+        ja: "PillCheck プライバシーポリシー | SianLab",
+        zh: "PillCheck 隐私政策 | SianLab",
+        "zh-hant": "PillCheck 隱私權政策 | SianLab"
+      };
+      document.title = titles[selected];
+      try { localStorage.setItem("pillcheck-policy-language", selected); } catch (_) {}
+    }
+
+    buttons.forEach(b => b.addEventListener("click", () => selectLanguage(b.dataset.language)));
+    let saved = null;
+    try { saved = localStorage.getItem("pillcheck-policy-language"); } catch (_) {}
+    selectLanguage(saved || (navigator.language || "ko").toLowerCase());
+  </script>
 </body>
 </html>
