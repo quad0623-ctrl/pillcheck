@@ -51,6 +51,21 @@ flowchart LR
 
 The full picture, including our synthetic data work with PillForge and Blender, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## How we trained it
+
+Not only on photos. Besides AI Hub images and official MFDS pill photos, we trained the imprint readers on **synthetic pills drawn by PillForge**, our own renderer, using letters, shapes, colours and sizes from AI Hub labels and the MFDS list. See [training data and PillForge](docs/SYNTHETIC_DATA.md).
+
+## The project so far
+
+| 2026 | |
+|---|---|
+| August | 30 drugs; found and fixed a data leak; detector + classifier |
+| Early September | First PillForge reader; EfficientNet-B0 and CNN improvements |
+| Late September | 4,519 drugs, our own OCR, MFDS national list, DUR warnings |
+| October | Safety rules, our own phone photos, Google Play release, exhibition |
+| November | Move to Oracle Cloud Tokyo, faster CPU server |
+| December | New web page, AI Hub best-practice award |
+
 ## Run the app (Android)
 
 ```powershell
@@ -77,7 +92,7 @@ The script sets `PILLCHECK_API_URL=https://api.sianlab.kr` and `PILLCHECK_PRIVAC
 |---|---|
 | `lib/` | Flutter app |
 | `test/`, `tool/` | Tests and screenshot tooling |
-| `docs/` | Architecture, store material, partner notes |
+| `docs/` | Architecture, training data, store material, partner notes |
 | `deploy/cloudrun/` | Standby server (was live 30 Oct to 13 Nov) |
 | `deploy/cloud/` | Unused earlier deployment plan |
 | `server/` | First 30-drug demo server, kept for history. Production does not use it |

@@ -68,6 +68,8 @@ A change to how answers are made goes live only if, on every test set, it adds *
 
 ## Synthetic data
 
+Details, sample images and numbers: [SYNTHETIC_DATA.md](SYNTHETIC_DATA.md).
+
 ### The problem
 
 The training photos show one physical tablet per drug. A model can learn that tablet's scratches and speckles as if they were the drug.
