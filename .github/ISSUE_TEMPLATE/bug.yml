@@ -1,0 +1,24 @@
+name: 버그 / Bug
+description: 잘못 동작하는 것 / Something behaves wrongly
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 무슨 일이 있었나 / What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대한 동작 / What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 방법 / Steps to reproduce
+  - type: input
+    id: version
+    attributes:
+      label: 앱 버전과 기기 / App version and phone

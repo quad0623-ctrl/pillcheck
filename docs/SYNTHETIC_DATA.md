@@ -52,6 +52,5 @@ That gain comes from all three data sources together.
 | Phone effects and background swaps on studio photos | Phone effects used in the second round |
 | Phone-like crops made from official MFDS photos | Made for the mid-October retrain |
 | Multi-pill practice scenes for the detector | Detector retrain rejected |
-| Photoreal soft gels in Blender | No gain, not shipped |
 
 We also photographed 18 over-the-counter pills ourselves, for an extra vote from real photos and a separate exam set.

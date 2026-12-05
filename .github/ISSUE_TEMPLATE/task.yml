@@ -1,0 +1,24 @@
+name: 할 일 / Task
+description: 개선이나 새 작업 / An improvement or new work
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 목표 / Goal
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 기준 / Done when
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 영역 / Area
+      options:
+        - 앱 / App
+        - AI · 서버 / AI and server
+        - 문서 / Docs
