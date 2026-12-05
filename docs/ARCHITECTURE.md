@@ -27,7 +27,6 @@ flowchart LR
 
 - Photos are identified one at a time, in arrival order.
 - Photos are not stored. Access logs are kept for 3 months; reading records and feedback for 3 years.
-- The plain-language DUR texts are written in advance with AI and served from a file. No AI service is called while you use the app. They have not yet been reviewed by a pharmacist.
 
 ## From photo to answer
 
@@ -64,7 +63,7 @@ flowchart TD
 
 ## Our shipping rule
 
-A change to how answers are made goes live only if, on every test set, it adds **no new wrong "confirmed"** and loses **no correct "confirmed"**. One release was rolled back the same day it failed this on a real medicine. Many experiments that looked good never shipped.
+A change to how answers are made goes live only if, on every test set, it adds **no new wrong "confirmed"** and loses **no correct "confirmed"**. Many experiments that looked good never shipped.
 
 ## Synthetic data
 
@@ -79,18 +78,6 @@ The training photos show one physical tablet per drug. A model can learn that ta
 PillForge draws pills from scratch. A pressed imprint has no ink; you see it only because of light and shadow on the grooves. So PillForge builds the surface as a height map and then lights it: shaded walls, darker grooves, glossy highlights. Then it varies everything else (text, font, depth, shape, size, colour, wear, lamp direction, tilt, blur, camera noise).
 
 The same text lands on thousands of different tablets, so the letters are what the reader has to learn. PillForge renders are part of the training data for our imprint readers.
-
-### Blender: photoreal soft gels
-
-Soft gels were our hardest case: glossy, see-through, printed on a curved shell. We tried rendering them properly in Blender (Cycles, real-world lighting, a glass shell with tinted fill, print wrapped on one side, phone-like blur and noise), about 6,400 scenes in an overnight run.
-
-The renders looked convincing. The results did not follow:
-
-- Reading of our real soft-gel test photos did not improve.
-- The reader started to "see" text on blank faces slightly more often.
-- The detector found more gels but also more things that were not pills.
-
-So we shipped none of it. Looking real to us was not the same as helping the model, and the next step for gels is more real photos.
 
 ## Our own photos
 

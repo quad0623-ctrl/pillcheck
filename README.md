@@ -27,7 +27,6 @@ Loose pills lose their names. The box is gone, the pharmacy bag is mixed up, and
 | Drugs identifiable by photo | 4,519 (AI Hub oral-drug images) |
 | App | 1.2.14 on `master`, 1.2.15 in preparation |
 | Server | API 0.11.11, CPU only, Oracle Cloud Tokyo, with a Cloud Run standby ([overview](docs/server-overview.md)) |
-| Speed (13 Nov) | about 8 s for one pill, about 46 s for a photo of four |
 | Small phone test | 39 photos (45 pills, 13 drugs), re-judged under rotation and brightness changes: 56% of 803 judgments gave the right answer, and none was wrongly marked "confirmed" |
 
 We also photographed 18 over-the-counter pills ourselves: 245 photos to teach with, and about 90 taken separately and kept only for testing.
@@ -49,7 +48,7 @@ flowchart LR
     G -- "you pick" --> H
 ```
 
-The full picture, including our synthetic data work with PillForge and Blender, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The full picture, including our synthetic data work with PillForge, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## How we trained it
 
@@ -63,7 +62,7 @@ Not only on photos. Besides AI Hub images and official MFDS pill photos, we trai
 | Early September | First PillForge reader; EfficientNet-B0 and CNN improvements |
 | Late September | 4,519 drugs, our own OCR, MFDS national list, DUR warnings |
 | October | Safety rules, our own phone photos, Google Play release, exhibition |
-| November | Move to Oracle Cloud Tokyo, faster CPU server |
+| November | Move to Oracle Cloud Tokyo |
 | December | New web page, AI Hub best-practice award |
 
 ## Run the app (Android)
