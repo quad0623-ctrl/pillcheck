@@ -86,6 +86,15 @@ The app talks to the production API by default. Use `--dart-define=PILLCHECK_MOC
 
 The script sets `PILLCHECK_API_URL=https://api.sianlab.kr` and `PILLCHECK_PRIVACY_URL=https://sianlab.kr/pillcheck-policy`.
 
+## Built with
+
+| Part | Open-source tools |
+|---|---|
+| App | Flutter |
+| Training | Python, PyTorch, torchvision (ImageNet weights for EfficientNet-B0), OpenCV, NumPy, Pillow |
+| Server | FastAPI, Uvicorn, ONNX Runtime, Caddy |
+| 3D experiments | Blender |
+
 ## Repository map
 
 | Path | What is in it |
@@ -99,7 +108,7 @@ The script sets `PILLCHECK_API_URL=https://api.sianlab.kr` and `PILLCHECK_PRIVAC
 
 ## How we work
 
-Branch, pull request, merge, then tag the version that went to Google Play. Open work lives in [Issues](../../issues) with milestones.
+Branch, pull request, merge, then tag the version that went to Google Play. Open work lives in [Issues](../../issues). Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Team
 
