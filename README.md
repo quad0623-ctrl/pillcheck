@@ -92,8 +92,7 @@ The script sets `PILLCHECK_API_URL=https://api.sianlab.kr` and `PILLCHECK_PRIVAC
 |---|---|
 | App | Flutter |
 | Training | Python, PyTorch, torchvision (ImageNet weights for EfficientNet-B0), OpenCV, NumPy, Pillow |
-| Server | FastAPI, Uvicorn, ONNX Runtime, Caddy |
-| 3D experiments | Blender |
+| Server | FastAPI, Uvicorn, Caddy |
 
 ## Repository map
 
